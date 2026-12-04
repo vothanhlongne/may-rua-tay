@@ -17,6 +17,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
     <nav id="nav">
       <a href="#tong-quan">Tổng quan</a>
+      <a href="#mo-phong">Mô phỏng</a>
       <a href="#linh-kien">Linh kiện</a>
       <a href="#so-do">Sơ đồ</a>
       <a href="#quy-trinh">Quy trình</a>
@@ -41,7 +42,8 @@
         <span>⏱ 4 tiết (180 phút)</span><span>🔌 Nguồn 4,5V</span><span>🧰 12 bước lắp ráp</span><span>📝 15 câu ôn tập</span>
       </div>
       <div class="cta">
-        <a class="btn primary" href="#quy-trinh">Bắt đầu học</a>
+        <a class="btn primary" href="#mo-phong">Thử mô phỏng</a>
+        <a class="btn" href="#quy-trinh">Bắt đầu học</a>
       </div>
     </div>
 
@@ -107,6 +109,52 @@
   </div>
 </section>
 
+<!-- ============ MÔ PHỎNG TƯƠNG TÁC ============ -->
+<section id="mo-phong" class="section alt">
+  <div class="wrap">
+    <h2>Mô phỏng tương tác: đưa tay vào máy</h2>
+    <p class="sub">Di chuyển chuột (hoặc kéo ngón tay trên điện thoại) để điều khiển <b>cánh tay</b>. Đưa bàn tay vào vùng đỏ dưới cảm biến thì nước chảy ra, rút tay ra khỏi vùng cảm biến thì nước tắt – giống mô hình trong clip.</p>
+
+    <div class="sim-grid">
+      <div class="card sim-card">
+        <div class="sim-stage">
+          <canvas id="simCanvas" aria-label="Mô phỏng cánh tay và máy rửa tay tự động"></canvas>
+          <div class="sim-hint" id="simHint">👆 Di chuột vào khung này để điều khiển cánh tay</div>
+        </div>
+        <div class="sim-bar">
+          <button class="btn small primary" id="simAuto">▶ Tự động trình diễn</button>
+          <button class="btn small" id="simReset">↺ Đặt lại</button>
+          <label class="xr"><input type="checkbox" id="simXray"> Xem mạch bên trong</label>
+        </div>
+      </div>
+
+      <div class="sim-side">
+        <div class="card">
+          <h3>Trạng thái thời gian thực</h3>
+          <ul class="stlist">
+            <li><span>Cảm biến</span><b class="st off" id="stSensor">–</b></li>
+            <li><span>Relay</span><b class="st off" id="stRelay">–</b></li>
+            <li><span>Bơm</span><b class="st off" id="stPump">–</b></li>
+            <li><span>Nước</span><b class="st off" id="stWater">–</b></li>
+          </ul>
+          <div class="msg idle" id="simMsg"></div>
+        </div>
+        <div class="card">
+          <h3>Thử nghiệm &amp; tìm lỗi</h3>
+          <div class="ctl"><label>Độ nhạy cảm biến (biến trở): <b id="simRangeVal">6 cm</b></label>
+            <input type="range" id="simRange" min="2" max="7" step="0.5" value="6"></div>
+          <div class="ctl"><label>Jumper H/L trên relay</label>
+            <div class="seg" id="simJumper"><button class="on" data-v="L">L (đúng)</button><button data-v="H">H (sai)</button></div></div>
+          <div class="ctl"><label>Pin 3×AAA</label>
+            <div class="seg" id="simBatt"><button class="on" data-v="new">Mới</button><button data-v="weak">Yếu</button><button data-v="dead">Hết</button></div></div>
+          <div class="ctl"><label>Nước trong khay</label>
+            <div class="seg" id="simWater"><button class="on" data-v="ok">Đủ</button><button data-v="low">Cạn</button></div></div>
+          <p class="note">Đổi jumper, pin hoặc nước để thấy đúng các sai hỏng đã nêu trong mục Sai hỏng (bơm chạy liên tục, không chạy, chạy khô…).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- ============ LINH KIỆN ============ -->
 <section id="linh-kien" class="section">
   <div class="wrap">
@@ -291,5 +339,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="sim.js"></script>
 </body>
 </html>
