@@ -121,7 +121,16 @@
           <canvas id="simCanvas" aria-label="Mô phỏng cánh tay và máy rửa tay tự động"></canvas>
           <div class="sim-hint" id="simHint">👆 Di chuột vào khung này để điều khiển cánh tay</div>
         </div>
-        <div class="sim-bar">
+        <div class="quick">
+          <div class="qbtns">
+            <button class="btn big primary" id="simIn">🖐 Đưa tay vào</button>
+            <button class="btn big" id="simOut">✋ Rút tay ra</button>
+          </div>
+          <div class="sl"><label>↔ Đưa tay vào / ra máy: <b id="simPv">0%</b></label><input type="range" id="simP" min="0" max="100" value="0" aria-label="Đưa tay vào hoặc ra"></div>
+          <div class="sl"><label>↕ Độ cao bàn tay: <b id="simHv">50%</b></label><input type="range" id="simH" min="0" max="100" value="50" aria-label="Độ cao bàn tay"></div>
+          <button class="btn small touch-only" id="simTouch">☝ Kéo tay trực tiếp trên hình: Tắt</button>
+          <p class="note tip-m">💡 Trên điện thoại: dùng nút và thanh trượt để điều khiển; có thể xoay ngang màn hình để khung mô phỏng to hơn. Trạng thái hiện ngay trên hình (các nhãn màu ở góc trên).</p>
+        </div>        <div class="sim-bar">
           <button class="btn small primary" id="simAuto">▶ Tự động trình diễn</button>
           <button class="btn small" id="simReset">↺ Đặt lại</button>
           <label class="xr"><input type="checkbox" id="simXray"> Xem mạch bên trong</label>

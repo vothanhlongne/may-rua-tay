@@ -4,12 +4,25 @@
   if (!cv) return;
   const ctx = cv.getContext("2d");
   const W = 900, H = 520, SC = 28;                      // 1 cm = 28 px
-  const ratio = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = W * ratio; cv.height = H * ratio;
+  const ratio = Math.min(2.5, window.devicePixelRatio || 1);
+  const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  // Khung nhìn: màn hình hẹp (điện thoại) được phóng to vào vùng máy
+  let VIEW = { x: 0, y: 0, w: W, h: H }, compact = false, fs = 1, inited = false;
+  function applyView() {
+    const c = cv.parentElement.clientWidth < 620;
+    if (inited && c === compact) return;
+    inited = true;
+    compact = c; fs = c ? 1.3 : 1;
+    VIEW = c ? { x: 170, y: 40, w: 640, h: 480 } : { x: 0, y: 0, w: W, h: H };
+    cv.width = VIEW.w * ratio; cv.height = VIEW.h * ratio;
+    cv.style.aspectRatio = VIEW.w + " / " + VIEW.h;
+  }
+  applyView();
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(applyView)).observe(cv.parentElement); else window.addEventListener("resize", applyView);
 
   const SENS = { x: 600, y: 216 };                      // mắt cảm biến (mặt dưới ngăn mạch)
   const NOZ = { x: 665, y: 238 };                       // đầu vòi
-  const REST = { x: 120, y: 360 };
+  const REST = { x: 190, y: 360 };
   const TUBE = [[730, 428], [748, 428], [748, 150], [665, 150], [665, 238]];
   const TUBE_LEN = [];
   let tl = 0;
@@ -39,18 +52,50 @@
     if (x > 462 && y < 232) y = 232;
     return { x, y };
   };
+  S.touchDirect = false;
   const toLogical = (e) => {
-    const r = cv.getBoundingClientRect();
-    return clampTarget((e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height);
+    const r = cv.getBoundingClientRect(), k = VIEW.w / r.width;
+    const off = e.pointerType === "mouse" ? 0 : 64 * k;            // cảm ứng: tay nằm phía trên ngón để không bị che
+    return clampTarget(VIEW.x + (e.clientX - r.left) * k, VIEW.y + (e.clientY - r.top) * k - off);
   };
+  const usable = (e) => e.pointerType === "mouse" || e.pointerType === "pen" || S.touchDirect;
   cv.addEventListener("pointermove", (e) => {
-    if (S.auto) return;
-    if (e.pointerType === "mouse" || e.buttons) { S.target = toLogical(e); S.pointerIn = true; hideHint(); }
+    if (S.auto || !usable(e)) return;
+    if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { S.target = toLogical(e); hideHint(); }
   });
-  cv.addEventListener("pointerdown", (e) => { if (S.auto) return; cv.setPointerCapture(e.pointerId); S.target = toLogical(e); hideHint(); });
+  cv.addEventListener("pointerdown", (e) => { if (S.auto || !usable(e)) return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} S.target = toLogical(e); hideHint(); });
   cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !S.auto) S.target = { x: REST.x, y: REST.y }; });
   const hint = $("#simHint");
+  if (hint && coarse) hint.textContent = "👇 Dùng nút và thanh trượt bên dưới để đưa tay vào / rút tay ra";
   function hideHint() { if (hint) hint.style.opacity = 0; }
+  setTimeout(hideHint, 7000);
+
+  /* --- điều khiển cho điện thoại: nút + thanh trượt --- */
+  const sP = $("#simP"), sH = $("#simH"); let sliding = false;
+  const X1 = 640, YB = 440, YR = 160;
+  const fromSliders = () => clampTarget(REST.x + (+sP.value / 100) * (X1 - REST.x), YB - (+sH.value / 100) * YR);
+  const stopAuto = () => { if (S.auto) { S.auto = false; $("#simAuto").textContent = "▶ Tự động trình diễn"; } };
+  [sP, sH].forEach((s) => {
+    s.addEventListener("pointerdown", () => { sliding = true; });
+    s.addEventListener("input", () => { stopAuto(); S.target = fromSliders(); hideHint(); });
+  });
+  window.addEventListener("pointerup", () => { sliding = false; });
+  window.addEventListener("pointercancel", () => { sliding = false; });
+  function syncSliders() {
+    if (sliding) return;
+    const p = Math.round(Math.max(0, Math.min(1, (S.hand.x - REST.x) / (X1 - REST.x))) * 100);
+    const h = Math.round(Math.max(0, Math.min(1, (YB - S.hand.y) / YR)) * 100);
+    if (+sP.value !== p) sP.value = p; if (+sH.value !== h) sH.value = h;
+    $("#simPv").textContent = p + "%"; $("#simHv").textContent = h + "%";
+  }
+  $("#simIn").onclick = () => { stopAuto(); sP.value = 98; sH.value = 50; S.target = fromSliders(); hideHint(); };
+  $("#simOut").onclick = () => { stopAuto(); sP.value = 0; S.target = fromSliders(); };
+  $("#simTouch").onclick = (e) => {
+    S.touchDirect = !S.touchDirect;
+    cv.style.touchAction = S.touchDirect ? "none" : "pan-y";
+    e.target.textContent = "☝ Kéo tay trực tiếp trên hình: " + (S.touchDirect ? "Bật" : "Tắt");
+    e.target.classList.toggle("primary", S.touchDirect);
+  };
 
   const seg = (id, key, map) => {
     document.querySelectorAll(`#${id} button`).forEach((b) => b.onclick = () => {
@@ -107,6 +152,8 @@
     S.hand.x += (S.target.x - S.hand.x) * k; S.hand.y += (S.target.y - S.hand.y) * k;
     updateLogic();
 
+    if (S.flow && !S.prevFlow && coarse && navigator.vibrate) { try { navigator.vibrate(30); } catch (_) {} }
+    S.prevFlow = S.flow;
     S.fan += (S.pump ? 22 : 0) * dt;
     if (S.flow) {
       S.acc += (S.battery === "new" ? 120 : 28) * dt;
@@ -154,14 +201,14 @@
   function label(txt, x, y, lx, ly, align) {
     ctx.save(); ctx.strokeStyle = "rgba(31,56,100,.45)"; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lx, ly); ctx.stroke();
-    ctx.font = "700 14px Segoe UI, Arial"; ctx.textAlign = align || "left";
-    const tw = ctx.measureText(txt).width, tx = lx + (align === "right" ? -6 : 6), x0 = align === "right" ? tx - tw - 6 : tx - 6;
-    ctx.fillStyle = "rgba(255,255,255,.93)"; rr(x0, ly - 11, tw + 12, 22, 7); ctx.fill();
-    ctx.fillStyle = "#1f3864"; ctx.fillText(txt, tx, ly + 5); ctx.restore();
+    ctx.font = "700 " + Math.round(14 * fs) + "px Segoe UI, Arial"; ctx.textAlign = align || "left";
+    const tw = ctx.measureText(txt).width, tx = lx + (align === "right" ? -6 : 6), x0 = align === "right" ? tx - tw - 6 : tx - 6, ph = Math.round(22 * fs);
+    ctx.fillStyle = "rgba(255,255,255,.93)"; rr(x0, ly - ph / 2, tw + 12, ph, 7); ctx.fill();
+    ctx.fillStyle = "#1f3864"; ctx.fillText(txt, tx, ly + 5 * fs); ctx.restore();
   }
 
   function drawScene() {
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.setTransform(ratio, 0, 0, ratio, -VIEW.x * ratio, -VIEW.y * ratio);
     ctx.clearRect(0, 0, W, H);
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#f4f8ff"); g.addColorStop(1, "#e3ecf9");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -221,7 +268,7 @@
     ctx.beginPath(); ctx.moveTo(SENS.x, SENS.y); ctx.arc(SENS.x, SENS.y, R, a0, a1); ctx.closePath();
     ctx.fillStyle = S.detected ? "rgba(229,57,53,.26)" : "rgba(229,57,53,.10)"; ctx.fill();
     ctx.strokeStyle = S.detected ? "rgba(229,57,53,.9)" : "rgba(229,57,53,.45)"; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(160,30,30,.75)"; ctx.font = "600 11px Segoe UI, Arial"; ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(160,30,30,.85)"; ctx.font = "700 " + Math.round(12 * fs) + "px Segoe UI, Arial"; ctx.textAlign = "center";
     for (let c = 1; c <= Math.floor(S.range); c++) {
       ctx.beginPath(); ctx.moveTo(SENS.x - 4, SENS.y + c * SC); ctx.lineTo(SENS.x + 4, SENS.y + c * SC); ctx.strokeStyle = "rgba(160,30,30,.6)"; ctx.lineWidth = 1; ctx.stroke();
       if (c % 2 === 1 || S.range <= 4) ctx.fillText(c, SENS.x + 13, SENS.y + c * SC + 4);
@@ -234,10 +281,11 @@
 
     // nhãn
     label("Cảm biến hồng ngoại", SENS.x - 17, 210, 450, 262, "right");
-    label("Vòi nước", NOZ.x + 4, 232, 790, 262);
+    if (compact) { label("Vòi nước", NOZ.x + 4, 232, 805, 262, "right"); label("Bơm chìm", 716, 430, 805, 486, "right"); }
+    else { label("Vòi nước", NOZ.x + 4, 232, 790, 262); label("Bơm chìm", 716, 430, 780, 480); }
     label("Khay hứng nước", 600, 440, 560, 490, "left");
-    label("Bơm chìm", 716, 430, 780, 480);
-    if (!S.xray) label("Ngăn mạch điện (bìa carton)", 520, 98, 520, 72);
+    if (!S.xray && !compact) label("Ngăn mạch điện (bìa carton)", 520, 98, 520, 72);
+    drawChips();
 
     drawArm();
 
@@ -253,10 +301,23 @@
       const hx = S.hand.x, hy = S.hand.y - 30;
       ctx.strokeStyle = "rgba(31,56,100,.55)"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(SENS.x, SENS.y); ctx.lineTo(S.hand.x, S.hand.y - 14); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font = "700 14px Segoe UI, Arial"; const w = ctx.measureText(txt).width + 14;
-      ctx.fillStyle = S.detected ? "#16a34a" : "#475569"; rr(hx - w / 2, hy - 20, w, 22, 8); ctx.fill();
+      ctx.font = "700 " + Math.round(14 * fs) + "px Segoe UI, Arial"; const w = ctx.measureText(txt).width + 14;
+      ctx.fillStyle = S.detected ? "#16a34a" : "#475569"; rr(hx - w / 2, hy - 20, w, 22 * fs, 8); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(txt, hx, hy - 4); ctx.textAlign = "left";
     }
+  }
+
+  function drawChips() {
+    const items = [["Cảm biến", S.detected ? "CÓ TAY" : "—", S.detected], ["Relay", S.relay ? "ĐÓNG" : "NGẮT", S.relay], ["Bơm", S.pump ? (S.water !== "ok" ? "KHÔ!" : "CHẠY") : "DỪNG", S.pump && S.water === "ok"]];
+    const fz = Math.round(12 * fs), ph = Math.round(24 * fs);
+    ctx.save(); ctx.font = "700 " + fz + "px Segoe UI, Arial"; ctx.textAlign = "left";
+    let x = VIEW.x + 8; const y = VIEW.y + 8;
+    items.forEach(([a, b, on]) => {
+      const t = a + ": " + b, w = ctx.measureText(t).width + 16;
+      ctx.fillStyle = on ? "#16a34a" : "rgba(71,85,105,.88)"; rr(x, y, w, ph, ph / 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText(t, x + 8, y + ph / 2 + fz * .35); x += w + 6;
+    });
+    ctx.restore();
   }
 
   function drawInside() {
@@ -341,7 +402,7 @@
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(cv);
   function frame(t) {
     const dt = Math.min(0.05, (t - tPrev) / 1000); tPrev = t;
-    if (visible) { update(dt); drawScene(); status(); }
+    if (visible) { update(dt); drawScene(); status(); syncSliders(); }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
