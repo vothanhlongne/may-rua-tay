@@ -306,3 +306,18 @@ window.addEventListener("scroll", () => {
   $("#fShuffle").onclick = () => { deck = shuffle(deck); fi = 0; fshow(); };
   fshow();
 })();
+
+
+/* ====== BẢN PHÁC CẤU TRÚC ====== */
+(function(){
+  const svg = $("#sketch"), list = $("#skLegend");
+  if (!svg || !list) return;
+  const clear = () => { svg.classList.remove("dim"); $$(".skg", svg).forEach(g => g.classList.remove("on")); $$("li", list).forEach(l => l.classList.remove("on")); };
+  const pick = k => {
+    clear();
+    const g = $("#sk" + k, svg); if (!g) return;
+    svg.classList.add("dim"); g.classList.add("on"); $(`li[data-k="${k}"]`, list).classList.add("on");
+  };
+  $$("li", list).forEach(li => { li.onmouseenter = () => pick(li.dataset.k); li.onclick = () => pick(li.dataset.k); });
+  list.onmouseleave = () => { if (matchMedia("(hover:hover)").matches) clear(); };
+})();

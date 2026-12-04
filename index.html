@@ -16,11 +16,11 @@
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
     <nav id="nav">
-      <a href="#tong-quan">Tổng quan</a>
-      <a href="#mo-phong">Mô phỏng</a>
-      <a href="#linh-kien">Linh kiện</a>
-      <a href="#so-do">Sơ đồ</a>
-      <a href="#quy-trinh">Quy trình</a>
+      <a href="#nguyen-ly">1 Nguyên lý</a>
+      <a href="#mo-phong">2 Mô phỏng</a>
+      <a href="#linh-kien">3 Cấu tạo</a>
+      <a href="#so-do">4 Sơ đồ mạch</a>
+      <a href="#quy-trinh">4 Lắp ráp</a>
       <a href="#sai-hong">Sai hỏng</a>
       <a href="#giao-an">Giáo án</a>
       <a href="#on-tap">Ôn tập</a>
@@ -42,13 +42,65 @@
         <span>⏱ 4 tiết (180 phút)</span><span>🔌 Nguồn 4,5V</span><span>🧰 12 bước lắp ráp</span><span>📝 15 câu ôn tập</span>
       </div>
       <div class="cta">
-        <a class="btn primary" href="#mo-phong">Thử mô phỏng</a>
-        <a class="btn" href="#quy-trinh">Bắt đầu học</a>
+        <a class="btn primary" href="#nguyen-ly">Bắt đầu từ bước 1</a>
+        <a class="btn" href="#mo-phong">Thử mô phỏng ngay</a>
       </div>
     </div>
 
-    <div class="card demo" id="demo">
-      <h3>Mô phỏng nguyên lý</h3>
+    <div class="card roadmap">
+      <h3>Lộ trình học 4 bước</h3>
+      <ol class="road">
+        <li><a href="#nguyen-ly"><span class="n">1</span><span><b>Phân tích nguyên lý</b><small>Yêu cầu · sơ đồ khối · các trạng thái hoạt động</small></span></a></li>
+        <li><a href="#mo-phong"><span class="n">2</span><span><b>Mô phỏng tương tác</b><small>Dùng chuột / ngón tay đưa cánh tay vào máy</small></span></a></li>
+        <li><a href="#linh-kien"><span class="n">3</span><span><b>Phác thảo cấu tạo / cấu trúc</b><small>Bản vẽ phác máy · linh kiện · vật liệu</small></span></a></li>
+        <li><a href="#so-do"><span class="n">4</span><span><b>Sơ đồ mạch điện &amp; quy trình lắp ráp</b><small>Sơ đồ nối dây · 12 bước thực hành</small></span></a></li>
+      </ol>
+      <p class="note">Sau đó: Sai hỏng thường gặp → Giáo án &amp; đánh giá → Ôn tập.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. PHÂN TÍCH NGUYÊN LÝ ============ -->
+<section id="nguyen-ly" class="section">
+  <div class="wrap">
+    <h2><span class="num">1</span>Phân tích nguyên lý</h2>
+    <p class="sub">Từ yêu cầu của bài toán → phân tích chức năng → sơ đồ khối → các trạng thái hoạt động của máy rửa tay tự động.</p>
+
+    <div class="analysis">
+      <div class="an-col">
+        <div class="card">
+          <h3>① Yêu cầu bài toán</h3>
+          <ul class="ticks">
+            <li>Cấp nước <b>khi có tay</b> đưa vào, tự <b>ngắt khi rút tay</b>.</li>
+            <li>Không cần chạm vào vòi (hợp vệ sinh, tiết kiệm nước).</li>
+            <li>Dùng nguồn pin 3×AAA (4,5V) an toàn, mô hình làm từ bìa carton.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② Phân tích chức năng (vào – xử lý – ra)</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Khối</th><th>Linh kiện</th><th>Nhiệm vụ</th><th>Tín hiệu</th></tr></thead>
+            <tbody>
+              <tr><td><b>Phát hiện (vào)</b></td><td>Cảm biến vật cản hồng ngoại</td><td>Nhận biết có tay trong vùng 1–7cm</td><td>Chân OUT đổi mức khi có vật cản</td></tr>
+              <tr><td><b>Điều khiển</b></td><td>Module relay 5V</td><td>Dùng tín hiệu nhỏ để đóng/ngắt mạch bơm</td><td>IN → tiếp điểm COM–NO</td></tr>
+              <tr><td><b>Chấp hành (ra)</b></td><td>Bơm chìm + ống + vòi</td><td>Hút nước từ khay, đẩy ra vòi</td><td>Dòng điện 100–200mA</td></tr>
+              <tr><td><b>Nguồn</b></td><td>Hộp pin 3×AAA</td><td>Cấp điện 4,5V cho toàn mạch</td><td>3–5V</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>③ Các trạng thái hoạt động</h3>
+          <div class="table-wrap"><table class="states">
+            <thead><tr><th>Trạng thái</th><th>Cảm biến</th><th>Relay</th><th>Bơm</th><th>Nước</th></tr></thead>
+            <tbody>
+              <tr class="s-off"><td><b>Không có tay</b></td><td>Không có vật cản · OUT mức cao</td><td>NGẮT</td><td>DỪNG</td><td>Không chảy</td></tr>
+              <tr class="s-on"><td><b>Có tay (1–7cm)</b></td><td>Phát hiện · OUT mức thấp</td><td>ĐÓNG (COM–NO nối)</td><td>CHẠY</td><td>Nước chảy ra</td></tr>
+            </tbody></table></div>
+          <p class="note">Mức OUT và vị trí jumper H/L trên relay phải khớp nhau (ở đây giả định cảm biến xuất mức thấp khi có tay → jumper L). Cần kiểm tra lại trên mô hình thật.</p>
+        </div>
+      </div>
+      <div class="an-col">
+        <div class="card demo" id="demo">
+      <h3>Minh hoạ nhanh nguyên lý</h3>
       <svg viewBox="0 0 520 330" class="demo-svg" aria-label="Mô phỏng máy rửa tay">
         <!-- hộp -->
         <rect x="20" y="20" width="480" height="290" rx="14" fill="#f4efe6" stroke="#b79b6b" stroke-width="3"/>
@@ -106,13 +158,20 @@
         <li>Cảm biến thấy tay</li><li>Chân OUT đổi mức</li><li>Relay đóng COM–NO</li><li>Bơm chạy, nước chảy</li>
       </ol>
     </div>
+        <div class="card">
+          <h3>④ Sơ đồ khối</h3>
+          <img class="fluid" src="assets/so_do_khoi.png" alt="Sơ đồ khối máy rửa tay tự động">
+        </div>
+      </div>
+    </div>
+    <p class="next"><a class="btn primary" href="#mo-phong">Tiếp theo: thử mô phỏng tương tác →</a></p>
   </div>
 </section>
 
-<!-- ============ MÔ PHỎNG TƯƠNG TÁC ============ -->
+<!-- ============ 2. MÔ PHỎNG TƯƠNG TÁC ============ -->
 <section id="mo-phong" class="section alt">
   <div class="wrap">
-    <h2>Mô phỏng tương tác: đưa tay vào máy</h2>
+    <h2><span class="num">2</span>Mô phỏng tương tác: đưa tay vào máy</h2>
     <p class="sub">Di chuyển chuột (hoặc kéo ngón tay trên điện thoại) để điều khiển <b>cánh tay</b>. Đưa bàn tay vào vùng đỏ dưới cảm biến thì nước chảy ra, rút tay ra khỏi vùng cảm biến thì nước tắt – giống mô hình trong clip.</p>
 
     <div class="sim-grid">
@@ -167,8 +226,62 @@
 <!-- ============ LINH KIỆN ============ -->
 <section id="linh-kien" class="section">
   <div class="wrap">
-    <h2>Linh kiện &amp; vật liệu</h2>
-    <p class="sub">Nhấn vào từng thẻ để xem thông số và chức năng. Ảnh lấy từ thegioiic.com và video hướng dẫn.</p>
+    <h2><span class="num">3</span>Phác thảo cấu tạo / cấu trúc</h2>
+    
+    <h3 class="sub-h">Bản phác cấu trúc máy (mặt cắt)</h3>
+    <p class="sub">Rê chuột / chạm vào từng mục trong danh sách để tô sáng bộ phận tương ứng trên bản phác.</p>
+    <div class="sketch-grid">
+      <div class="card">
+        <svg id="sketch" class="sketch" viewBox="395 55 450 425" role="img" aria-label="Bản phác cấu trúc máy rửa tay tự động">
+          <rect x="395" y="462" width="450" height="18" fill="#1f7a4d" opacity=".85"/>
+          <g class="skg" id="sk10"><rect x="430" y="440" width="330" height="22" rx="3" fill="#d9bf94" stroke="#a98d5c" stroke-width="2.5"/>
+            <rect x="735" y="95" width="25" height="347" rx="3" fill="#e3cfa8" stroke="#a98d5c" stroke-width="2.5"/></g>
+          <g class="skg" id="sk8"><rect x="484" y="396" width="266" height="46" rx="6" fill="rgba(210,235,255,.5)" stroke="#6aa6d6" stroke-width="3"/>
+            <rect x="487" y="412" width="260" height="26" fill="rgba(70,165,230,.55)"/></g>
+          <g class="skg" id="sk9"><rect x="696" y="416" width="40" height="22" rx="4" fill="#222"/><circle cx="716" cy="427" r="7" fill="none" stroke="#7ec8ff" stroke-width="3" stroke-dasharray="5 4"/></g>
+          <g class="skg" id="sk1"><rect x="470" y="95" width="290" height="115" rx="4" fill="rgba(217,191,148,.55)" stroke="#a98d5c" stroke-width="3"/>
+            <text x="540" y="198" class="sktx">20cm</text><text x="712" y="124" class="sktx">5cm</text></g>
+          <g class="skg" id="sk2"><rect x="482" y="112" width="86" height="54" rx="4" fill="#1f1f1f"/><rect x="488" y="118" width="22" height="42" rx="3" fill="#3a3a3a"/><rect x="514" y="118" width="22" height="42" rx="3" fill="#3a3a3a"/><rect x="540" y="118" width="22" height="42" rx="3" fill="#3a3a3a"/></g>
+          <g class="skg" id="sk3"><rect x="584" y="124" width="30" height="16" rx="3" fill="#f4f4f4" stroke="#999"/><rect x="584" y="143" width="30" height="16" rx="3" fill="#f4f4f4" stroke="#999"/></g>
+          <g class="skg" id="sk4"><rect x="640" y="112" width="62" height="54" rx="4" fill="#c62828"/><rect x="648" y="120" width="34" height="30" rx="3" fill="#1565c0"/></g>
+          <g class="skg" id="sk7"><polyline points="730,428 748,428 748,150 665,150 665,238" fill="none" stroke="rgba(110,185,235,.9)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></g>
+          <g class="skg" id="sk6"><line x1="665" y1="206" x2="665" y2="238" stroke="#8fcaf0" stroke-width="8" stroke-linecap="round"/></g>
+          <g class="skg" id="sk5"><rect x="583" y="204" width="34" height="12" rx="3" fill="#1e6bd6"/><circle cx="593" cy="215" r="3.5" fill="#111"/><circle cx="607" cy="215" r="3.5" fill="#111"/>
+            <path d="M600 216 L560 340 M600 216 L640 340" stroke="#e53935" stroke-width="2" stroke-dasharray="6 5" fill="none"/></g>
+          <!-- đường nối dây tượng trưng -->
+          <g fill="none" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+            <path d="M568 132 H584" stroke="#d32f2f"/><path d="M568 150 H584" stroke="#222"/><path d="M614 132 H640" stroke="#d32f2f"/><path d="M599 160 V204" stroke="#2f8f55"/><path d="M610 190 H655 V166" stroke="#2f8f55"/>
+          </g>
+          <!-- đánh số -->
+          <g class="skn">
+            <circle cx="486" cy="84" r="13"/><text x="486" y="89">1</text>
+            <circle cx="525" cy="186" r="13"/><text x="525" y="191">2</text>
+            <circle cx="599" cy="176" r="13"/><text x="599" y="181">3</text>
+            <circle cx="702" cy="192" r="13"/><text x="702" y="197">4</text>
+            <circle cx="548" cy="228" r="13"/><text x="548" y="233">5</text>
+            <circle cx="694" cy="236" r="13"/><text x="694" y="241">6</text>
+            <circle cx="728" cy="150" r="13"/><text x="728" y="155">7</text>
+            <circle cx="520" cy="428" r="13"/><text x="520" y="433">8</text>
+            <circle cx="716" cy="404" r="13"/><text x="716" y="409">9</text>
+            <circle cx="448" cy="451" r="13"/><text x="448" y="456">10</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="legend" id="skLegend">
+        <li data-k="1"><span class="n">1</span>Ngăn mạch điện (bìa carton) – chứa hộp pin, cút nối, relay</li>
+        <li data-k="2"><span class="n">2</span>Hộp pin 3×AAA (4,5V)</li>
+        <li data-k="3"><span class="n">3</span>Cút nối dây nhanh – thanh nối (+) và (−)</li>
+        <li data-k="4"><span class="n">4</span>Module relay 5V</li>
+        <li data-k="5"><span class="n">5</span>Cảm biến hồng ngoại – gắn mặt dưới, hướng xuống (vùng đỏ 1–7cm)</li>
+        <li data-k="6"><span class="n">6</span>Vòi nước – đầu ống thò ra mặt dưới</li>
+        <li data-k="7"><span class="n">7</span>Ống dẫn nước 6mm – từ bơm lên vòi</li>
+        <li data-k="8"><span class="n">8</span>Khay hứng nước – hộp nhựa trong</li>
+        <li data-k="9"><span class="n">9</span>Bơm chìm mini – đặt ngập trong khay</li>
+        <li data-k="10"><span class="n">10</span>Thân hộp bìa carton (đế + tường sau)</li>
+      </ol>
+    </div>
+    <h3 class="sub-h">Linh kiện &amp; vật liệu</h3>
+<p class="sub">Nhấn vào từng thẻ để xem thông số và chức năng. Ảnh lấy từ thegioiic.com và video hướng dẫn.</p>
     <div class="filter" id="partFilter">
       <button class="on" data-f="all">Tất cả</button>
       <button data-f="dien">Linh kiện điện</button>
@@ -181,8 +294,8 @@
 <!-- ============ SƠ ĐỒ ============ -->
 <section id="so-do" class="section alt">
   <div class="wrap">
-    <h2>Sơ đồ nối dây</h2>
-    <p class="sub">Rê chuột (hoặc chạm) vào từng kết nối trong danh sách để tô sáng dây tương ứng trên sơ đồ.</p>
+    <h2><span class="num wide">4.1</span>Sơ đồ mạch điện</h2>
+    <p class="sub">4.1 Sơ đồ nối dây: rê chuột (hoặc chạm) vào từng kết nối trong danh sách để tô sáng dây tương ứng. Sau đó chuyển sang 4.2 Quy trình lắp ráp bên dưới.</p>
     <div class="wire-grid">
       <div class="card">
         <svg viewBox="0 0 1000 560" id="wiring" class="wiring" role="img" aria-label="Sơ đồ nối dây">
@@ -232,16 +345,13 @@
         <div class="card info" id="wireInfo">Chọn một kết nối để xem giải thích.</div>
       </div>
     </div>
-
-    <h3 class="mt">Sơ đồ khối</h3>
-    <div class="card"><img class="fluid" src="assets/so_do_khoi.png" alt="Sơ đồ khối"></div>
   </div>
 </section>
 
 <!-- ============ QUY TRÌNH ============ -->
 <section id="quy-trinh" class="section">
   <div class="wrap">
-    <h2>Quy trình thực hành 12 bước</h2>
+    <h2><span class="num wide">4.2</span>Quy trình lắp ráp (12 bước)</h2>
     <p class="sub">Tích vào ô “Đã xong” để theo dõi tiến độ (được lưu trên trình duyệt của bạn).</p>
     <div class="steps-head card">
       <div class="bar"><div id="stepBar"></div></div>

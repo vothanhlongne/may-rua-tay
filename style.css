@@ -238,3 +238,38 @@ footer .small{font-size:.8rem;opacity:.75;max-width:760px;margin:10px auto 0}
 .tip-m{margin:8px 0 0;line-height:1.45}
 @media (hover:hover) and (pointer:fine) and (min-width:701px){.touch-only{display:none}.tip-m{display:none}}
 @media(max-width:900px){.sim-bar .btn{flex:1;min-height:44px}.xr{margin-left:0;width:100%}.xr input{width:22px;height:22px}}
+/* ===== thứ tự học mới: nguyên lý → mô phỏng → cấu tạo → mạch & lắp ráp ===== */
+h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;font-size:1.1rem;margin-right:12px;vertical-align:middle;padding:0 8px}
+h2 .num.wide{min-width:52px}
+.sub-h{margin:34px 0 4px;font-size:1.25rem}
+.roadmap h3{margin-bottom:10px}
+.road{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.road a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#f4f7fc;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:.15s}
+.road a:hover{border-color:var(--blue);background:var(--sky);transform:translateX(3px)}
+.road .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.road small{display:block;color:var(--muted);font-size:.82rem}
+.analysis{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start}
+.an-col{display:grid;gap:16px}
+.states td{font-size:.9rem}
+.states .s-off td{background:#f1f4f9}
+.states .s-on td{background:#e8f8ee}
+.next{margin:26px 0 0;text-align:right}
+.sketch-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start;margin-bottom:8px}
+.sketch{width:100%;height:auto;display:block;background:linear-gradient(#f4f8ff,#e6eefb);border-radius:10px}
+.sktx{font:italic 700 14px "Segoe UI",Arial;fill:#6b4f25}
+.skn circle{fill:var(--navy);stroke:#fff;stroke-width:2}
+.skn text{fill:#fff;font:700 12px "Segoe UI",Arial;text-anchor:middle}
+.skg{transition:opacity .15s,filter .15s}
+.sketch.dim .skg{opacity:.25}
+.sketch.dim .skg.on{opacity:1;filter:drop-shadow(0 0 7px rgba(47,85,151,.95))}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.legend li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:.9rem;transition:.15s}
+.legend li:hover,.legend li.on{background:var(--sky);border-color:var(--blue)}
+.legend .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700}
+@media(max-width:900px){.analysis,.sketch-grid{grid-template-columns:1fr}.next{text-align:center}h2 .num{min-width:32px;height:32px;margin-right:8px}}
+/* chống tràn ngang trên điện thoại */
+.analysis>*,.an-col>*,.sketch-grid>*,.sim-grid>*,.wire-grid>*,.hero-grid>*{min-width:0}
+.flow{flex-wrap:wrap}
+.flow li{min-width:calc(50% - 4px)}
+@media(min-width:901px){.flow li{min-width:0}}
+.table-wrap{max-width:100%}
