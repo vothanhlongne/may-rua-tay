@@ -1,3 +1,4 @@
+/*! Mô phỏng tương tác máy rửa tay tự động | Thiết kế & lập trình: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) */
 /* ===== MÔ PHỎNG TƯƠNG TÁC: CÁNH TAY – MÁY RỬA TAY TỰ ĐỘNG ===== */
 (function () {
   const cv = document.getElementById("simCanvas");

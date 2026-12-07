@@ -1,3 +1,4 @@
+/*! Học liệu số STEM Công nghệ 8: Mô hình máy rửa tay tự động | Thiết kế & phát triển web: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) */
 /* ====== DỮ LIỆU CHUẨN BÁM SÁT BÁO CÁO ====== */
 const PARTS = [
   {n:"Hộp pin 3×AAA, dây nối dài 20cm", img:"g_pin.jpg", c:"dien", spec:"Vỏ nhựa PP · mắc nối tiếp 3 × 1,5V = 4,5VDC · 01 cái", d:"Nguồn nuôi chung 4,5VDC cho toàn mạch, đảm bảo an toàn điện một chiều áp thấp cho học sinh lớp 8.", url:"https://www.thegioiic.com/hop-pin-khay-pin-3xaaa-day-noi-dai-20cm"},
@@ -572,6 +573,7 @@ let getDoneSteps = () => [], syncPrintReport = () => {};
         ${STEPS.map((s,i) => `<div class="pr-step">${done.includes(i) ? "☑" : "☐"} <b>Bước ${i+1}:</b> ${s.n}</div>`).join("")}
       </div>
       <p class="pr-sign"><b>Nhận xét &amp; hướng cải tiến STEM của nhóm:</b> .................................................................................................................................<br>....................................................................................................................................................................................................................</p>
+      <div class="pr-credit">Học liệu số: vothanhlongne.github.io/may-rua-tay · Thiết kế &amp; phát triển web: Võ Thành Long (Nhóm 4 – Sư phạm Công nghệ, HCM-UTE)</div>
     `;
   }
 
@@ -728,3 +730,5 @@ let getDoneSteps = () => [], syncPrintReport = () => {};
   });
   list.onmouseleave = () => { if (matchMedia("(hover:hover)").matches) clear(); };
 })();
+
+console.info("%c STEM Công nghệ 8 – Máy rửa tay tự động %c Thiết kế & phát triển web: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) ", "background:#1f3864;color:#fff;border-radius:4px 0 0 4px;padding:2px 6px;font-weight:700", "background:#e8eef8;color:#1f3864;border-radius:0 4px 4px 0;padding:2px 6px");
