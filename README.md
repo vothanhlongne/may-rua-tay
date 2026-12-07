@@ -4,4 +4,4 @@ Học liệu web tương tác phục vụ bài thực hành **Lắp ráp mô hì
 
 - **Đơn vị:** Nhóm 4 – Ngành Sư phạm Công nghệ, Viện Sư phạm Kỹ thuật, Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)
 - **Giảng viên hướng dẫn:** PGS. TS. Bùi Văn Hồng
-- **Thiết kế & phát triển học liệu web:** Võ Thành Long
+- **Thiết kế & phát triển học liệu web:** [Võ Thành Long](https://www.facebook.com/hiVTL)
