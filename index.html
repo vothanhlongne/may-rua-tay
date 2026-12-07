@@ -22,8 +22,8 @@
       <a href="#so-do">4.1 Sơ đồ mạch</a>
       <a href="#quy-trinh">4.2 Lắp ráp</a>
       <a href="#sai-hong">Sai hỏng</a>
-      <a href="#giao-an">Giáo án</a>
       <a href="#on-tap">Ôn tập</a>
+      <a href="#giao-an" id="navGiaoAn">Đánh giá &amp; Giáo án</a>
     </nav>
   </div>
   <div class="progress"><div id="scrollBar"></div></div>
@@ -45,6 +45,12 @@
         <a class="btn primary" href="#nguyen-ly">Bắt đầu từ bước 1</a>
         <a class="btn" href="#mo-phong">Thử mô phỏng ngay</a>
       </div>
+      <div class="role-bar" role="group" aria-label="Chọn chế độ xem">
+        <span class="role-lbl">Chế độ xem:</span>
+        <button type="button" class="on" data-role="all">Đầy đủ (HS + GV)</button>
+        <button type="button" data-role="hs">🎒 Góc Học sinh</button>
+        <button type="button" data-role="gv">👩‍🏫 Góc Giáo viên</button>
+      </div>
     </div>
 
     <div class="card roadmap">
@@ -55,7 +61,7 @@
         <li><a href="#linh-kien"><span class="n">3</span><span><b>Phác thảo cấu tạo / cấu trúc</b><small>Bản vẽ phác máy · linh kiện · vật liệu</small></span></a></li>
         <li><a href="#so-do"><span class="n">4</span><span><b>Sơ đồ mạch điện &amp; quy trình lắp ráp</b><small>Sơ đồ nối dây · 12 bước thực hành</small></span></a></li>
       </ol>
-      <p class="note">Sau đó: Sai hỏng thường gặp → Giáo án &amp; đánh giá → Ôn tập.</p>
+      <p class="note">Sau đó: Sai hỏng thường gặp → Ôn tập → Tự đánh giá &amp; Giáo án.</p>
     </div>
   </div>
 </section>
@@ -128,15 +134,16 @@
         <line x1="300" y1="91" x2="340" y2="91" stroke="#c0392b" stroke-width="3" id="d-w2"/>
         <!-- ống nước -->
         <path d="M 250 114 L 250 150 L 330 150 L 330 196" fill="none" stroke="#9cc8e8" stroke-width="7" stroke-linecap="round"/>
-        <!-- bơm -->
-        <g id="d-pump">
-          <rect x="262" y="236" width="76" height="34" rx="6" fill="#222" />
-          <circle id="d-fan" cx="300" cy="253" r="9" fill="none" stroke="#7ec8ff" stroke-width="3" stroke-dasharray="6 5"/>
-          <text x="300" y="286" text-anchor="middle" class="svgt s">Bơm chìm</text>
-        </g>
         <!-- khay -->
-        <rect x="190" y="210" width="240" height="78" rx="8" fill="#e8f4ff" stroke="#6aa6d6" stroke-width="2" opacity=".9"/>
-        <rect x="192" y="244" width="236" height="42" rx="6" fill="#bfe0f7" opacity=".8"/>
+        <rect x="190" y="210" width="240" height="78" rx="8" fill="#e8f4ff" stroke="#6aa6d6" stroke-width="2"/>
+        <rect x="192" y="244" width="236" height="42" rx="6" fill="#bfe0f7"/>
+        <!-- bơm (vẽ trên lớp nước để rõ nét, nhãn nền trắng tương phản cao) -->
+        <g id="d-pump">
+          <rect x="262" y="234" width="76" height="32" rx="6" fill="#1e293b"/>
+          <circle id="d-fan" cx="300" cy="250" r="9" fill="none" stroke="#7ec8ff" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="262" y="270" width="76" height="17" rx="8.5" fill="#ffffff" stroke="#5b9bd5" stroke-width="1.2"/>
+          <text x="300" y="282" text-anchor="middle" class="svgt b" style="font-size:11px">Bơm chìm</text>
+        </g>
         <!-- giọt nước -->
         <g id="d-drops" opacity="0">
           <circle class="drop" cx="330" cy="205" r="4"/>
@@ -160,7 +167,10 @@
     </div>
         <div class="card">
           <h3>④ Sơ đồ khối</h3>
-          <img class="fluid" src="assets/so_do_khoi.png" alt="Sơ đồ khối máy rửa tay tự động">
+          <figure class="zoomable" data-zoom="assets/so_do_khoi.png" data-cap="Sơ đồ khối máy rửa tay tự động">
+            <img class="fluid" src="assets/so_do_khoi.png" alt="Sơ đồ khối máy rửa tay tự động">
+            <span class="zoom-pill">🔍 Phóng to</span>
+          </figure>
         </div>
       </div>
     </div>
@@ -218,6 +228,11 @@
           <div class="ctl"><label>Nước trong khay</label>
             <div class="seg" id="simWater"><button class="on" data-v="ok">Đủ</button><button data-v="low">Cạn</button></div></div>
           <p class="note">Đổi jumper, pin hoặc nước để thấy đúng các sai hỏng đã nêu trong mục Sai hỏng (bơm chạy liên tục, không chạy, chạy khô…).</p>
+        </div>
+        <div class="card real-clip">
+          <h3>🎬 Đối chiếu mô hình thực tế</h3>
+          <video id="realVid" src="assets/demo_thuc_te.mp4" poster="assets/demo_poster.jpg" controls loop muted playsinline preload="metadata"></video>
+          <p class="note">Trích đoạn mô hình thật hoạt động trong clip của Thầy giáo công nghệ (@dinhcn5): đưa tay vào nước chảy, rút tay ra nước ngắt.</p>
         </div>
       </div>
     </div>
@@ -381,17 +396,68 @@
   </div>
 </section>
 
-<!-- ============ GIÁO ÁN ============ -->
-<section id="giao-an" class="section">
+<!-- ============ ÔN TẬP ============ -->
+<section id="on-tap" class="section">
   <div class="wrap">
-    <h2>Giáo án 3 bước &amp; đánh giá</h2>
-    <p class="sub">Thời lượng 180 phút. Nhấn vào từng đoạn để xem hoạt động.</p>
-    <div class="timeline" id="timeline"></div>
-    <div class="card info" id="tlInfo">Chọn một giai đoạn trên thanh thời gian.</div>
+    <h2>Ôn tập kiến thức</h2>
+    <p class="sub">Kiểm tra nhanh bằng 15 câu trắc nghiệm (có xem lại câu sai cuối bài) hoặc ôn khái niệm qua thẻ ghi nhớ.</p>
+    <div class="tabs big" id="studyTabs">
+      <button class="on" data-t="quiz">Trắc nghiệm (15 câu)</button>
+      <button data-t="cards">Thẻ ghi nhớ (10 thẻ)</button>
+    </div>
 
-    <div class="two">
-      <div class="card">
-        <h3>Mục tiêu</h3>
+    <div id="quiz" class="pane on">
+      <div class="card quiz">
+        <div class="q-head">
+          <span id="qNum"></span>
+          <div class="q-head-r">
+            <span id="qScore"></span>
+            <button type="button" class="btn small" id="qShuffle" title="Đảo lại thứ tự câu hỏi và làm mới">🔀 Đảo câu hỏi</button>
+          </div>
+        </div>
+        <h3 id="qText"></h3>
+        <div id="qOpts" class="opts"></div>
+        <div id="qFb" class="fb" aria-live="polite"></div>
+        <div class="q-actions"><button class="btn primary" id="qNext" disabled>Câu tiếp →</button></div>
+      </div>
+      <div class="card result" id="qResult" hidden></div>
+    </div>
+
+    <div id="cards" class="pane">
+      <p class="sub">Nhấn vào thẻ (hoặc phím Space/Enter) để lật. Dùng các nút hoặc phím mũi tên ←/→ để chuyển thẻ.</p>
+      <div class="flash-wrap">
+        <div class="flash" id="flash" tabindex="0" role="button" aria-label="Thẻ ghi nhớ – nhấn để lật"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div>
+      </div>
+      <div class="flash-ctrl">
+        <button class="btn" id="fPrev" aria-label="Thẻ trước">←</button>
+        <span id="fCount"></span>
+        <button class="btn" id="fNext" aria-label="Thẻ tiếp">→</button>
+        <button class="btn" id="fShuffle">🔀 Xáo trộn</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ĐÁNH GIÁ & GIÁO ÁN ============ -->
+<section id="giao-an" class="section alt">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <p class="eyebrow gv-only">Hồ sơ sư phạm &amp; công cụ đánh giá</p>
+        <h2 id="giaoAnTitle">Tự đánh giá sản phẩm &amp; Giáo án 3 bước</h2>
+      </div>
+      <button type="button" class="btn small" id="printSheetBtn">🖨 In / Lưu PDF phiếu đánh giá</button>
+    </div>
+
+    <div class="gv-only">
+      <p class="sub">Kế hoạch dạy học thực hành 3 bước (thời lượng 4 tiết – 180 phút). Nhấn vào từng giai đoạn trên thanh thời gian để xem hoạt động của GV và HS.</p>
+      <div class="timeline" id="timeline"></div>
+      <div class="card info" id="tlInfo">Chọn một giai đoạn trên thanh thời gian.</div>
+    </div>
+
+    <div class="two" id="evalGrid">
+      <div class="card gv-only">
+        <h3>Mục tiêu bài thực hành</h3>
         <ul class="ticks">
           <li><b>Kiến thức:</b> trình bày nguyên lý và chức năng các linh kiện; xác định cách đấu nối.</li>
           <li><b>Kỹ năng:</b> chế tạo vỏ bìa carton; đấu nối mạch điều khiển – động lực; kiểm tra, vận hành, hiệu chỉnh.</li>
@@ -400,51 +466,43 @@
         <h3>Cấp độ kỹ năng cần đạt: <span class="badge">3 – Làm chính xác</span></h3>
         <div class="levels" id="levels"></div>
       </div>
-      <div class="card">
-        <h3>Phiếu đánh giá sản phẩm (10 điểm)</h3>
+      <div class="card" id="rubricCard">
+        <h3>Phiếu tự đánh giá sản phẩm (10 điểm)</h3>
+        <div class="student-meta">
+          <input type="text" id="metaGroup" placeholder="Tên nhóm / Học sinh (vd: Nhóm 4)" aria-label="Tên nhóm hoặc học sinh">
+          <input type="text" id="metaClass" placeholder="Lớp (vd: 8A1)" aria-label="Lớp">
+        </div>
         <table class="rubric"><thead><tr><th>Tiêu chí</th><th>Yêu cầu</th><th>Điểm</th></tr></thead>
         <tbody id="rubric"></tbody></table>
-        <p class="total">Tự chấm: <b id="rubTotal">0</b> / 10</p>
-        <p class="note">Kéo thanh trượt trong cột điểm để tự chấm.</p>
+        <div class="rubric-foot">
+          <p class="total">Tự chấm: <b id="rubTotal">0</b> / 10</p>
+          <button type="button" class="btn small primary" id="printSheetBtn2">🖨 In phiếu kết quả</button>
+        </div>
+        <p class="note">Kéo thanh trượt trong cột điểm để tự chấm, sau đó có thể in hoặc lưu thành file PDF nộp cho giáo viên.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ ÔN TẬP ============ -->
-<section id="on-tap" class="section alt">
-  <div class="wrap">
-    <h2>Ôn tập</h2>
-    <div class="tabs big" id="studyTabs">
-      <button class="on" data-t="quiz">Trắc nghiệm</button>
-      <button data-t="cards">Thẻ ghi nhớ</button>
-    </div>
+<!-- Khối trang in A4 gọn sạch (chỉ hiện khi in) -->
+<section id="printReport" class="print-only" aria-hidden="true"></section>
 
-    <div id="quiz" class="pane on">
-      <div class="card quiz">
-        <div class="q-head"><span id="qNum"></span><span id="qScore"></span></div>
-        <h3 id="qText"></h3>
-        <div id="qOpts" class="opts"></div>
-        <div id="qFb" class="fb"></div>
-        <div class="q-actions"><button class="btn primary" id="qNext" disabled>Câu tiếp →</button></div>
-      </div>
-      <div class="card result" id="qResult" hidden></div>
-    </div>
-
-    <div id="cards" class="pane">
-      <p class="sub">Nhấn vào thẻ để lật. Dùng các nút để chuyển thẻ hoặc xáo trộn.</p>
-      <div class="flash-wrap">
-        <div class="flash" id="flash"><div class="face front" id="fFront"></div><div class="face back" id="fBack"></div></div>
-      </div>
-      <div class="flash-ctrl">
-        <button class="btn" id="fPrev">←</button>
-        <span id="fCount"></span>
-        <button class="btn" id="fNext">→</button>
-        <button class="btn" id="fShuffle">🔀 Xáo trộn</button>
-      </div>
+<!-- Hộp thoại phóng to ảnh (Lightbox) -->
+<div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+  <div class="lb-bar">
+    <span id="lbCount" class="lb-count"></span>
+    <div class="lb-actions">
+      <button type="button" class="lb-btn" id="lbZoom">🔍 Phóng to 2×</button>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Đóng">✕ Đóng</button>
     </div>
   </div>
-</section>
+  <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="" alt="">
+  </div>
+  <button type="button" class="lb-nav next" id="lbNext" aria-label="Ảnh tiếp">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
 
 </main>
 

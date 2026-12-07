@@ -75,9 +75,17 @@
   const X1 = 640, YB = 440, YR = 160;
   const fromSliders = () => clampTarget(REST.x + (+sP.value / 100) * (X1 - REST.x), YB - (+sH.value / 100) * YR);
   const stopAuto = () => { if (S.auto) { S.auto = false; $("#simAuto").textContent = "▶ Tự động trình diễn"; } };
+  const onSlider = (snap) => {
+    stopAuto();
+    S.target = fromSliders();
+    if (snap) { S.hand.x = S.target.x; S.hand.y = S.target.y; }
+    hideHint();
+    refreshNow();
+  };
   [sP, sH].forEach((s) => {
     s.addEventListener("pointerdown", () => { sliding = true; });
-    s.addEventListener("input", () => { stopAuto(); S.target = fromSliders(); hideHint(); });
+    s.addEventListener("input", () => onSlider(false));
+    s.addEventListener("change", () => onSlider(true));
   });
   window.addEventListener("pointerup", () => { sliding = false; });
   window.addEventListener("pointercancel", () => { sliding = false; });
@@ -88,8 +96,9 @@
     if (+sP.value !== p) sP.value = p; if (+sH.value !== h) sH.value = h;
     $("#simPv").textContent = p + "%"; $("#simHv").textContent = h + "%";
   }
-  $("#simIn").onclick = () => { stopAuto(); sP.value = 98; sH.value = 50; S.target = fromSliders(); hideHint(); };
-  $("#simOut").onclick = () => { stopAuto(); sP.value = 0; S.target = fromSliders(); };
+  function refreshNow() { updateLogic(); drawScene(); status(); syncSliders(); }
+  $("#simIn").onclick = () => { stopAuto(); sP.value = 98; sH.value = 50; S.target = fromSliders(); hideHint(); refreshNow(); };
+  $("#simOut").onclick = () => { stopAuto(); sP.value = 0; S.target = fromSliders(); refreshNow(); };
   $("#simTouch").onclick = (e) => {
     S.touchDirect = !S.touchDirect;
     cv.style.touchAction = S.touchDirect ? "none" : "pan-y";
@@ -97,15 +106,18 @@
     e.target.classList.toggle("primary", S.touchDirect);
   };
 
-  const seg = (id, key, map) => {
+  const seg = (id, key) => {
     document.querySelectorAll(`#${id} button`).forEach((b) => b.onclick = () => {
       document.querySelectorAll(`#${id} button`).forEach((x) => x.classList.toggle("on", x === b));
       S[key] = b.dataset.v;
+      refreshNow();
     });
   };
   seg("simJumper", "jumper"); seg("simBatt", "battery"); seg("simWater", "water");
-  $("#simRange").oninput = (e) => { S.range = +e.target.value; $("#simRangeVal").textContent = S.range.toString().replace(".", ",") + " cm"; };
-  $("#simXray").onchange = (e) => { S.xray = e.target.checked; };
+  const onRange = (e) => { S.range = +e.target.value; $("#simRangeVal").textContent = S.range.toString().replace(".", ",") + " cm"; refreshNow(); };
+  $("#simRange").oninput = onRange;
+  $("#simRange").onchange = onRange;
+  $("#simXray").onchange = (e) => { S.xray = e.target.checked; refreshNow(); };
   $("#simAuto").onclick = (e) => {
     S.auto = !S.auto; S.autoT = 0;
     e.target.textContent = S.auto ? "⏹ Dừng tự động" : "▶ Tự động trình diễn";

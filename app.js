@@ -1,16 +1,16 @@
 /* ====== DỮ LIỆU ====== */
 const PARTS = [
   {n:"Hộp pin 3×AAA, dây dài 20cm", img:"g_pin.jpg", c:"dien", spec:"3 pin × 1,5V = 4,5V · vỏ nhựa PP", d:"Nguồn chung cho cả mạch. 4,5V nằm trong dải làm việc 3–5V của cảm biến, relay và bơm.", url:"https://www.thegioiic.com/hop-pin-khay-pin-3xaaa-day-noi-dai-20cm"},
-  {n:"Pin AAA", img:"g_aaa.jpg", c:"dien", spec:"1,5V · 3 viên", d:"Lắp đúng chiều. Bơm tiêu thụ 100–200mA nên pin yếu nhanh – nên dùng pin sạc hoặc có pin dự phòng."},
+  {n:"Pin AAA 1,5V", img:"g_aaa.jpg", c:"dien", spec:"1,5V · 3 viên", d:"Lắp đúng chiều (+)/(−). Bơm tiêu thụ 100–200mA nên pin yếu khá nhanh – nên dùng pin tốt/pin sạc hoặc có pin dự phòng.", url:"https://www.thegioiic.com/pin-aaa-1-5v-maxell"},
   {n:"Module 1 relay 5V kích mức cao/thấp", img:"g_relay.jpg", c:"dien", spec:"Nguồn 5VDC · tải 250V/10A · cách ly opto · jumper H/L", d:"Công tắc điện từ: tín hiệu nhỏ từ cảm biến (chân IN) điều khiển đóng/ngắt tiếp điểm COM–NO cấp nguồn cho bơm. Jumper H/L chọn mức kích hoạt.", url:"https://www.thegioiic.com/module-1-relay-5v-kich-muc-cao-thap"},
   {n:"Cảm biến vật cản hồng ngoại", img:"g_cb.jpg", c:"dien", spec:"3,3–5VDC · phát hiện 1–7cm · ngõ ra TTL", d:"Có LED hồng ngoại phát và LED thu. Khi có vật cản, tia phản xạ làm ngõ ra OUT đổi mức, đèn báo sáng. Biến trở chỉnh khoảng cách/độ nhạy. Ba chân: VCC, GND, OUT.", url:"https://www.thegioiic.com/cam-bien-vat-can-hong-ngoai-khoang-cach-1-7cm-ngo-ra-ttl"},
   {n:"Máy bơm chìm mini 5V", img:"g_bom.jpg", c:"dien", spec:"3–5VDC · 100–200mA · 1,2–1,6 L/phút", d:"Động cơ chống nước. Phải ngập hoàn toàn trong nước khi chạy – không để chạy khô.", url:"https://www.thegioiic.com/may-bom-chim-mini-5v-1-2-1-6l-phut"},
   {n:"Ống nước nhựa dẻo 6mm", img:"g_ong.jpg", c:"dien", spec:"Đường kính trong 6mm · ngoài 8mm", d:"Dẫn nước từ bơm ra vòi. Cần lắp khít miệng bơm (nên thử khi nhận hàng vì loại ống ghi cho bơm R385).", url:"https://www.thegioiic.com/ong-nuoc-nhua-deo-6mm-cho-may-bom-r385"},
   {n:"Dây bẹ đực-cái", img:"g_day.jpg", c:"dien", spec:"Dài 20cm · chân 2,54mm", d:"Đầu cái cắm vào chân module, đầu đực cắm vào cút nối nhanh hoặc chân khác.", url:"https://www.thegioiic.com/day-be-duc-cai-dai-20cm"},
-  {n:"Cút nối dây nhanh", img:"g_wago.jpg", c:"dien", spec:"Loại 2 cổng · 2 cái", d:"Dùng làm thanh nối chung cho dây nguồn (+) và (−), không cần hàn."},
-  {n:"Bìa carton đã cắt", img:"g_carton.jpg", c:"vo", spec:"2 tấm 30×20 · 2 tấm 20×12 · 3 tấm 20×20 · 2 tấm 20×5 (cm)", d:"Vật liệu làm vỏ. Ghi kích thước lên từng tấm để dễ nhận biết khi lắp."},
-  {n:"Súng bắn keo nến", img:"g_glue.jpg", c:"vo", spec:"Keo nến dạng thanh", d:"Dán các tấm bìa. Đầu súng rất nóng – không chạm tay, dán nhanh rồi giữ chặt vài giây cho keo nguội."},
-  {n:"Hộp nhựa trong (khay)", img:"g_tray.jpg", c:"vo", spec:"Đặt vừa trong thân hộp", d:"Khay hứng nước và chứa nước cho bơm chìm."}
+  {n:"Cút nối dây nhanh CH-2", img:"g_wago.jpg", c:"dien", spec:"Loại 2 cổng kẹp lò xo · 2 cái", d:"Dùng làm thanh nối chung cho dây nguồn (+) và (−), thao tác nhấn – kẹp nhanh gọn không cần hàn.", url:"https://www.thegioiic.com/ch2-khop-noi-cut-noi-2-day-10a-220v-co-day-0-5-1-5mm2"},
+  {n:"Bìa carton đã cắt", img:"g_carton.jpg", c:"vo", spec:"2 tấm 30×20 · 2 tấm 20×12 · 3 tấm 20×20 · 2 tấm 20×5 (cm)", d:"Vật liệu làm vỏ mô hình. Ghi kích thước lên từng tấm để dễ nhận biết khi lắp."},
+  {n:"Súng bắn keo nến", img:"g_glue.jpg", c:"vo", spec:"Keo nến silicon · có công tắc", d:"Dán cố định các tấm bìa. Đầu súng rất nóng – không chạm tay, dán nhanh rồi giữ chặt vài giây cho keo nguội.", url:"https://www.thegioiic.com/sung-ban-keo-silicon-5-8mm-110-240vac-20w-co-cong-tac"},
+  {n:"Hộp nhựa trong (khay)", img:"g_tray.jpg", c:"vo", spec:"Đặt vừa trong thân hộp", d:"Khay hứng nước phía dưới vòi, đồng thời chứa nước ngập bơm chìm."}
 ];
 
 const WIRES = [
@@ -108,19 +108,101 @@ const CARDS = [
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const onKeyActivate = (el, fn) => {
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(e); }
+  });
+};
 
-/* ====== NAV ====== */
+/* ====== NAV & CHẾ ĐỘ XEM (HS / GV) ====== */
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
 $$("#nav a").forEach(a => a.onclick = () => $("#nav").classList.remove("open"));
 window.addEventListener("scroll", () => {
   const h = document.documentElement;
-  $("#scrollBar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  $("#scrollBar").style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
   let cur = "";
-  $$("main section").forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+  $$("main section").forEach(s => { if (s.offsetParent !== null && s.getBoundingClientRect().top < 140) cur = s.id; });
   $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 });
 
-/* ====== MÔ PHỎNG ====== */
+(function(){
+  const btns = $$(".role-bar button");
+  function setRole(role, scrollGv){
+    btns.forEach(b => b.classList.toggle("on", b.dataset.role === role));
+    const isHs = role === "hs";
+    document.body.classList.toggle("mode-hs", isHs);
+    const navGa = $("#navGiaoAn"), titleGa = $("#giaoAnTitle");
+    if (navGa) navGa.textContent = isHs ? "Tự đánh giá" : "Đánh giá & Giáo án";
+    if (titleGa) titleGa.textContent = isHs ? "Tự đánh giá sản phẩm (10 điểm)" : "Tự đánh giá sản phẩm & Giáo án 3 bước";
+    if (role === "gv" && scrollGv) {
+      const sec = $("#giao-an");
+      if (sec) sec.scrollIntoView({behavior:"smooth"});
+    }
+  }
+  btns.forEach(b => b.onclick = () => setRole(b.dataset.role, true));
+})();
+
+/* ====== HỘP THOẠI PHÓNG TO ẢNH (LIGHTBOX) ====== */
+const Lightbox = (function(){
+  const lb = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap"), cnt = $("#lbCount");
+  const btnPrev = $("#lbPrev"), btnNext = $("#lbNext"), btnZoom = $("#lbZoom"), btnClose = $("#lbClose"), stage = $("#lbStage");
+  let list = [], idx = 0, zoomed = false, lastFocus = null;
+
+  function setZoom(z){
+    zoomed = z;
+    lb.classList.toggle("zoomed", zoomed);
+    btnZoom.textContent = zoomed ? "🔎 Thu nhỏ" : "🔍 Phóng to 2×";
+    if (!zoomed) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  }
+  function show(){
+    const it = list[idx];
+    setZoom(false);
+    img.src = it.src;
+    img.alt = it.alt || "";
+    cap.innerHTML = it.cap || "";
+    cnt.textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : "";
+    btnPrev.hidden = list.length <= 1;
+    btnNext.hidden = list.length <= 1;
+  }
+  function open(items, start, trigger){
+    list = items; idx = start || 0; lastFocus = trigger || document.activeElement;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    show();
+    btnClose.focus();
+  }
+  function close(){
+    if (lb.hidden) return;
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  btnClose.onclick = close;
+  btnZoom.onclick = () => setZoom(!zoomed);
+  img.onclick = e => { e.stopPropagation(); setZoom(!zoomed); };
+  stage.onclick = e => { if (e.target === stage) close(); };
+  btnPrev.onclick = () => { idx = (idx - 1 + list.length) % list.length; show(); };
+  btnNext.onclick = () => { idx = (idx + 1) % list.length; show(); };
+  window.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft" && list.length > 1) btnPrev.onclick();
+    else if (e.key === "ArrowRight" && list.length > 1) btnNext.onclick();
+  });
+
+  // Kích hoạt cho các hình tĩnh có class .zoomable (vd: Sơ đồ khối)
+  $$("figure.zoomable").forEach(fig => {
+    fig.tabIndex = 0; fig.setAttribute("role", "button");
+    const launch = () => open([{src: fig.dataset.zoom, alt: fig.dataset.cap, cap: `<b>${fig.dataset.cap}</b>`}], 0, fig);
+    fig.onclick = launch;
+    onKeyActivate(fig, launch);
+  });
+
+  return { open };
+})();
+
+/* ====== MINH HOẠ NHANH NGUYÊN LÝ ====== */
 (function(){
   const demo = $("#demo"), btn = $("#handBtn"), txt = $("#demoText");
   let on = false;
@@ -142,9 +224,17 @@ window.addEventListener("scroll", () => {
 /* ====== LINH KIỆN ====== */
 (function(){
   const box = $("#parts");
+  const gallery = PARTS.map(p => ({
+    src: `assets/${p.img}`,
+    alt: p.n,
+    cap: `<b>${p.n}</b> (${p.spec}) — ${p.d}`
+  }));
   box.innerHTML = PARTS.map((p,i) => `
-    <article class="part" data-c="${p.c}" data-i="${i}">
-      <img src="assets/${p.img}" alt="${p.n}" loading="lazy">
+    <article class="part" data-c="${p.c}" data-i="${i}" tabindex="0" role="button" aria-expanded="false">
+      <div class="part-img-wrap">
+        <img src="assets/${p.img}" alt="${p.n}" loading="lazy">
+        <button type="button" class="zoom-icon" data-zi="${i}" aria-label="Phóng to ảnh ${p.n}" title="Phóng to ảnh">🔍</button>
+      </div>
       <div class="body">
         <span class="tag">${p.c==="dien" ? "Linh kiện điện" : "Vật liệu làm vỏ"}</span>
         <h4>${p.n}</h4>
@@ -152,7 +242,17 @@ window.addEventListener("scroll", () => {
         <div class="more">${p.d}${p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">Xem trên thegioiic.com ↗</a>` : ""}</div>
       </div>
     </article>`).join("");
-  $$(".part", box).forEach(el => el.onclick = e => { if (e.target.tagName !== "A") el.classList.toggle("open"); });
+  $$(".zoom-icon", box).forEach(zb => {
+    zb.onclick = e => { e.stopPropagation(); Lightbox.open(gallery, +zb.dataset.zi, zb); };
+  });
+  const toggleCard = el => {
+    const open = el.classList.toggle("open");
+    el.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  $$(".part", box).forEach(el => {
+    el.onclick = e => { if (e.target.tagName !== "A" && !e.target.closest(".zoom-icon")) toggleCard(el); };
+    onKeyActivate(el, e => { if (e.target === el) toggleCard(el); });
+  });
   $$("#partFilter button").forEach(b => b.onclick = () => {
     $$("#partFilter button").forEach(x => x.classList.toggle("on", x === b));
     $$(".part", box).forEach(el => el.style.display = (b.dataset.f === "all" || el.dataset.c === b.dataset.f) ? "" : "none");
@@ -163,7 +263,7 @@ window.addEventListener("scroll", () => {
 (function(){
   const svg = $("#wiring"), list = $("#wireList"), info = $("#wireInfo");
   $$(".wire", svg).forEach(w => w.style.setProperty("--c", w.dataset.c));
-  list.innerHTML = WIRES.map(w => `<li data-id="${w.id}"><span class="sw" style="background:${w.c}"></span>${w.t}</li>`).join("");
+  list.innerHTML = WIRES.map(w => `<li data-id="${w.id}" tabindex="0" role="button"><span class="sw" style="background:${w.c}"></span>${w.t}</li>`).join("");
   const clear = () => { $$(".wire", svg).forEach(x => x.classList.remove("on")); svg.classList.remove("dim"); $$("li", list).forEach(x => x.classList.remove("on")); };
   const pick = id => {
     clear();
@@ -172,24 +272,49 @@ window.addEventListener("scroll", () => {
     $(`li[data-id="${id}"]`, list).classList.add("on");
     info.innerHTML = `<b>${w.t}</b><br>${w.d}`;
   };
-  $$("li", list).forEach(li => { li.onmouseenter = () => pick(li.dataset.id); li.onclick = () => pick(li.dataset.id); });
+  $$("li", list).forEach(li => {
+    li.onmouseenter = () => pick(li.dataset.id);
+    li.onclick = () => pick(li.dataset.id);
+    li.onfocus = () => pick(li.dataset.id);
+    onKeyActivate(li, () => pick(li.dataset.id));
+  });
   $$(".wire", svg).forEach(g => g.onmouseenter = () => pick(g.id));
-  list.onmouseleave = () => {};
 })();
 
-/* ====== QUY TRÌNH ====== */
+/* ====== QUY TRÌNH 12 BƯỚC ====== */
+let getDoneSteps = () => [], syncPrintReport = () => {};
 (function(){
   const KEY = "ruatay_steps_v1";
   let done = JSON.parse(localStorage.getItem(KEY) || "[]");
+  getDoneSteps = () => done.slice();
   let cur = 0;
   const tabs = $("#stepTabs"), view = $("#stepView");
-  tabs.innerHTML = STEPS.map((s,i) => `<button data-i="${i}" title="${s.n}">${i+1}</button>`).join("");
+  // Xây dựng bộ sưu tập tất cả ảnh của 12 bước để xem liên hoàn trong Lightbox
+  const stepGallery = [];
+  STEPS.forEach((s, si) => {
+    s.img.forEach((f, ii) => {
+      stepGallery.push({
+        stepIdx: si, imgIdx: ii,
+        src: `assets/${f}`,
+        alt: `Bước ${si+1}: ${s.n}`,
+        cap: `<b>Bước ${si+1}. ${s.n}</b>${s.img.length > 1 ? ` (ảnh ${ii+1}/${s.img.length})` : ""} — ${s.req[0]}`
+      });
+    });
+  });
+
+  tabs.innerHTML = STEPS.map((s,i) => `<button data-i="${i}" title="Bước ${i+1}: ${s.n}">${i+1}</button>`).join("");
   $("#stepTable tbody").innerHTML = STEPS.map((s,i) => `<tr><td>${i+1}</td><td><b>${s.n}</b></td><td>${s.req.map(r=>"– "+r).join("<br>")}</td></tr>`).join("");
-  const save = () => localStorage.setItem(KEY, JSON.stringify(done));
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(done)); syncPrintReport(); };
   function render(){
     const s = STEPS[cur];
     view.innerHTML = `<div class="card step">
-      <div class="imgs">${s.img.map(f => `<img src="assets/${f}" alt="Bước ${cur+1}">`).join("")}</div>
+      <div class="imgs">${s.img.map((f, ii) => {
+        const gIdx = stepGallery.findIndex(g => g.stepIdx === cur && g.imgIdx === ii);
+        return `<div class="step-img-wrap" data-gi="${gIdx}" tabindex="0" role="button" aria-label="Phóng to ảnh bước ${cur+1}">
+          <img src="assets/${f}" alt="Bước ${cur+1}: ${s.n}">
+          <span class="zoom-pill">🔍 Nhấn để phóng to</span>
+        </div>`;
+      }).join("")}</div>
       <div>
         <div class="grp">${s.g}</div>
         <h3>Bước ${cur+1}. ${s.n}</h3>
@@ -197,6 +322,11 @@ window.addEventListener("scroll", () => {
         ${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ""}
         <label class="check"><input type="checkbox" id="stepDone" ${done.includes(cur) ? "checked" : ""}> Đã xong bước này</label>
       </div></div>`;
+    $$(".step-img-wrap", view).forEach(w => {
+      const launch = () => Lightbox.open(stepGallery, +w.dataset.gi, w);
+      w.onclick = launch;
+      onKeyActivate(w, launch);
+    });
     $("#stepDone").onchange = e => {
       done = e.target.checked ? [...new Set([...done, cur])] : done.filter(x => x !== cur);
       save(); refresh();
@@ -220,37 +350,90 @@ window.addEventListener("scroll", () => {
 (function(){
   const box = $("#faults");
   box.innerHTML = FAULTS.map((f,i) => `<div class="fault" data-t="${(f.s+" "+f.c+" "+f.f).toLowerCase()}">
-    <button>${i+1}. ${f.s}</button>
+    <button type="button" aria-expanded="false">${i+1}. ${f.s}</button>
     <div class="body"><div><b>Nguyên nhân</b>${f.c}</div><div class="fix"><b>Cách khắc phục</b>${f.f}</div></div></div>`).join("");
-  $$(".fault button", box).forEach(b => b.onclick = () => b.parentElement.classList.toggle("open"));
+  $$(".fault button", box).forEach(b => b.onclick = () => {
+    const open = b.parentElement.classList.toggle("open");
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   $("#faultSearch").oninput = e => {
     const q = e.target.value.trim().toLowerCase();
     $$(".fault", box).forEach(el => el.style.display = el.dataset.t.includes(q) ? "" : "none");
   };
 })();
 
-/* ====== GIÁO ÁN ====== */
+/* ====== GIÁO ÁN, RUBRIC & IN PHIẾU ĐÁNH GIÁ ====== */
 (function(){
   const tl = $("#timeline"), info = $("#tlInfo");
-  tl.innerHTML = TL.map((t,i) => `<div class="tl" data-i="${i}" style="flex:${t.m} 1 0;min-width:96px;background:${t.col}">${t.n}<small>${t.m} phút</small></div>`).join("");
+  tl.innerHTML = TL.map((t,i) => `<div class="tl" data-i="${i}" tabindex="0" role="button" style="flex:${t.m} 1 0;min-width:96px;background:${t.col}">${t.n}<small>${t.m} phút</small></div>`).join("");
   const pick = i => {
     $$(".tl", tl).forEach((x,j) => x.classList.toggle("on", i === j));
     info.innerHTML = `<b>${TL[i].n} – ${TL[i].m} phút</b><br>${TL[i].d}`;
   };
-  $$(".tl", tl).forEach(el => el.onclick = () => pick(+el.dataset.i));
+  $$(".tl", tl).forEach(el => {
+    el.onclick = () => pick(+el.dataset.i);
+    onKeyActivate(el, () => pick(+el.dataset.i));
+  });
   pick(2);
+
   $("#levels").innerHTML = LEVELS.map(l => `<div class="lv ${l[0].startsWith("3") ? "target" : ""}"><b>${l[0]}</b> – ${l[1]}</div>`).join("");
   $("#rubric").innerHTML = RUBRIC.map((r,i) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>
-    <td><input type="range" min="0" max="${r[2]}" step="0.5" value="0" data-i="${i}"><small><span id="rv${i}">0</span>/${r[2]}</small></td></tr>`).join("");
+    <td><input type="range" min="0" max="${r[2]}" step="0.5" value="0" data-i="${i}" aria-label="Điểm ${r[0]}"><small><span id="rv${i}">0</span>/${r[2]}</small></td></tr>`).join("");
+
+  const META_KEY = "ruatay_meta_v1";
+  const metaSaved = JSON.parse(localStorage.getItem(META_KEY) || "{}");
+  const mGroup = $("#metaGroup"), mClass = $("#metaClass");
+  if (metaSaved.g) mGroup.value = metaSaved.g;
+  if (metaSaved.c) mClass.value = metaSaved.c;
+  const saveMeta = () => { localStorage.setItem(META_KEY, JSON.stringify({g: mGroup.value, c: mClass.value})); buildPrintSheet(); };
+  mGroup.oninput = saveMeta; mClass.oninput = saveMeta;
+
   const upd = () => {
     let t = 0;
     $$("#rubric input").forEach(inp => { $("#rv" + inp.dataset.i).textContent = inp.value; t += +inp.value; });
     $("#rubTotal").textContent = t;
+    buildPrintSheet();
   };
-  $$("#rubric input").forEach(i => i.oninput = upd);
+  $$("#rubric input").forEach(i => { i.oninput = upd; i.onchange = upd; });
+
+  function buildPrintSheet(){
+    const done = getDoneSteps();
+    const scores = $$("#rubric input").map(inp => +inp.value);
+    const total = scores.reduce((a, b) => a + b, 0);
+    const grp = esc(mGroup.value.trim()) || "........................................";
+    const cls = esc(mClass.value.trim()) || "....................";
+    const today = new Date().toLocaleDateString("vi-VN");
+    $("#printReport").innerHTML = `
+      <div class="pr-head">
+        <div><b>TRƯỜNG ĐH CÔNG NGHỆ KỸ THUẬT TP.HCM – VIỆN SƯ PHẠM KỸ THUẬT</b><br><small>Học phần Giáo dục STEM · Chủ đề Công nghệ 8: Mô hình máy rửa tay tự động</small></div>
+        <div class="pr-date">Ngày: ${today}</div>
+      </div>
+      <h1>PHIẾU TỰ ĐÁNH GIÁ SẢN PHẨM &amp; TIẾN ĐỘ LẮP RÁP</h1>
+      <p class="pr-meta"><b>Nhóm / Học sinh:</b> ${grp} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Lớp:</b> ${cls} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Tiến độ:</b> ${done.length}/${STEPS.length} bước</p>
+      <h2>1. Bảng tự chấm điểm sản phẩm</h2>
+      <table>
+        <thead><tr><th>TT</th><th>Tiêu chí</th><th>Yêu cầu cần đạt</th><th>Điểm tối đa</th><th>Điểm tự chấm</th></tr></thead>
+        <tbody>
+          ${RUBRIC.map((r,i) => `<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><b>${scores[i]}</b></td></tr>`).join("")}
+          <tr><td colspan="3" style="text-align:right"><b>Tổng cộng</b></td><td><b>10</b></td><td><b>${total} / 10</b></td></tr>
+        </tbody>
+      </table>
+      <h2>2. Bảng kiểm 12 bước quy trình lắp ráp</h2>
+      <div class="pr-steps">
+        ${STEPS.map((s,i) => `<div class="pr-step">${done.includes(i) ? "☑" : "☐"} <b>Bước ${i+1}:</b> ${s.n}</div>`).join("")}
+      </div>
+      <p class="pr-sign"><b>Nhận xét / Rút kinh nghiệm của nhóm:</b> .................................................................................................................................................<br>....................................................................................................................................................................................................................</p>
+    `;
+  }
+  syncPrintReport = buildPrintSheet;
+  buildPrintSheet();
+  window.addEventListener("beforeprint", buildPrintSheet);
+  const triggerPrint = () => { buildPrintSheet(); window.print(); };
+  $("#printSheetBtn").onclick = triggerPrint;
+  $("#printSheetBtn2").onclick = triggerPrint;
 })();
 
-/* ====== ÔN TẬP ====== */
+/* ====== ÔN TẬP (TRẮC NGHIỆM CÓ XEM LẠI CÂU SAI + THẺ GHI NHỚ) ====== */
 (function(){
   $$("#studyTabs button").forEach(b => b.onclick = () => {
     $$("#studyTabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -258,38 +441,81 @@ window.addEventListener("scroll", () => {
   });
 
   /* quiz */
-  let order, idx, score, locked;
-  const start = () => { order = shuffle(QUIZ); idx = 0; score = 0; $("#qResult").hidden = true; $(".quiz").hidden = false; show(); };
+  let order, idx, score, locked, history;
+  const start = (subset) => {
+    order = shuffle(subset || QUIZ);
+    idx = 0; score = 0; history = [];
+    $("#qResult").hidden = true;
+    $(".quiz").hidden = false;
+    show();
+  };
   function show(){
     const q = order[idx]; locked = false;
     $("#qNum").textContent = `Câu ${idx+1}/${order.length}`;
-    $("#qScore").textContent = `Điểm: ${score}`;
+    $("#qScore").textContent = `Điểm: ${score}/${idx}`;
     $("#qText").textContent = q.q;
     $("#qFb").textContent = "";
     $("#qNext").disabled = true;
-    $("#qNext").textContent = idx === order.length - 1 ? "Xem kết quả" : "Câu tiếp →";
+    $("#qNext").textContent = idx === order.length - 1 ? "Xem kết quả →" : "Câu tiếp →";
     const opts = shuffle(q.a.map((t,i) => ({t, ok: i === q.k})));
-    $("#qOpts").innerHTML = opts.map((o,i) => `<button class="opt" data-ok="${o.ok}">${String.fromCharCode(65+i)}. ${o.t}</button>`).join("");
+    $("#qOpts").innerHTML = opts.map((o,i) => `<button type="button" class="opt" data-ok="${o.ok}" data-txt="${o.t.replace(/"/g,'&quot;')}">${String.fromCharCode(65+i)}. ${o.t}</button>`).join("");
     $$(".opt").forEach(b => b.onclick = () => {
       if (locked) return; locked = true;
       const ok = b.dataset.ok === "true";
       if (ok) score++;
       $$(".opt").forEach(x => { x.disabled = true; if (x.dataset.ok === "true") x.classList.add("right"); });
       if (!ok) b.classList.add("wrong");
+      history.push({ q: q.q, chosen: b.dataset.txt, right: q.a[q.k], ok, e: q.e, src: q });
       $("#qFb").innerHTML = (ok ? "✅ Chính xác! " : "❌ Chưa đúng. ") + q.e;
-      $("#qScore").textContent = `Điểm: ${score}`;
+      $("#qScore").textContent = `Điểm: ${score}/${idx+1}`;
       $("#qNext").disabled = false;
     });
   }
-  $("#qNext").onclick = () => {
-    if (idx < order.length - 1) { idx++; show(); return; }
+  function renderResult(){
     $(".quiz").hidden = true;
     const r = $("#qResult"); r.hidden = false;
     const pct = Math.round(score / order.length * 100);
-    r.innerHTML = `<div class="big">${score}/${order.length}</div><p>${pct >= 80 ? "Xuất sắc! Bạn đã nắm vững bài." : pct >= 50 ? "Khá tốt – hãy xem lại các câu sai ở mục Quy trình và Sai hỏng." : "Cần ôn thêm – quay lại mục Linh kiện và Sơ đồ nhé."}</p><button class="btn primary" id="qAgain">Làm lại</button>`;
-    $("#qAgain").onclick = start;
+    const wrongList = history.filter(h => !h.ok);
+    const rightCount = history.length - wrongList.length;
+    r.innerHTML = `
+      <div class="big">${score}/${order.length} <small>(${pct}%)</small></div>
+      <p>${pct >= 80 ? "🎉 Xuất sắc! Bạn đã nắm vững nguyên lý và quy trình lắp ráp." : pct >= 50 ? "👍 Khá tốt! Hãy xem lại các câu chưa đúng bên dưới để nhớ kỹ hơn." : "📚 Cần ôn thêm – hãy đọc giải thích các câu sai bên dưới rồi thử lại nhé."}</p>
+      <div class="res-btns">
+        <button type="button" class="btn primary" id="qAgain">🔄 Làm lại toàn bộ (15 câu)</button>
+        ${wrongList.length ? `<button type="button" class="btn" id="qRetryWrong">🎯 Làm lại câu sai (${wrongList.length} câu)</button>` : ""}
+      </div>
+      <div class="rev-wrap">
+        <div class="rev-head">
+          <h4>Chi tiết bài làm</h4>
+          <div class="filter" id="revFilter">
+            <button type="button" class="on" data-rf="all">Tất cả (${history.length})</button>
+            <button type="button" data-rf="wrong">Câu sai (${wrongList.length})</button>
+            <button type="button" data-rf="right">Câu đúng (${rightCount})</button>
+          </div>
+        </div>
+        <div class="rev-list" id="revList">
+          ${history.map((h, i) => `
+            <div class="rev-item ${h.ok ? "ok" : "bad"}" data-st="${h.ok ? "right" : "wrong"}">
+              <div class="rev-q"><span>${h.ok ? "✅" : "❌"}</span> <b>Câu ${i+1}:</b> ${h.q}</div>
+              <div class="rev-a">Bạn chọn: <b>${h.chosen}</b> ${h.ok ? "" : `· Đáp án đúng: <b class="cor">${h.right}</b>`}</div>
+              <div class="rev-e">💡 ${h.e}</div>
+            </div>`).join("")}
+        </div>
+      </div>`;
+    $("#qAgain").onclick = () => start(QUIZ);
+    if ($("#qRetryWrong")) $("#qRetryWrong").onclick = () => start(wrongList.map(h => h.src));
+    $$("#revFilter button", r).forEach(b => b.onclick = () => {
+      $$("#revFilter button", r).forEach(x => x.classList.toggle("on", x === b));
+      const f = b.dataset.rf;
+      $$(".rev-item", r).forEach(it => it.style.display = (f === "all" || it.dataset.st === f) ? "" : "none");
+    });
+  }
+  $("#qNext").onclick = () => {
+    if (idx < order.length - 1) { idx++; show(); }
+    else renderResult();
   };
-  start();
+  $("#qShuffle").onclick = () => start(QUIZ);
+  start(QUIZ);
 
   /* flashcards */
   let deck = CARDS.slice(), fi = 0;
@@ -300,13 +526,18 @@ window.addEventListener("scroll", () => {
     $("#fBack").textContent = deck[fi][1];
     $("#fCount").textContent = `${fi+1} / ${deck.length}`;
   }
-  flash.onclick = () => flash.classList.toggle("flip");
+  const flipCard = () => flash.classList.toggle("flip");
+  flash.onclick = flipCard;
+  flash.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); $("#fPrev").onclick(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); $("#fNext").onclick(); }
+  });
   $("#fPrev").onclick = () => { fi = (fi - 1 + deck.length) % deck.length; fshow(); };
   $("#fNext").onclick = () => { fi = (fi + 1) % deck.length; fshow(); };
   $("#fShuffle").onclick = () => { deck = shuffle(deck); fi = 0; fshow(); };
   fshow();
 })();
-
 
 /* ====== BẢN PHÁC CẤU TRÚC ====== */
 (function(){
@@ -318,6 +549,13 @@ window.addEventListener("scroll", () => {
     const g = $("#sk" + k, svg); if (!g) return;
     svg.classList.add("dim"); g.classList.add("on"); $(`li[data-k="${k}"]`, list).classList.add("on");
   };
-  $$("li", list).forEach(li => { li.onmouseenter = () => pick(li.dataset.k); li.onclick = () => pick(li.dataset.k); });
+  $$("li", list).forEach(li => {
+    li.tabIndex = 0;
+    li.setAttribute("role", "button");
+    li.onmouseenter = () => pick(li.dataset.k);
+    li.onclick = () => pick(li.dataset.k);
+    li.onfocus = () => pick(li.dataset.k);
+    onKeyActivate(li, () => pick(li.dataset.k));
+  });
   list.onmouseleave = () => { if (matchMedia("(hover:hover)").matches) clear(); };
 })();
