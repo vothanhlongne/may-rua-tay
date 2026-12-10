@@ -1,5 +1,5 @@
 /*! Mô phỏng tương tác máy rửa tay tự động | Thiết kế & lập trình: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) */
-/* ===== MÔ PHỎNG TƯƠNG TÁC: CÁNH TAY – MÁY RỬA TAY TỰ ĐỘNG ===== */
+/* ===== MÔ PHỎNG TƯƠNG TÁC: CÁNH TAY – MÁY RỬA TAY TỰ ĐỘNG & CHẨN ĐOÁN SỰ CỐ ===== */
 (function () {
   const cv = document.getElementById("simCanvas");
   if (!cv) return;
@@ -7,7 +7,7 @@
   const W = 900, H = 520, SC = 28;                      // 1 cm = 28 px
   const ratio = Math.min(2.5, window.devicePixelRatio || 1);
   const coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-  // Khung nhìn: màn hình hẹp (điện thoại) được phóng to vào vùng máy (gồm cả khay trước và cốc cấp nước sau)
+
   let VIEW = { x: 0, y: 0, w: W, h: H }, compact = false, fs = 1, inited = false;
   function applyView() {
     const c = cv.parentElement.clientWidth < 620;
@@ -19,16 +19,19 @@
     cv.style.aspectRatio = VIEW.w + " / " + VIEW.h;
   }
   applyView();
-  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(applyView)).observe(cv.parentElement); else window.addEventListener("resize", applyView);
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(applyView)).observe(cv.parentElement);
+  else window.addEventListener("resize", applyView);
 
-  const SENS = { x: 586, y: 216 };                      // mắt cảm biến (mặt dưới tấm che ngăn trên)
-  const NOZ = { x: 648, y: 238 };                       // đầu vòi hướng thẳng vào lòng khay hứng
+  const SENS = { x: 586, y: 216 };
+  const NOZ = { x: 648, y: 238 };
   const REST = { x: 225, y: 360 };
-  // Ống nước 6mm: từ bơm chìm trong cốc cấp phía sau → xuyên vách đứng vào ngăn trên → luồn xuống đầu vòi
   const TUBE = [[781, 420], [781, 150], [648, 150], [648, 238]];
   const TUBE_LEN = [];
   let tl = 0;
-  for (let i = 1; i < TUBE.length; i++) { tl += Math.hypot(TUBE[i][0] - TUBE[i - 1][0], TUBE[i][1] - TUBE[i - 1][1]); TUBE_LEN.push(tl); }
+  for (let i = 1; i < TUBE.length; i++) {
+    tl += Math.hypot(TUBE[i][0] - TUBE[i - 1][0], TUBE[i][1] - TUBE[i - 1][1]);
+    TUBE_LEN.push(tl);
+  }
   function tubePoint(s) {
     s = ((s % tl) + tl) % tl;
     for (let i = 0; i < TUBE_LEN.length; i++) {
@@ -42,10 +45,66 @@
 
   const S = {
     hand: { x: REST.x, y: REST.y }, target: { x: REST.x, y: REST.y },
-    range: 6, jumper: "L", battery: "new", water: "ok", xray: false, auto: false, autoT: 0,
-    drops: [], splash: [], ripples: [], acc: 0, wet: 0, fan: 0, flowS: 0,
-    detected: false, dist: null, wantRelay: false, chatter: false, relay: false, pump: false, flow: false, pointerIn: false
+    range: 6, jumper: "L", flap: "clear", battery: "new", water: "ok",
+    stemDelay: false, stemUsb: false, delayLeft: 0, delayLatched: false, prevDetected: false,
+    supplyLvl: 1.0, catchLvl: 0.14,
+    xray: false, auto: false, autoT: 0, soundOn: false,
+    drops: [], splash: [], ripples: [], acc: 0, wet: 0, fan: 0, flowS: 1,
+    handDetected: false, detected: false, dist: null, wantRelay: false,
+    chatter: false, relay: false, prevRelay: false, pump: false, waterOk: true, flow: false
   };
+
+  /* ---------- WEB AUDIO (TIẾNG RELAY "TÁCH" & DÒNG NƯỚC) ---------- */
+  const Sound = (function () {
+    let actx = null, waterGain = null, motorGain = null, motorOsc = null;
+    function ensure() {
+      if (actx) { if (actx.state === "suspended") actx.resume(); return true; }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      actx = new AC();
+      // Tiếng nước chảy nhẹ (filtered noise)
+      const buf = actx.createBuffer(1, actx.sampleRate * 1.5, actx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const noise = actx.createBufferSource();
+      noise.buffer = buf; noise.loop = true;
+      const bp = actx.createBiquadFilter();
+      bp.type = "bandpass"; bp.frequency.value = 1150; bp.Q.value = 0.9;
+      waterGain = actx.createGain(); waterGain.gain.value = 0;
+      noise.connect(bp); bp.connect(waterGain); waterGain.connect(actx.destination);
+      noise.start();
+      // Tiếng mô-tơ bơm chìm êm
+      motorOsc = actx.createOscillator();
+      motorOsc.type = "triangle"; motorOsc.frequency.value = 135;
+      motorGain = actx.createGain(); motorGain.gain.value = 0;
+      motorOsc.connect(motorGain); motorGain.connect(actx.destination);
+      motorOsc.start();
+      return true;
+    }
+    function click(closing) {
+      if (!S.soundOn || !ensure()) return;
+      const now = actx.currentTime;
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(closing ? 1080 : 680, now);
+      osc.frequency.exponentialRampToValueAtTime(190, now + 0.022);
+      g.gain.setValueAtTime(closing ? 0.16 : 0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+      osc.connect(g); g.connect(actx.destination);
+      osc.start(now); osc.stop(now + 0.025);
+    }
+    function updateContinuous(pump, flow, dry) {
+      if (!actx) return;
+      const now = actx.currentTime;
+      const wg = (S.soundOn && flow) ? 0.045 : 0;
+      const mg = (S.soundOn && pump) ? (dry ? 0.045 : 0.018) : 0;
+      if (motorOsc) motorOsc.frequency.setTargetAtTime(dry ? 210 : 132, now, 0.04);
+      if (waterGain) waterGain.gain.setTargetAtTime(wg, now, 0.04);
+      if (motorGain) motorGain.gain.setTargetAtTime(mg, now, 0.04);
+    }
+    return { ensure, click, updateContinuous };
+  })();
 
   /* ---------- ĐIỀU KHIỂN ---------- */
   const $ = (s) => document.querySelector(s);
@@ -65,14 +124,17 @@
     if (S.auto || !usable(e)) return;
     if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { S.target = toLogical(e); hideHint(); }
   });
-  cv.addEventListener("pointerdown", (e) => { if (S.auto || !usable(e)) return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} S.target = toLogical(e); hideHint(); });
+  cv.addEventListener("pointerdown", (e) => {
+    if (S.auto || !usable(e)) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    S.target = toLogical(e); hideHint();
+  });
   cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !S.auto) S.target = { x: REST.x, y: REST.y }; });
   const hint = $("#simHint");
   if (hint && coarse) hint.textContent = "👇 Dùng nút và thanh trượt bên dưới để đưa tay vào / rút tay ra";
   function hideHint() { if (hint) hint.style.opacity = 0; }
   setTimeout(hideHint, 7000);
 
-  /* --- điều khiển cho điện thoại: nút + thanh trượt --- */
   const sP = $("#simP"), sH = $("#simH"); let sliding = false;
   const X1 = 620, YB = 440, YR = 160;
   const fromSliders = () => clampTarget(REST.x + (+sP.value / 100) * (X1 - REST.x), YB - (+sH.value / 100) * YR);
@@ -95,12 +157,17 @@
     if (sliding) return;
     const p = Math.round(Math.max(0, Math.min(1, (S.hand.x - REST.x) / (X1 - REST.x))) * 100);
     const h = Math.round(Math.max(0, Math.min(1, (YB - S.hand.y) / YR)) * 100);
-    if (+sP.value !== p) sP.value = p; if (+sH.value !== h) sH.value = h;
+    if (+sP.value !== p) sP.value = p;
+    if (+sH.value !== h) sH.value = h;
     $("#simPv").textContent = p + "%"; $("#simHv").textContent = h + "%";
   }
-  function refreshNow() { updateLogic(); drawScene(); status(); syncSliders(); }
-  $("#simIn").onclick = () => { stopAuto(); sP.value = 96; sH.value = 52; S.target = fromSliders(); hideHint(); refreshNow(); };
-  $("#simOut").onclick = () => { stopAuto(); sP.value = 0; S.target = fromSliders(); refreshNow(); };
+
+  function refreshNow() { updateLogic(0); drawScene(); status(); syncSliders(); }
+  function moveHandIn() { stopAuto(); sP.value = 96; sH.value = 52; S.target = fromSliders(); hideHint(); refreshNow(); }
+  function moveHandOut() { stopAuto(); sP.value = 0; S.target = fromSliders(); refreshNow(); }
+
+  $("#simIn").onclick = moveHandIn;
+  $("#simOut").onclick = moveHandOut;
   $("#simTouch").onclick = (e) => {
     S.touchDirect = !S.touchDirect;
     cv.style.touchAction = S.touchDirect ? "none" : "pan-y";
@@ -108,54 +175,156 @@
     e.target.classList.toggle("primary", S.touchDirect);
   };
 
-  const seg = (id, key) => {
+  function setSegUI(id, val) {
+    document.querySelectorAll(`#${id} button`).forEach((x) => x.classList.toggle("on", x.dataset.v === val));
+  }
+  const seg = (id, key, onExtra) => {
     document.querySelectorAll(`#${id} button`).forEach((b) => b.onclick = () => {
-      document.querySelectorAll(`#${id} button`).forEach((x) => x.classList.toggle("on", x === b));
+      setSegUI(id, b.dataset.v);
       S[key] = b.dataset.v;
+      if (onExtra) onExtra(b.dataset.v);
       refreshNow();
     });
   };
-  seg("simJumper", "jumper"); seg("simBatt", "battery"); seg("simWater", "water");
-  const onRange = (e) => { S.range = +e.target.value; $("#simRangeVal").textContent = S.range.toString().replace(".", ",") + " cm"; refreshNow(); };
+  seg("simJumper", "jumper");
+  seg("simFlap", "flap");
+  seg("simBatt", "battery");
+  seg("simWater", "water", (v) => { if (v === "ok" && S.supplyLvl < 0.28) S.supplyLvl = 1.0; });
+
+  const onRange = (e) => {
+    S.range = +e.target.value;
+    $("#simRangeVal").textContent = S.range.toString().replace(".", ",") + " cm";
+    refreshNow();
+  };
   $("#simRange").oninput = onRange;
   $("#simRange").onchange = onRange;
   $("#simXray").onchange = (e) => { S.xray = e.target.checked; refreshNow(); };
+
+  if ($("#simDelay")) {
+    $("#simDelay").onchange = (e) => {
+      S.stemDelay = e.target.checked;
+      S.delayLeft = 0; S.delayLatched = false;
+      refreshNow();
+    };
+  }
+  if ($("#simUsb")) {
+    $("#simUsb").onchange = (e) => { S.stemUsb = e.target.checked; refreshNow(); };
+  }
+  if ($("#simPour")) {
+    $("#simPour").onclick = () => {
+      S.supplyLvl = 1.0; S.catchLvl = 0.14; S.water = "ok";
+      setSegUI("simWater", "ok");
+      refreshNow();
+    };
+  }
+  if ($("#simSound")) {
+    $("#simSound").onclick = (e) => {
+      S.soundOn = !S.soundOn;
+      if (S.soundOn) Sound.ensure();
+      Sound.updateContinuous(S.pump, S.flow, !S.waterOk);
+      e.target.textContent = S.soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      e.target.setAttribute("aria-pressed", S.soundOn ? "true" : "false");
+      e.target.classList.toggle("primary", S.soundOn);
+    };
+  }
+
   $("#simAuto").onclick = (e) => {
     S.auto = !S.auto; S.autoT = 0;
     e.target.textContent = S.auto ? "⏹ Dừng tự động" : "▶ Tự động trình diễn";
     if (!S.auto) S.target = { x: REST.x, y: REST.y };
   };
-  $("#simReset").onclick = () => {
+
+  function resetAll() {
     S.target = { x: REST.x, y: REST.y }; S.hand = { x: REST.x, y: REST.y };
     S.auto = false; $("#simAuto").textContent = "▶ Tự động trình diễn";
-    [["simJumper", "L"], ["simBatt", "new"], ["simWater", "ok"]].forEach(([id, v]) => {
-      document.querySelectorAll(`#${id} button`).forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-    });
-    S.jumper = "L"; S.battery = "new"; S.water = "ok";
-    $("#simRange").value = 6; $("#simRange").oninput({ target: $("#simRange") });
+    [["simJumper", "L"], ["simFlap", "clear"], ["simBatt", "new"], ["simWater", "ok"]].forEach(([id, v]) => setSegUI(id, v));
+    S.jumper = "L"; S.flap = "clear"; S.battery = "new"; S.water = "ok";
+    S.supplyLvl = 1.0; S.catchLvl = 0.14;
+    S.stemDelay = false; S.stemUsb = false; S.delayLeft = 0; S.delayLatched = false;
+    if ($("#simDelay")) $("#simDelay").checked = false;
+    if ($("#simUsb")) $("#simUsb").checked = false;
+    $("#simRange").value = 6; onRange({ target: $("#simRange") });
     $("#simXray").checked = false; S.xray = false;
+    refreshNow();
+  }
+  $("#simReset").onclick = resetAll;
+
+  // API công khai để các mục Bảng 6 & Cải tiến STEM kích hoạt nhanh kịch bản trên mô phỏng
+  window.SimControl = {
+    applyPreset(kind) {
+      resetAll();
+      if (kind === "fault1") { S.battery = "dead"; setSegUI("simBatt", "dead"); moveHandIn(); }
+      else if (kind === "fault2") { S.flap = "blocked"; setSegUI("simFlap", "blocked"); moveHandOut(); }
+      else if (kind === "fault3") { S.jumper = "H"; setSegUI("simJumper", "H"); moveHandOut(); }
+      else if (kind === "fault4") { $("#simRange").value = 2; onRange({ target: $("#simRange") }); stopAuto(); sP.value = 96; sH.value = 30; S.target = fromSliders(); }
+      else if (kind === "fault5") { S.water = "low"; setSegUI("simWater", "low"); moveHandIn(); }
+      else if (kind === "fault9") { S.battery = "weak"; setSegUI("simBatt", "weak"); S.xray = true; $("#simXray").checked = true; moveHandIn(); }
+      else if (kind === "stem_delay") { S.stemDelay = true; if ($("#simDelay")) $("#simDelay").checked = true; moveHandIn(); }
+      else if (kind === "stem_usb") {
+        S.battery = "weak"; setSegUI("simBatt", "weak");
+        S.stemUsb = true; if ($("#simUsb")) $("#simUsb").checked = true;
+        S.xray = true; $("#simXray").checked = true;
+        moveHandIn();
+      }
+      refreshNow();
+      const sec = document.getElementById("mo-phong");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
-  /* ---------- LOGIC MÁY ---------- */
-  function updateLogic() {
+  /* ---------- LOGIC MẠCH ĐIỆN & VẬT LÝ ---------- */
+  function updateLogic(dt) {
     const px = S.hand.x, py = S.hand.y - 14;
     const dx = px - SENS.x, dy = py - SENS.y;
     const inCone = dy > 0 && Math.atan2(Math.abs(dx), dy) <= 0.61;
     const d = Math.hypot(dx, dy) / SC;
     S.dist = inCone ? d : null;
-    S.detected = inCone && d >= 1 && d <= S.range;
-    const outLow = S.detected;                          // IC LM393: ngõ ra OUT xuống mức thấp (LOW ~0V) khi có vật cản
+    S.handDetected = inCone && d >= 1 && d <= S.range;
+    S.detected = S.handDetected || S.flap === "blocked";
+
+    // Mạch tạo trễ định lượng 2,5 giây (Cải tiến STEM #1)
+    let activeSignal = S.detected;
+    if (S.stemDelay) {
+      if (S.detected && !S.prevDetected && !S.delayLatched) {
+        S.delayLeft = 2.5;
+        S.delayLatched = true;
+      }
+      if (!S.detected && S.delayLeft <= 0) {
+        S.delayLatched = false;
+      }
+      if (S.delayLeft > 0) {
+        S.delayLeft = Math.max(0, S.delayLeft - (dt || 0));
+        activeSignal = true;
+      } else {
+        activeSignal = false;
+      }
+    } else {
+      S.delayLeft = 0; S.delayLatched = false;
+    }
+    S.prevDetected = S.detected;
+
+    const outLow = activeSignal;                        // IC LM393: OUT xuống LOW (~0V) khi tác động
     S.wantRelay = S.jumper === "L" ? outLow : !outLow;
-    // Bảng 6 mục 9: Pin yếu làm áp 4,5V sụt dưới ngưỡng giữ cuộn hút relay 5VDC mỗi khi bơm khởi động → kêu "tạch tạch", giật cục
-    S.chatter = S.wantRelay && S.battery === "weak";
+
+    const deadPower = !S.stemUsb && S.battery === "dead";
+    const weakPower = !S.stemUsb && S.battery === "weak";
+    S.chatter = S.wantRelay && weakPower;
     const pulseOn = Math.floor(performance.now() / 170) % 2 === 0;
-    S.relay = S.battery === "dead" ? false : (S.chatter ? pulseOn : S.wantRelay);
-    S.pump = S.relay && S.battery !== "dead";
-    S.flow = S.pump && S.water === "ok";
-    S.flowS = S.battery === "new" ? 1 : 0.4;
+    S.relay = deadPower ? false : (S.chatter ? pulseOn : S.wantRelay);
+
+    if (S.relay !== S.prevRelay) {
+      Sound.click(S.relay);
+      S.prevRelay = S.relay;
+    }
+
+    S.pump = S.relay && !deadPower;
+    S.waterOk = S.water === "ok" && S.supplyLvl >= 0.22;
+    S.flow = S.pump && S.waterOk;
+    S.flowS = (S.stemUsb || S.battery === "new") ? 1 : 0.42;
+    Sound.updateContinuous(S.pump, S.flow, !S.waterOk);
   }
 
-  /* ---------- CẬP NHẬT ---------- */
+  /* ---------- CẬP NHẬT CHUYỂN ĐỘNG ---------- */
   function update(dt) {
     if (S.auto) {
       S.autoT = (S.autoT + dt) % 9;
@@ -168,24 +337,31 @@
     }
     const k = 1 - Math.exp(-14 * dt);
     S.hand.x += (S.target.x - S.hand.x) * k; S.hand.y += (S.target.y - S.hand.y) * k;
-    updateLogic();
+    updateLogic(dt);
 
     if (S.flow && !S.prevFlow && coarse && navigator.vibrate) { try { navigator.vibrate(30); } catch (_) {} }
     S.prevFlow = S.flow;
     S.fan += (S.pump ? 22 : 0) * dt;
+
     if (S.flow) {
-      S.acc += (S.battery === "new" ? 120 : 42) * dt;
+      // Mực nước cốc cấp phía sau vơi dần, khay hứng phía trước đầy dần
+      const rate = (S.stemUsb || S.battery === "new") ? 0.028 : 0.011;
+      S.supplyLvl = Math.max(0.15, S.supplyLvl - rate * dt);
+      S.catchLvl = Math.min(0.86, S.catchLvl + rate * 0.85 * dt);
+
+      S.acc += ((S.stemUsb || S.battery === "new") ? 120 : 42) * dt;
       while (S.acc >= 1) {
         S.acc -= 1;
         S.drops.push({
           x: NOZ.x + (Math.random() - .5) * 2.4, y: NOZ.y,
           vx: (Math.random() - .5) * 14,
-          vy: S.battery === "new" ? 90 + Math.random() * 40 : 18, r: 2.6 + Math.random() * 1.2
+          vy: (S.stemUsb || S.battery === "new") ? 90 + Math.random() * 40 : 18, r: 2.6 + Math.random() * 1.2
         });
       }
     } else S.acc = 0;
 
     const palmTop = S.hand.y - 14;
+    const catchSurfaceY = 438 - Math.round(S.catchLvl * 32);
     for (let i = S.drops.length - 1; i >= 0; i--) {
       const p = S.drops[i];
       p.vy += 1150 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
@@ -193,8 +369,8 @@
         for (let n = 0; n < 3; n++) S.splash.push({ x: p.x, y: palmTop, vx: (Math.random() - .5) * 140, vy: -60 - Math.random() * 90, life: .5 });
         S.wet = 1.6; S.drops.splice(i, 1); continue;
       }
-      if (p.y >= 426 && p.x > 480 && p.x < 694) {
-        S.ripples.push({ x: p.x, y: 426, r: 2, a: .8 }); S.drops.splice(i, 1); continue;
+      if (p.y >= catchSurfaceY && p.x > 480 && p.x < 694) {
+        S.ripples.push({ x: p.x, y: catchSurfaceY, r: 2, a: .8 }); S.drops.splice(i, 1); continue;
       }
       if (p.y > 462) S.drops.splice(i, 1);
     }
@@ -236,38 +412,42 @@
     for (let x = 0; x <= W; x += 30) { ctx.beginPath(); ctx.moveTo(x, 462); ctx.lineTo(x - 14, H); ctx.stroke(); }
     for (let y = 478; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    // thân hộp carton: tấm đáy (20×20cm), gờ chắn trước (20×5cm), vách ngăn đứng chia khoang trước / cốc nước sau
+    // thân hộp carton
     ctx.fillStyle = CARD; ctx.strokeStyle = CARD_S; ctx.lineWidth = 2;
-    rr(455, 440, 275, 22, 3); ctx.fill(); ctx.stroke();                                 // tấm đáy
-    rr(455, 408, 16, 34, 3); ctx.fill(); ctx.stroke();                                  // gờ chắn trước 20×5cm
+    rr(455, 440, 275, 22, 3); ctx.fill(); ctx.stroke();
+    rr(455, 408, 16, 34, 3); ctx.fill(); ctx.stroke();
     ctx.globalAlpha = S.xray ? .38 : 1;
-    rr(710, 95, 20, 347, 3); ctx.fill(); ctx.stroke();                                  // vách ngăn đứng
+    rr(710, 95, 20, 347, 3); ctx.fill(); ctx.stroke();
     ctx.globalAlpha = 1;
 
-    // 1) KHAY HỨNG NƯỚC (hộp nhựa trong đặt ở khoang dưới phía trước – chỉ hứng nước từ vòi)
+    // 1) KHAY HỨNG NƯỚC (phía trước) – mực nước tăng dần khi nước chảy xuống
+    const catchH = Math.max(4, Math.round(S.catchLvl * 32));
+    const catchY = 438 - catchH;
     ctx.fillStyle = "rgba(215,238,255,.38)"; ctx.strokeStyle = "#7aaed0"; ctx.lineWidth = 2.4;
     rr(475, 398, 228, 42, 6); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "rgba(90,175,235,.42)";
-    ctx.fillRect(478, 426, 222, 12);
+    ctx.fillStyle = "rgba(90,175,235,.46)";
+    ctx.fillRect(478, catchY, 222, catchH);
     ctx.strokeStyle = "rgba(255,255,255,.78)"; ctx.lineWidth = 1.5;
-    S.ripples.forEach((r) => { ctx.globalAlpha = Math.max(0, r.a); ctx.beginPath(); ctx.ellipse(r.x, 426, r.r * 1.6, r.r * .5, 0, 0, 7); ctx.stroke(); });
+    S.ripples.forEach((r) => { ctx.globalAlpha = Math.max(0, r.a); ctx.beginPath(); ctx.ellipse(r.x, catchY, r.r * 1.6, r.r * .5, 0, 0, 7); ctx.stroke(); });
     ctx.globalAlpha = 1;
 
-    // 2) CỐC CHỨA NƯỚC CẤP (đặt phía sau thân hộp, cao ≥ 6cm, chứa nước sạch ngập bơm chìm)
-    const lowW = S.water !== "ok";
+    // 2) CỐC CHỨA NƯỚC CẤP (phía sau) – mực nước giảm dần khi bơm hút
+    const lowW = !S.waterOk;
     ctx.fillStyle = "rgba(215,238,255,.42)"; ctx.strokeStyle = "#6aa4cc"; ctx.lineWidth = 2.4;
     rr(736, 356, 94, 104, 6); ctx.fill(); ctx.stroke();
-    const wy = lowW ? 446 : 374;
-    ctx.fillStyle = lowW ? "rgba(239,68,68,.28)" : "rgba(56,155,230,.56)";
-    ctx.fillRect(739, wy, 88, 457 - wy);
+    const effSupply = S.water === "low" ? 0.14 : S.supplyLvl;
+    const supplyH = Math.max(11, Math.round(effSupply * 83));
+    const wy = 457 - supplyH;
+    ctx.fillStyle = lowW ? "rgba(239,68,68,.30)" : "rgba(56,155,230,.56)";
+    ctx.fillRect(739, wy, 88, supplyH);
 
-    // 3) MÁY BƠM CHÌM MINI (đặt ngập trong cốc nước sạch phía sau)
+    // 3) MÁY BƠM CHÌM MINI
     ctx.fillStyle = "#1e293b"; rr(760, 420, 42, 24, 4); ctx.fill();
     ctx.strokeStyle = S.pump ? (lowW ? "#ef4444" : "#7ec8ff") : "#64748b"; ctx.lineWidth = 3;
     ctx.save(); ctx.translate(781, 432); ctx.rotate(S.fan); ctx.setLineDash([5, 4]);
     ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.stroke(); ctx.restore(); ctx.setLineDash([]);
 
-    // ống dẫn nước từ cốc cấp phía sau lên ngăn trên (luôn thấy đoạn ống ở cốc sau; bật X-ray thấy trọn đường ống)
+    // ống dẫn nước
     ctx.strokeStyle = "rgba(120,190,235,.85)"; ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.beginPath();
     if (S.xray) {
@@ -278,40 +458,61 @@
     ctx.stroke();
     if (S.flow && S.xray) {
       ctx.fillStyle = "#fff";
-      for (let i = 0; i < 24; i++) { const p = tubePoint(i * (tl / 24) + performance.now() * .25 * S.flowS); ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, 7); ctx.fill(); }
+      for (let i = 0; i < 24; i++) {
+        const p = tubePoint(i * (tl / 24) + performance.now() * .25 * S.flowS);
+        ctx.beginPath(); ctx.arc(p[0], p[1], 2, 0, 7); ctx.fill();
+      }
     }
 
-    // ngăn khô phía trên chứa mạch điện (tấm che 20×12cm & gờ 20×5cm)
+    // ngăn khô phía trên chứa mạch điện
     ctx.fillStyle = S.xray ? "rgba(217,191,148,.2)" : CARD; ctx.strokeStyle = CARD_S; ctx.lineWidth = 2.5;
     rr(465, 95, 265, 115, 4); ctx.fill(); ctx.stroke();
     if (!S.xray) {
       ctx.strokeStyle = "rgba(169,141,92,.35)"; ctx.lineWidth = 1;
       for (let y = 112; y < 205; y += 14) { ctx.beginPath(); ctx.moveTo(469, y); ctx.lineTo(726, y); ctx.stroke(); }
-      ctx.fillStyle = "#6b4f25"; ctx.font = "italic 600 15px Segoe UI, Arial"; ctx.fillText("20cm", 482, 195); ctx.fillText("5cm", 688, 124);
+      ctx.fillStyle = "#6b4f25"; ctx.font = "italic 600 15px Segoe UI, Arial";
+      ctx.fillText("20cm", 482, 195); ctx.fillText("5cm", 688, 124);
     } else drawInside();
 
-    // đầu vòi nước (luồn qua lỗ tấm che trước, hướng thẳng vào lòng khay hứng)
+    // đầu vòi nước
     ctx.strokeStyle = "rgba(150,205,240,.95)"; ctx.lineWidth = 7; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(NOZ.x, 206); ctx.lineTo(NOZ.x, NOZ.y); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(NOZ.x - 1.5, 208); ctx.lineTo(NOZ.x - 1.5, NOZ.y - 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(NOZ.x - 1.5, 208); ctx.lineTo(NOZ.x - 1.5, NOZ.y - 2); ctx.stroke();
 
-    // vùng phát hiện (1–7cm, tối ưu 3–6cm) + cảm biến hồng ngoại
-    const R = S.range * SC, a0 = Math.PI / 2 - .61, a1 = Math.PI / 2 + .61;
+    // vùng phát hiện + cảm biến hồng ngoại
+    const R = (S.flap === "blocked" ? 1.25 : S.range) * SC, a0 = Math.PI / 2 - .61, a1 = Math.PI / 2 + .61;
     ctx.beginPath(); ctx.moveTo(SENS.x, SENS.y); ctx.arc(SENS.x, SENS.y, R, a0, a1); ctx.closePath();
-    ctx.fillStyle = S.detected ? "rgba(229,57,53,.26)" : "rgba(229,57,53,.10)"; ctx.fill();
-    ctx.strokeStyle = S.detected ? "rgba(229,57,53,.9)" : "rgba(229,57,53,.45)"; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(160,30,30,.85)"; ctx.font = "700 " + Math.round(12 * fs) + "px Segoe UI, Arial"; ctx.textAlign = "center";
-    for (let c = 1; c <= Math.floor(S.range); c++) {
-      ctx.beginPath(); ctx.moveTo(SENS.x - 4, SENS.y + c * SC); ctx.lineTo(SENS.x + 4, SENS.y + c * SC); ctx.strokeStyle = "rgba(160,30,30,.6)"; ctx.lineWidth = 1; ctx.stroke();
-      if (c % 2 === 1 || S.range <= 4) ctx.fillText(c, SENS.x + 13, SENS.y + c * SC + 4);
+    ctx.fillStyle = S.detected ? "rgba(229,57,53,.28)" : "rgba(229,57,53,.10)"; ctx.fill();
+    ctx.strokeStyle = S.detected ? "rgba(229,57,53,.9)" : "rgba(229,57,53,.45)";
+    ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
+    if (S.flap !== "blocked") {
+      ctx.fillStyle = "rgba(160,30,30,.85)"; ctx.font = "700 " + Math.round(12 * fs) + "px Segoe UI, Arial"; ctx.textAlign = "center";
+      for (let c = 1; c <= Math.floor(S.range); c++) {
+        ctx.beginPath(); ctx.moveTo(SENS.x - 4, SENS.y + c * SC); ctx.lineTo(SENS.x + 4, SENS.y + c * SC);
+        ctx.strokeStyle = "rgba(160,30,30,.6)"; ctx.lineWidth = 1; ctx.stroke();
+        if (c % 2 === 1 || S.range <= 4) ctx.fillText(c, SENS.x + 13, SENS.y + c * SC + 4);
+      }
+      ctx.textAlign = "left";
     }
-    ctx.textAlign = "left";
     ctx.fillStyle = "#1e6bd6"; rr(SENS.x - 17, 204, 34, 12, 3); ctx.fill();
     ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(SENS.x - 7, 215, 3.5, 0, 7); ctx.arc(SENS.x + 7, 215, 3.5, 0, 7); ctx.fill();
-    ctx.fillStyle = S.detected ? "#22c55e" : "#94a3b8"; ctx.shadowColor = S.detected ? "#22c55e" : "transparent"; ctx.shadowBlur = S.detected ? 12 : 0;
+    ctx.fillStyle = S.detected ? "#22c55e" : "#94a3b8";
+    ctx.shadowColor = S.detected ? "#22c55e" : "transparent"; ctx.shadowBlur = S.detected ? 12 : 0;
     ctx.beginPath(); ctx.arc(SENS.x + 13, 209, 3.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
 
-    // nhãn chú thích đúng cấu trúc báo cáo (khay hứng trước – cốc nước cấp & bơm chìm phía sau)
+    // Vẽ mép bìa carton bị xơ/nhô ra che mắt cảm biến (Sự cố #2)
+    if (S.flap === "blocked") {
+      ctx.save();
+      ctx.fillStyle = "#c8a977"; ctx.strokeStyle = "#8c6229"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(558, 210); ctx.lineTo(566, 238); ctx.lineTo(604, 243); ctx.lineTo(610, 224); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      label("⚠ Mép bìa che mắt cảm biến (#2)", 584, 240, 446, 294, "right");
+      ctx.restore();
+    }
+
+    // nhãn chú thích
     label("Cảm biến hồng ngoại", SENS.x - 17, 210, 444, 260, "right");
     label("Vòi nước", NOZ.x + 4, 232, 696, 260, "left");
     label("Khay hứng nước (trước)", 575, 438, 468, 490, "left");
@@ -328,8 +529,19 @@
       ctx.fillText("⚡ TẠCH! TẠCH!", 634, 86);
       ctx.restore();
     }
+    if (S.stemDelay) {
+      ctx.save();
+      const dtxt = S.delayLeft > 0
+        ? "⏱ Mạch trễ 2,5s: còn " + S.delayLeft.toFixed(1).replace(".", ",") + "s"
+        : (S.delayLatched ? "⏱ Đã đủ lượng 2,5s (rút tay để lần mới)" : "⏱ Mạch trễ 2,5s: Sẵn sàng");
+      ctx.font = "700 " + Math.round(12 * fs) + "px Segoe UI, Arial";
+      const tw = ctx.measureText(dtxt).width + 16;
+      ctx.fillStyle = S.delayLeft > 0 ? "#0f766e" : "#1e3a8a";
+      rr(VIEW.x + 8, VIEW.y + 36, tw, 23 * fs, 11); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText(dtxt, VIEW.x + 16, VIEW.y + 36 + 15.5 * fs);
+      ctx.restore();
+    }
     drawChips();
-
     drawArm();
 
     // giọt nước
@@ -339,29 +551,30 @@
     S.splash.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill(); });
 
     // đồng hồ khoảng cách
-    if (S.dist != null) {
+    if (S.dist != null && S.flap !== "blocked") {
       const txt = S.dist.toFixed(1).replace(".", ",") + " cm";
       const hx = S.hand.x, hy = S.hand.y - 30;
       ctx.strokeStyle = "rgba(31,56,100,.55)"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(SENS.x, SENS.y); ctx.lineTo(S.hand.x, S.hand.y - 14); ctx.stroke(); ctx.setLineDash([]);
       ctx.font = "700 " + Math.round(14 * fs) + "px Segoe UI, Arial"; const w = ctx.measureText(txt).width + 14;
-      ctx.fillStyle = S.detected ? "#16a34a" : "#475569"; rr(hx - w / 2, hy - 20, w, 22 * fs, 8); ctx.fill();
+      ctx.fillStyle = S.handDetected ? "#16a34a" : "#475569"; rr(hx - w / 2, hy - 20, w, 22 * fs, 8); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(txt, hx, hy - 4); ctx.textAlign = "left";
     }
   }
 
   function drawChips() {
     const items = [
-      ["Cảm biến", S.detected ? "CÓ TAY (LOW)" : "—", S.detected],
+      ["Cảm biến", S.flap === "blocked" ? "BÁO GIẢ (#2)" : (S.detected ? "CÓ TAY (LOW)" : "—"), S.detected && S.flap !== "blocked"],
       ["Relay", S.chatter ? "TẠCH TẠCH!" : (S.relay ? "ĐÓNG" : "NGẮT"), S.relay && !S.chatter],
-      ["Bơm", S.pump ? (S.water !== "ok" ? "KHÔ!" : (S.chatter ? "GIẬT CỤC" : "CHẠY")) : "DỪNG", S.pump && S.water === "ok" && !S.chatter]
+      ["Bơm", S.pump ? (!S.waterOk ? "KHÔ / LỌT KHÍ!" : (S.chatter ? "GIẬT CỤC" : "CHẠY")) : "DỪNG", S.pump && S.waterOk && !S.chatter]
     ];
+    if (S.stemUsb) items.push(["Nguồn", "USB 5,0V", true]);
     const fz = Math.round(11.5 * fs), ph = Math.round(23 * fs);
     ctx.save(); ctx.font = "700 " + fz + "px Segoe UI, Arial"; ctx.textAlign = "left";
     let x = VIEW.x + 8; const y = VIEW.y + 8;
     items.forEach(([a, b, on]) => {
       const t = a + ": " + b, w = ctx.measureText(t).width + 14;
-      const warn = (a === "Relay" && S.chatter) || (a === "Bơm" && (S.chatter || (S.pump && S.water !== "ok")));
+      const warn = (a === "Cảm biến" && S.flap === "blocked") || (a === "Relay" && S.chatter) || (a === "Bơm" && (S.chatter || (S.pump && !S.waterOk)));
       ctx.fillStyle = warn ? "#dc2626" : (on ? "#16a34a" : "rgba(71,85,105,.88)");
       rr(x, y, w, ph, ph / 2); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.fillText(t, x + 7, y + ph / 2 + fz * .35); x += w + 5;
@@ -371,7 +584,10 @@
 
   function drawInside() {
     const on = S.relay, lit = on ? "#facc15" : "#555";
-    const w = (pts, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw || 2.5; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); };
+    const w = (pts, c, lw) => {
+      ctx.strokeStyle = c; ctx.lineWidth = lw || 2.5;
+      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    };
     ctx.lineJoin = "round"; ctx.lineCap = "round";
     w([[554, 132], [570, 132]], "#d32f2f"); w([[554, 150], [570, 150]], "#222");
     w([[600, 132], [626, 132]], "#d32f2f"); w([[600, 150], [626, 150]], "#222");
@@ -380,14 +596,29 @@
     w([[688, 150], [704, 150], [704, 108]], on ? "#ef4444" : "#7a3a3a", 2.5);
     ctx.save(); ctx.shadowColor = on ? "#facc15" : "transparent"; ctx.shadowBlur = on ? 10 : 0;
     w([[704, 108], [762, 108], [762, 424]], on ? "#facc15" : "#6b6b6b", 2.5); ctx.restore();
-    // hộp pin
-    ctx.fillStyle = "#1f1f1f"; rr(472, 112, 82, 54, 4); ctx.fill();
-    ctx.fillStyle = "#3a3a3a"; for (let i = 0; i < 3; i++) { rr(478 + i * 25, 118, 20, 42, 3); ctx.fill(); }
-    ctx.fillStyle = S.battery === "new" ? "#22c55e" : S.battery === "weak" ? "#f59e0b" : "#ef4444";
-    for (let i = 0; i < 3; i++) { rr(481 + i * 25, 124 + (S.battery === "new" ? 0 : S.battery === "weak" ? 14 : 28), 14, S.battery === "new" ? 30 : S.battery === "weak" ? 16 : 2, 2); ctx.fill(); }
-    ctx.fillStyle = "#4b3a1c"; ctx.font = "700 11px Segoe UI"; ctx.fillText("3×AAA", 495, 181);
+
+    if (S.stemUsb) {
+      // Nguồn USB 5VDC ổn định (Cải tiến STEM #2)
+      ctx.fillStyle = "#0f172a"; rr(472, 114, 82, 50, 6); ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#38bdf8"; ctx.font = "700 12px Segoe UI"; ctx.fillText("USB 5VDC", 483, 137);
+      ctx.fillStyle = "#22c55e"; ctx.font = "600 10px Segoe UI"; ctx.fillText("ỔN ÁP 5,0V", 483, 153);
+      ctx.fillStyle = "#0f766e"; ctx.font = "700 11px Segoe UI"; ctx.fillText("Cải tiến #2", 485, 181);
+    } else {
+      // hộp pin 3×AAA
+      ctx.fillStyle = "#1f1f1f"; rr(472, 112, 82, 54, 4); ctx.fill();
+      ctx.fillStyle = "#3a3a3a"; for (let i = 0; i < 3; i++) { rr(478 + i * 25, 118, 20, 42, 3); ctx.fill(); }
+      ctx.fillStyle = S.battery === "new" ? "#22c55e" : S.battery === "weak" ? "#f59e0b" : "#ef4444";
+      for (let i = 0; i < 3; i++) {
+        rr(481 + i * 25, 124 + (S.battery === "new" ? 0 : S.battery === "weak" ? 14 : 28), 14, S.battery === "new" ? 30 : S.battery === "weak" ? 16 : 2, 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#4b3a1c"; ctx.font = "700 11px Segoe UI"; ctx.fillText("3×AAA", 495, 181);
+    }
     // cút nối
-    ctx.fillStyle = "#f4f4f4"; ctx.strokeStyle = "#999"; ctx.lineWidth = 1; rr(570, 124, 30, 16, 3); ctx.fill(); ctx.stroke(); rr(570, 143, 30, 16, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f4f4f4"; ctx.strokeStyle = "#999"; ctx.lineWidth = 1;
+    rr(570, 124, 30, 16, 3); ctx.fill(); ctx.stroke();
+    rr(570, 143, 30, 16, 3); ctx.fill(); ctx.stroke();
     // relay
     ctx.fillStyle = "#c62828"; rr(626, 112, 62, 54, 4); ctx.fill();
     ctx.fillStyle = "#1565c0"; rr(634, 120, 34, 30, 3); ctx.fill();
@@ -420,22 +651,35 @@
     }
   }
 
-  /* ---------- TRẠNG THÁI ---------- */
+  /* ---------- TRẠNG THÁI CHẨN ĐOÁN ---------- */
   const el = { sensor: $("#stSensor"), relay: $("#stRelay"), pump: $("#stPump"), water: $("#stWater"), msg: $("#simMsg") };
   const last = {};
-  const setSt = (key, text, cls) => { const k = text + cls; if (last[key] === k) return; last[key] = k; el[key].textContent = text; el[key].className = "st " + cls; };
+  const setSt = (key, text, cls) => {
+    const k = text + cls; if (last[key] === k) return;
+    last[key] = k; el[key].textContent = text; el[key].className = "st " + cls;
+  };
   function status() {
     const d = S.dist;
-    setSt("sensor", S.detected ? `CÓ TAY · OUT thấp ~0V (${d.toFixed(1).replace(".", ",")} cm)` : (d != null ? `Ngoài tầm (${d.toFixed(1).replace(".", ",")} cm)` : "Không có vật cản · OUT cao"), S.detected ? "ok" : "off");
+    if (S.flap === "blocked") {
+      setSt("sensor", "BỊ MÉP BÌA CHE · OUT thấp ~0V", "bad");
+    } else {
+      setSt("sensor", S.handDetected ? `CÓ TAY · OUT thấp ~0V (${d.toFixed(1).replace(".", ",")} cm)` : (d != null ? `Ngoài tầm (${d.toFixed(1).replace(".", ",")} cm)` : "Không có vật cản · OUT cao"), S.handDetected ? "ok" : "off");
+    }
     setSt("relay", S.chatter ? "KÊU “TẠCH TẠCH”!" : (S.relay ? "ĐÓNG (COM–NO nối)" : "NGẮT"), S.chatter ? "bad" : (S.relay ? "ok" : "off"));
-    setSt("pump", S.chatter ? "CHẠY GIẬT CỤC!" : (S.pump ? (S.water !== "ok" ? "CHẠY KHÔ / LỌT KHÍ!" : "CHẠY") : "DỪNG"), S.chatter || (S.pump && S.water !== "ok") ? "bad" : (S.pump ? "ok" : "off"));
-    setSt("water", S.chatter && S.water === "ok" ? "Nước phun giật cục, yếu" : (S.flow ? "Nước chảy đều vào khay hứng" : "Không có nước"), S.chatter ? "bad" : (S.flow ? "ok" : "off"));
+    setSt("pump", S.chatter ? "CHẠY GIẬT CỤC!" : (S.pump ? (!S.waterOk ? "CHẠY KHÔ / LỌT KHÍ!" : "CHẠY") : "DỪNG"), S.chatter || (S.pump && !S.waterOk) ? "bad" : (S.pump ? "ok" : "off"));
+    setSt("water", S.chatter && S.waterOk ? "Nước phun giật cục, yếu" : (S.flow ? `Chảy đều (cốc cấp còn ${Math.round(S.supplyLvl * 100)}%)` : "Không có nước"), S.chatter ? "bad" : (S.flow ? "ok" : "off"));
+
     let m, cls = "good";
-    if ((S.pump || S.chatter) && S.water !== "ok") {
-      m = "⚠ Sự cố #5 (Bảng 6): Mực nước trong cốc cấp phía sau chưa ngập buồng bơm (lọt khí / chạy khô) – cần châm thêm nước sạch ngập hoàn toàn thân bơm!";
+    if ((S.pump || S.chatter) && !S.waterOk) {
+      m = S.supplyLvl < 0.22
+        ? "⚠ Cốc nước cấp phía sau đã vơi dưới miệng hút bơm (Sự cố #5 – lọt khí / chạy khô)! Hãy nhấn nút “🔄 Đổ khay hứng → cốc cấp” bên dưới để châm lại nước sạch."
+        : "⚠ Sự cố #5 (Bảng 6): Mực nước trong cốc cấp phía sau chưa ngập buồng bơm (lọt khí / chạy khô) – cần châm thêm nước sạch ngập hoàn toàn thân bơm!";
       cls = "bad";
     } else if (S.chatter) {
-      m = "⚠ Sự cố #9 (Bảng 6): Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ cuộn hút relay (5VDC) mỗi khi bơm khởi động → relay kêu “tạch tạch”, bơm chạy giật cục. Cần thay 3 pin AAA mới!";
+      m = "⚠ Sự cố #9 (Bảng 6): Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ cuộn hút relay (5VDC) mỗi khi bơm khởi động → relay kêu “tạch tạch”, bơm chạy giật cục. Hãy thay 3 pin AAA mới hoặc bật thử “Nguồn USB 5VDC ổn định”!";
+      cls = "bad";
+    } else if (S.flap === "blocked") {
+      m = "⚠ Sự cố #2 (Bảng 6): Mép lỗ bìa carton bị xơ/nhô ra che trước đầu thu – phát gây phản xạ tia hồng ngoại liên tục → dù rút tay ra bơm vẫn chạy không ngắt! Cần gọt phẳng mép lỗ khoét ở Bước 5.";
       cls = "bad";
     } else if (S.jumper === "H" && !S.detected && S.wantRelay) {
       m = "⚠ Sự cố #3 (Bảng 6): Mạch chạy ngược logic – cảm biến LM393 xuất mức thấp (LOW) khi có tay nên đặt jumper H làm rút tay bơm chạy! Hãy ngắt nguồn rồi đổi jumper về L.";
@@ -443,11 +687,17 @@
     } else if (S.jumper === "H" && S.detected && !S.wantRelay) {
       m = "⚠ Sự cố #3 (Bảng 6): Mạch chạy ngược logic – đưa tay vào bơm lại dừng do jumper đang ở H. Ngắt nguồn rồi đổi jumper về L.";
       cls = "bad";
-    } else if (S.detected && S.battery === "dead") {
-      m = "⚠ Sự cố #1 (Bảng 6): Cảm biến có tay nhưng pin hết nên relay và bơm không chạy. Kiểm tra và thay 3 pin AAA mới.";
+    } else if (S.detected && !S.stemUsb && S.battery === "dead") {
+      m = "⚠ Sự cố #1 (Bảng 6): Cảm biến phát hiện tay nhưng pin hết nên relay và bơm không hoạt động. Kiểm tra cực pin hoặc thay 3 pin AAA mới.";
       cls = "bad";
+    } else if (S.stemDelay && S.delayLeft > 0) {
+      m = `✨ Cải tiến STEM #1 đang hoạt động: Mạch tạo trễ giữ relay đóng thêm ${S.delayLeft.toFixed(1).replace(".", ",")}s (kể cả khi rút tay sớm) để định lượng nước ổn định 2,5 giây rồi tự ngắt!`;
+    } else if (S.stemDelay && S.delayLatched && S.detected) {
+      m = "✨ Mạch tạo trễ đã cấp đủ định lượng 2,5 giây nước và tự ngắt để tiết kiệm nước! Hãy rút tay ra rồi đưa vào lại cho lần tiếp theo.";
+      cls = "idle";
     } else if (S.flow) {
-      m = "✔ Vận hành chuẩn (mức 3 – Làm chính xác): Tay vào vùng 1–" + S.range.toString().replace(".", ",") + " cm → OUT xuống mức thấp (LOW) → relay đóng COM–NO → bơm hút nước từ cốc cấp phía sau đẩy ra vòi xuống khay hứng.";
+      m = (S.stemUsb ? "✨ Cải tiến STEM #2 (Nguồn USB 5VDC ổn định): Cuộn hút relay được cấp đủ 5,0V nên đóng cực kỳ dứt khoát! " : "✔ Vận hành chuẩn (mức 3 – Làm chính xác): ")
+        + "Tay vào vùng 1–" + S.range.toString().replace(".", ",") + " cm → OUT xuống LOW → relay đóng COM–NO → bơm hút nước từ cốc cấp sau chảy ra vòi xuống khay hứng trước.";
     } else if (!S.detected) {
       m = "Chưa có tay trong vùng phát hiện → OUT mức cao → relay ngắt → bơm dừng. Đưa tay vào khoảng 3–6cm dưới cảm biến để thử.";
       cls = "idle";
