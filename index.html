@@ -6,7 +6,22 @@
 <meta name="author" content="Võ Thành Long – Nhóm 4, Ngành Sư phạm Công nghệ, HCM-UTE">
 <meta name="description" content="Học liệu số &amp; mô phỏng tương tác chủ đề STEM Công nghệ 8: Lắp ráp mô hình máy rửa tay tự động – Nhóm 4, Sư phạm Công nghệ, HCM-UTE.">
 <title>Học bài: Mô hình máy rửa tay tự động – STEM Công nghệ 8</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3864">
+<link rel="canonical" href="https://vothanhlongne.github.io/may-rua-tay/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="STEM Công nghệ 8 – HCM-UTE">
+<meta property="og:url" content="https://vothanhlongne.github.io/may-rua-tay/">
+<meta property="og:title" content="Mô hình máy rửa tay tự động – STEM Công nghệ 8">
+<meta property="og:description" content="Mô phỏng tương tác, tự đấu dây mạch ảo, quy trình lắp ráp 12 bước, chẩn đoán sự cố và ôn tập trắc nghiệm.">
+<meta property="og:image" content="https://vothanhlongne.github.io/may-rua-tay/assets/demo_poster.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -249,7 +264,7 @@
           <div class="ctl"><label>Lỗ khoét mắt cảm biến ở vách trước (Bước 5)</label>
             <div class="seg" id="simFlap"><button class="on" data-v="clear">Thoáng chuẩn</button><button data-v="blocked">Mép bìa che phản xạ (#2)</button></div></div>
           <div class="ctl"><label>Nguồn nuôi hộp pin 3×AAA (4,5VDC)</label>
-            <div class="seg" id="simBatt"><button class="on" data-v="new">Pin mới</button><button data-v="weak">Pin yếu (“tạch tạch” – #9)</button><button data-v="dead">Hết pin (#1)</button></div></div>
+            <div class="seg" id="simBatt"><button class="on" data-v="new">Pin mới</button><button data-v="weak">Pin yếu (“tạch tạch” – #9)</button><button data-v="dead">Hết pin (#1, #4)</button></div></div>
           <div class="ctl"><label>Mực nước trong cốc cấp phía sau</label>
             <div class="seg" id="simWater"><button class="on" data-v="ok">Ngập bơm</button><button data-v="low">Chưa ngập / lọt khí (#5)</button></div></div>
           <div class="stem-sim-box">
@@ -824,7 +839,7 @@
   </div>
   <button type="button" class="lb-nav prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
   <div class="lb-stage" id="lbStage">
-    <img id="lbImg" src="" alt="">
+    <img id="lbImg" alt="">
   </div>
   <button type="button" class="lb-nav next" id="lbNext" aria-label="Ảnh tiếp">›</button>
   <div class="lb-cap" id="lbCap"></div>
@@ -840,7 +855,8 @@
   </div>
 </footer>
 
-<script src="app.js?v=7"></script>
-<script src="sim.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="sim.js?v=8"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

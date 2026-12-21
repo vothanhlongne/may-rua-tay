@@ -50,7 +50,7 @@
     supplyLvl: 1.0, catchLvl: 0.14,
     xray: false, auto: false, autoT: 0, soundOn: false,
     drops: [], splash: [], ripples: [], acc: 0, wet: 0, fan: 0, flowS: 1,
-    handDetected: false, detected: false, dist: null, wantRelay: false,
+    handDetected: false, handInZone: false, powered: true, detected: false, dist: null, wantRelay: false,
     chatter: false, relay: false, prevRelay: false, pump: false, waterOk: true, flow: false
   };
 
@@ -204,6 +204,7 @@
     $("#simDelay").onchange = (e) => {
       S.stemDelay = e.target.checked;
       S.delayLeft = 0; S.delayLatched = false;
+      S.prevDetected = false; // nếu tay đã ở sẵn trong vùng thì mạch trễ được kích ngay
       refreshNow();
     };
   }
@@ -279,8 +280,11 @@
     const inCone = dy > 0 && Math.atan2(Math.abs(dx), dy) <= 0.61;
     const d = Math.hypot(dx, dy) / SC;
     S.dist = inCone ? d : null;
-    S.handDetected = inCone && d >= 1 && d <= S.range;
-    S.detected = S.handDetected || S.flap === "blocked";
+    // Cảm biến, relay và bơm dùng chung hộp pin (Bước 7, Hình 3): hết pin thì cảm biến cũng mất nguồn
+    S.powered = S.stemUsb || S.battery !== "dead";
+    S.handInZone = inCone && d >= 1 && d <= S.range;
+    S.handDetected = S.powered && S.handInZone;
+    S.detected = S.powered && (S.handInZone || S.flap === "blocked");
 
     // Mạch tạo trễ định lượng 2,5 giây (Cải tiến STEM #1)
     let activeSignal = S.detected;
@@ -660,7 +664,9 @@
   };
   function status() {
     const d = S.dist;
-    if (S.flap === "blocked") {
+    if (!S.powered) {
+      setSt("sensor", "MẤT NGUỒN · đèn báo tắt", "bad");
+    } else if (S.flap === "blocked") {
       setSt("sensor", "BỊ MÉP BÌA CHE · OUT thấp ~0V", "bad");
     } else {
       setSt("sensor", S.handDetected ? `CÓ TAY · OUT thấp ~0V (${d.toFixed(1).replace(".", ",")} cm)` : (d != null ? `Ngoài tầm (${d.toFixed(1).replace(".", ",")} cm)` : "Không có vật cản · OUT cao"), S.handDetected ? "ok" : "off");
@@ -670,7 +676,12 @@
     setSt("water", S.chatter && S.waterOk ? "Nước phun giật cục, yếu" : (S.flow ? `Chảy đều (cốc cấp còn ${Math.round(S.supplyLvl * 100)}%)` : "Không có nước"), S.chatter ? "bad" : (S.flow ? "ok" : "off"));
 
     let m, cls = "good";
-    if ((S.pump || S.chatter) && !S.waterOk) {
+    if (!S.powered) {
+      m = S.handInZone
+        ? "⚠ Sự cố #1 & #4 (Bảng 6): Hộp pin đã hết nên cả cảm biến, relay và bơm đều mất nguồn – dù tay đã vào vùng phát hiện, đèn báo cảm biến vẫn không sáng, relay không đóng, bơm đứng yên. Kiểm tra chiều lắp pin, tiếp xúc lò xo hộp pin hoặc thay 3 pin AAA mới."
+        : "⚠ Mạch đang mất nguồn (hết pin): cảm biến không hoạt động nên đưa tay vào cũng không có phản ứng. Hãy chọn “Pin mới” hoặc bật “Nguồn USB 5VDC ổn định”.";
+      cls = "bad";
+    } else if ((S.pump || S.chatter) && !S.waterOk) {
       m = S.supplyLvl < 0.22
         ? "⚠ Cốc nước cấp phía sau đã vơi dưới miệng hút bơm (Sự cố #5 – lọt khí / chạy khô)! Hãy nhấn nút “🔄 Đổ khay hứng → cốc cấp” bên dưới để châm lại nước sạch."
         : "⚠ Sự cố #5 (Bảng 6): Mực nước trong cốc cấp phía sau chưa ngập buồng bơm (lọt khí / chạy khô) – cần châm thêm nước sạch ngập hoàn toàn thân bơm!";
@@ -687,9 +698,6 @@
     } else if (S.jumper === "H" && S.detected && !S.wantRelay) {
       m = "⚠ Sự cố #3 (Bảng 6): Mạch chạy ngược logic – đưa tay vào bơm lại dừng do jumper đang ở H. Ngắt nguồn rồi đổi jumper về L.";
       cls = "bad";
-    } else if (S.detected && !S.stemUsb && S.battery === "dead") {
-      m = "⚠ Sự cố #1 (Bảng 6): Cảm biến phát hiện tay nhưng pin hết nên relay và bơm không hoạt động. Kiểm tra cực pin hoặc thay 3 pin AAA mới.";
-      cls = "bad";
     } else if (S.stemDelay && S.delayLeft > 0) {
       m = `✨ Cải tiến STEM #1 đang hoạt động: Mạch tạo trễ giữ relay đóng thêm ${S.delayLeft.toFixed(1).replace(".", ",")}s (kể cả khi rút tay sớm) để định lượng nước ổn định 2,5 giây rồi tự ngắt!`;
     } else if (S.stemDelay && S.delayLatched && S.detected) {
@@ -702,7 +710,7 @@
       m = "Chưa có tay trong vùng phát hiện → OUT mức cao → relay ngắt → bơm dừng. Đưa tay vào khoảng 3–6cm dưới cảm biến để thử.";
       cls = "idle";
     } else {
-      m = "Đang phát hiện tay.";
+      m = "Cảm biến đang phát hiện tay (OUT mức thấp) nhưng bơm chưa chạy – hãy kiểm tra jumper H/L, nguồn và mực nước trong cốc cấp.";
     }
     if (last.msg !== m) { last.msg = m; el.msg.textContent = m; el.msg.className = "msg " + cls; }
   }
