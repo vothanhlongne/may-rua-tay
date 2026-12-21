@@ -250,7 +250,7 @@
   }
   $("#simReset").onclick = resetAll;
 
-  // API công khai để các mục Bảng 6 & Cải tiến STEM kích hoạt nhanh kịch bản trên mô phỏng
+  // API công khai để mục sai hỏng (GV) & nâng cấp kích hoạt nhanh kịch bản trên mô phỏng
   window.SimControl = {
     applyPreset(kind) {
       resetAll();
@@ -280,7 +280,7 @@
     const inCone = dy > 0 && Math.atan2(Math.abs(dx), dy) <= 0.61;
     const d = Math.hypot(dx, dy) / SC;
     S.dist = inCone ? d : null;
-    // Cảm biến, relay và bơm dùng chung hộp pin (Bước 7, Hình 3): hết pin thì cảm biến cũng mất nguồn
+    // Cảm biến, relay và bơm dùng chung hộp pin (dùng chung một khối nguồn): hết pin thì cảm biến cũng mất nguồn
     S.powered = S.stemUsb || S.battery !== "dead";
     S.handInZone = inCone && d >= 1 && d <= S.range;
     S.handDetected = S.powered && S.handInZone;
@@ -678,25 +678,25 @@
     let m, cls = "good";
     if (!S.powered) {
       m = S.handInZone
-        ? "⚠ Sự cố #1 & #4 (Bảng 6): Hộp pin đã hết nên cả cảm biến, relay và bơm đều mất nguồn – dù tay đã vào vùng phát hiện, đèn báo cảm biến vẫn không sáng, relay không đóng, bơm đứng yên. Kiểm tra chiều lắp pin, tiếp xúc lò xo hộp pin hoặc thay 3 pin AAA mới."
+        ? "⚠ Sự cố #1 & #4: Hộp pin đã hết nên cả cảm biến, relay và bơm đều mất nguồn – dù tay đã vào vùng phát hiện, đèn báo cảm biến vẫn không sáng, relay không đóng, bơm đứng yên. Kiểm tra chiều lắp pin, tiếp xúc lò xo hộp pin hoặc thay 3 pin AAA mới."
         : "⚠ Mạch đang mất nguồn (hết pin): cảm biến không hoạt động nên đưa tay vào cũng không có phản ứng. Hãy chọn “Pin mới” hoặc bật “Nguồn USB 5VDC ổn định”.";
       cls = "bad";
     } else if ((S.pump || S.chatter) && !S.waterOk) {
       m = S.supplyLvl < 0.22
         ? "⚠ Cốc nước cấp phía sau đã vơi dưới miệng hút bơm (Sự cố #5 – lọt khí / chạy khô)! Hãy nhấn nút “🔄 Đổ khay hứng → cốc cấp” bên dưới để châm lại nước sạch."
-        : "⚠ Sự cố #5 (Bảng 6): Mực nước trong cốc cấp phía sau chưa ngập buồng bơm (lọt khí / chạy khô) – cần châm thêm nước sạch ngập hoàn toàn thân bơm!";
+        : "⚠ Sự cố #5: Mực nước trong cốc cấp phía sau chưa ngập buồng bơm (lọt khí / chạy khô) – cần châm thêm nước sạch ngập hoàn toàn thân bơm!";
       cls = "bad";
     } else if (S.chatter) {
-      m = "⚠ Sự cố #9 (Bảng 6): Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ cuộn hút relay (5VDC) mỗi khi bơm khởi động → relay kêu “tạch tạch”, bơm chạy giật cục. Hãy thay 3 pin AAA mới hoặc bật thử “Nguồn USB 5VDC ổn định”!";
+      m = "⚠ Sự cố #9: Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ cuộn hút relay (5VDC) mỗi khi bơm khởi động → relay kêu “tạch tạch”, bơm chạy giật cục. Hãy thay 3 pin AAA mới hoặc bật thử “Nguồn USB 5VDC ổn định”!";
       cls = "bad";
     } else if (S.flap === "blocked") {
-      m = "⚠ Sự cố #2 (Bảng 6): Mép lỗ bìa carton bị xơ/nhô ra che trước đầu thu – phát gây phản xạ tia hồng ngoại liên tục → dù rút tay ra bơm vẫn chạy không ngắt! Cần gọt phẳng mép lỗ khoét ở Bước 5.";
+      m = "⚠ Sự cố #2: Mép lỗ bìa carton bị xơ/nhô ra che trước đầu thu – phát gây phản xạ tia hồng ngoại liên tục → dù rút tay ra bơm vẫn chạy không ngắt! Cần gọt phẳng mép lỗ khoét ở Bước 5.";
       cls = "bad";
     } else if (S.jumper === "H" && !S.detected && S.wantRelay) {
-      m = "⚠ Sự cố #3 (Bảng 6): Mạch chạy ngược logic – cảm biến LM393 xuất mức thấp (LOW) khi có tay nên đặt jumper H làm rút tay bơm chạy! Hãy ngắt nguồn rồi đổi jumper về L.";
+      m = "⚠ Mạch chạy ngược logic – cảm biến LM393 xuất mức thấp (LOW) khi có tay nên đặt jumper H làm rút tay bơm chạy! Hãy ngắt nguồn rồi đổi jumper về L.";
       cls = "bad";
     } else if (S.jumper === "H" && S.detected && !S.wantRelay) {
-      m = "⚠ Sự cố #3 (Bảng 6): Mạch chạy ngược logic – đưa tay vào bơm lại dừng do jumper đang ở H. Ngắt nguồn rồi đổi jumper về L.";
+      m = "⚠ Mạch chạy ngược logic – đưa tay vào bơm lại dừng do jumper đang ở H. Ngắt nguồn rồi đổi jumper về L.";
       cls = "bad";
     } else if (S.stemDelay && S.delayLeft > 0) {
       m = `✨ Cải tiến STEM #1 đang hoạt động: Mạch tạo trễ giữ relay đóng thêm ${S.delayLeft.toFixed(1).replace(".", ",")}s (kể cả khi rút tay sớm) để định lượng nước ổn định 2,5 giây rồi tự ngắt!`;
@@ -704,7 +704,7 @@
       m = "✨ Mạch tạo trễ đã cấp đủ định lượng 2,5 giây nước và tự ngắt để tiết kiệm nước! Hãy rút tay ra rồi đưa vào lại cho lần tiếp theo.";
       cls = "idle";
     } else if (S.flow) {
-      m = (S.stemUsb ? "✨ Cải tiến STEM #2 (Nguồn USB 5VDC ổn định): Cuộn hút relay được cấp đủ 5,0V nên đóng cực kỳ dứt khoát! " : "✔ Vận hành chuẩn (mức 3 – Làm chính xác): ")
+      m = (S.stemUsb ? "✨ Cải tiến STEM #2 (Nguồn USB 5VDC ổn định): Cuộn hút relay được cấp đủ 5,0V nên đóng cực kỳ dứt khoát! " : "✔ Vận hành đúng nguyên lí: ")
         + "Tay vào vùng 1–" + S.range.toString().replace(".", ",") + " cm → OUT xuống LOW → relay đóng COM–NO → bơm hút nước từ cốc cấp sau chảy ra vòi xuống khay hứng trước.";
     } else if (!S.detected) {
       m = "Chưa có tay trong vùng phát hiện → OUT mức cao → relay ngắt → bơm dừng. Đưa tay vào khoảng 3–6cm dưới cảm biến để thử.";

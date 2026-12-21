@@ -1,11 +1,14 @@
-# Mô hình máy rửa tay tự động – Học liệu số STEM Công nghệ 8
+# Thiết kế và chế tạo mô hình máy rửa tay tự động – Bài học STEM Công nghệ 8
 
-Học liệu web tương tác đồng bộ 100% với báo cáo học phần **Giáo dục STEM – Xây dựng bài thực hành theo mẫu: Mô hình máy rửa tay tự động** (Công nghệ 8):
-- **Phân tích nguyên lý & tích hợp S–T–E–M:** sơ đồ khối (Hình 2), IC LM393 xuất LOW & jumper L, bố trí cốc cấp phía sau – khay hứng phía trước.
-- **Mô phỏng tương tác 60fps & chẩn đoán sự cố:** giả lập 5 sự cố thực tế (mép bìa che cảm biến #2, ngược logic #3, lọt khí #5, sụt áp pin 4,5V kêu “tạch tạch” #9, hết pin #1), âm thanh relay Web Audio, tuần hoàn đổ nước thử nghiệm và thử trực tiếp 2 cải tiến STEM (mạch trễ 2,5s & nguồn USB 5VDC).
-- **Thực hành tự đấu dây mạch ảo (Hình 3):** tự nối 10 đoạn dây + chọn Jumper H/L, kiểm tra chập nguồn / ngược cực / nhầm chân NC bằng thuật toán đồ thị mạch điện trước khi lắp thật.
-- **Gia công & Lắp ráp 12 bước (Bảng 4, Bảng 5):** đủ 20 danh mục vật tư, bản vẽ kỹ thuật vạch dấu cắt 9 tấm bìa carton (thành bên chữ C), lưu tiến độ nhóm.
-- **Ôn tập & Hồ sơ sư phạm:** 18 câu trắc nghiệm (lọc làm lại câu sai), 12 thẻ ghi nhớ, phiếu Rubric đánh giá toàn diện (Mục IV.1, IV.2 & Bảng 7 xuất in A4) và giáo án thực hành 3 bước (Bảng 1–3, Bảng 8).
+Học liệu web tương tác bám sát **Kế hoạch bài dạy STEM** của Nhóm 4 (Công nghệ 8 – Bài 16. Mạch điện điều khiển sử dụng mô đun cảm biến, bộ Kết nối tri thức; 04 tiết, mô hình 6E):
+- **HĐ1 – Xác định vấn đề (E1):** tình huống rửa tay dùng chung vòi, ô chữ “Mật mã không chạm”, 02 vấn đề xuyên suốt.
+- **HĐ2 – Khám phá kiến thức nền (E2–E3):** cấu tạo, nguyên lí mô đun cảm biến hồng ngoại và rơ le (jumper H/L, COM–NO–NC), công cụ khảo sát bàn tay/giấy trắng/giấy đen, BINGO 9 thuật ngữ, phòng thí nghiệm ảo cảm biến – rơ le – bơm.
+- **HĐ3 – Giải quyết vấn đề (E4):** 3 giai đoạn 4.3.1–4.3.3, bàn đấu dây ảo kiểm tra theo nguyên lí (chấp nhận COM–NO + jumper L và COM–NC + jumper H).
+- **Phiếu học tập STEM số (Phụ lục 3):** 5 phần, tự lưu trên trình duyệt, in A4.
+- **HĐ4 – Vận dụng, chia sẻ, đánh giá (E5–E6):** đồng hồ trình bày 5 phút, phiếu đánh giá chéo dạng sao (Phụ lục 1.1), so sánh cảm biến, định hướng nghề nghiệp.
+- **Khu dành cho giáo viên** (ẩn ở “Góc Học sinh”): bảng chấm điểm 3–5–2 (Phụ lục 1.2), sơ đồ đối chiếu (Phụ lục 2), phương án tham khảo 12 bước, sai hỏng thường gặp, toàn văn hồ sơ KHBD.
+
+Nội dung KHBD được trích tự động từ file .docx vào `data-khbd.js`.
 
 - **Đơn vị:** Nhóm 4 – Ngành Sư phạm Công nghệ, Viện Sư phạm Kỹ thuật, Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)
 - **Giảng viên hướng dẫn:** PGS. TS. Bùi Văn Hồng

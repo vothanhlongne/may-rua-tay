@@ -50,10 +50,10 @@ const WIRES = [
 
 const STEPS = [
   {g:"A. Gia công và lắp ghép vỏ mô hình bằng bìa carton", n:"Chuẩn bị vật liệu, dụng cụ", img:["s1.jpg"], req:[
-    "Đủ số lượng, đúng chủng loại theo Bảng 4 (20 danh mục).",
+    "Đủ số lượng, đúng chủng loại theo danh mục vật liệu (20 mục của phương án tham khảo).",
     "Linh kiện nguyên vẹn, chân cắm thẳng; 3 viên pin AAA còn mới, cùng loại.",
     "Sắp xếp gọn gàng trên thảm cắt; kiểm tra an toàn súng bắn keo."
-  ], tip:"Đối chiếu đủ 20 mục trong Bảng 4 trước khi bắt đầu gia công."},
+  ], tip:"Đối chiếu đủ 20 mục trong danh mục trước khi bắt đầu gia công."},
   {g:"A. Gia công và lắp ghép vỏ mô hình bằng bìa carton", n:"Đo, vạch dấu và cắt bìa carton", img:["s2.jpg"], req:[
     "Đúng kích thước: 2 tấm 30×20cm (khoét hốc mặt trước sâu 12cm tạo thành bên chữ C), 3 tấm 20×20cm, 2 tấm 20×12cm, 2 tấm 20×5cm.",
     "Đường cắt thẳng trên thảm lót, đẩy lưỡi dao xa người; mép cắt phẳng, không xơ.",
@@ -80,7 +80,7 @@ const STEPS = [
     "Dây (+) hộp pin → cút nối (+) → chân VCC cảm biến và chân DC+ relay.",
     "Dây (−) hộp pin → cút nối (−) → chân GND cảm biến và chân DC− relay.",
     "Chân OUT cảm biến → chân IN relay; cắm jumper H/L đúng mức kích (thường ở L).",
-    "Đúng cực theo Hình 3; giắc cắm và mối kẹp chắc, không chạm chập."
+    "Đúng cực theo sơ đồ nối dây; giắc cắm và mối kẹp chắc, không chạm chập."
   ], tip:"Tách riêng hoàn toàn kênh (+) và kênh (−) trên hai cút nối nhanh."},
   {g:"B. Lắp ráp và đấu nối mạch điện", n:"Đấu nối máy bơm chìm và lắp ống dẫn nước", img:["s8.jpg"], req:[
     "Cút nối (+) → cổng COM relay; cổng NO relay → dây (+) bơm; dây (−) bơm → cút nối (−).",
@@ -108,7 +108,7 @@ const STEPS = [
 ];
 
 const FAULTS = [
-  {s:"Bơm không chạy khi đưa tay vào", sim:"fault1", c:"Pin yếu hoặc lắp ngược cực; đấu nhầm tiếp điểm COM–NO sang NC; đầu dây lỏng, chưa siết chặt vít cổng relay; chưa cấp nguồn DC+/DC− cho relay.", f:"Kiểm tra và lắp đúng chiều 3 pin mới; đối chiếu đấu lại đúng sơ đồ Hình 3; siết chặt vít cổng COM, NO và các đầu kẹp nguồn."},
+  {s:"Bơm không chạy khi đưa tay vào", sim:"fault1", c:"Pin yếu hoặc lắp ngược cực; đấu nhầm tiếp điểm COM–NO sang NC (khi vẫn để jumper L); đầu dây lỏng, chưa siết chặt vít cổng relay; chưa cấp nguồn DC+/DC− cho relay.", f:"Kiểm tra và lắp đúng chiều 3 pin mới; đối chiếu đấu lại đúng sơ đồ đã duyệt; siết chặt vít cổng COM, NO và các đầu kẹp nguồn."},
   {s:"Relay không ngắt, bơm chạy liên tục dù đã rút tay", sim:"fault2", c:"Biến trở cảm biến chỉnh quá nhạy; mắt cảm biến đặt sát hoặc bị vách bìa carton che khuất gây phản xạ tia hồng ngoại liên tục.", f:"Xoay biến trở giảm nhẹ độ nhạy; điều chỉnh lại vị trí và gọt phẳng mép lỗ mắt cảm biến thoáng phía trước, không bị mép bìa phản xạ."},
   {s:"Mạch chạy ngược logic (đưa tay vào bơm dừng, rút tay ra bơm chạy)", sim:"fault3", c:"Cầu nối (jumper) chọn mức kích H/L trên module relay đặt ngược với mức logic ngõ ra chân OUT của cảm biến khi có vật cản.", f:"Ngắt nguồn, rút jumper đổi sang vị trí còn lại H ↔ L (với module cảm biến thông dụng dùng IC LM393 xuất mức thấp khi có tay, cắm jumper ở L)."},
   {s:"Cảm biến không nhận biết bàn tay (đèn báo vật cản không sáng)", sim:"fault4", c:"Chưa cấp đủ nguồn hoặc cắm nhầm chân VCC, GND, OUT; đưa tay ngoài vùng 1–7cm; biến trở chỉnh độ nhạy quá thấp.", f:"Kiểm tra lại thứ tự dây VCC, GND, OUT; đưa lòng bàn tay vào khoảng 3–6cm trước đầu thu – phát và chỉnh từ từ biến trở đến khi đèn báo sáng."},
@@ -118,109 +118,6 @@ const FAULTS = [
   {s:"Chập mạch, hộp pin và dây dẫn nóng lên nhanh", c:"Hai đầu dây trần (+) và (−) chạm nhau; kẹp nhầm hai dây khác cực vào cùng một kênh cút nối; đấu ngược cực nguồn module.", f:"Tháo ngay pin để ngắt nguồn; kiểm tra tách riêng kênh (+) và kênh (−) trên cút nối, bọc băng keo cách điện các mối nối trần trước khi cấp điện lại."},
   {s:"Relay đóng ngắt liên tục (kêu “tạch tạch”), bơm chạy giật cục", sim:"fault9", c:"Điện áp hộp pin 4,5V bị sụt dưới ngưỡng giữ của cuộn hút relay (định mức 5VDC) mỗi khi dòng khởi động của bơm tăng vọt, do pin yếu hoặc tiếp xúc nguồn lỏng.", f:"Thay đồng bộ 3 viên pin AAA mới chất lượng tốt; kiểm tra và siết chặt các điểm tiếp xúc lò xo hộp pin, cút nối; hoặc nâng cấp dùng nguồn 5VDC ngoài (mục V)."},
   {s:"Bỏng nhẹ do keo nến nóng; trầy xước, đứt tay do dao/kéo", c:"Chạm tay vào đầu kim loại súng bắn keo hoặc giọt keo vừa bơm còn nóng; cắt bìa không kê thảm, kéo lưỡi dao hướng về phía tay giữ bìa.", f:"Đặt súng lên chân đế, chờ keo nguội mới chạm tay; luôn cắt trên thảm lót, đặt tay giữ bìa lệch khỏi đường cắt; nếu bỏng nhẹ, xả ngay dưới nước mát sạch và báo giáo viên."}
-];
-
-const TL = [
-  {n:"I. Ổn định lớp", m:5, col:"#64748b", d:"Kiểm tra sĩ số, chia nhóm nhỏ (3–4 học sinh/nhóm), bố trí vị trí thực hành; phổ biến nội quy phòng thực hành và quy định an toàn (điện, nhiệt keo nến, dao rọc giấy, nước)."},
-  {n:"A. Dẫn nhập", m:10, col:"#0ea5e9", d:"GV vận hành mô hình mẫu/chiếu video, nêu câu hỏi gợi mở “Vì sao đưa tay vào dưới vòi thì nước tự chảy, rút tay ra nước tự ngắt?”; giới thiệu mục tiêu (mức 3 – Làm chính xác), tiến trình 3 bước và Bảng 7. HS quan sát, thảo luận nhanh và nắm yêu cầu."},
-  {n:"B. Hướng dẫn ban đầu", m:40, col:"#2f5597", d:"1) Kiểm đếm vật liệu, dụng cụ theo Bảng 4 & nhắc an toàn (5′) · 2) Phân tích Hình 2, Hình 3, jumper H/L và tổng quan 12 bước Bảng 5 (10′) · 3) Làm mẫu thao tác trọng tâm: cắt thành chữ C, dán vuông góc, kẹp cút nối, siết vít relay, nhúng ngập bơm vào cốc nước để thử (15′) · 4) Phân tích 10 sai hỏng Bảng 6 (5′) · 5) Giao phiếu nhiệm vụ & phân công bàn thực hành (5′)."},
-  {n:"C. Hướng dẫn thường xuyên", m:110, col:"#1f3864", d:"Tổ chức HS luyện tập theo quy trình 12 bước (100′) – GV bao quát, uốn nắn và kiểm tra mạch trước khi cho cấp điện thử với nước; hỗ trợ nhóm gặp khó khăn bằng câu hỏi gợi mở theo Bảng 6 (xen kẽ); thu nhận thông tin vào phiếu quan sát & nghiệm thu sơ bộ tại bàn (10′)."},
-  {n:"D. Hướng dẫn kết thúc", m:15, col:"#c00000", d:"Trưng bày, chạy thử mô hình, chấm điểm theo Bảng 7, tự đánh giá – đánh giá chéo, tháo pin – đổ nước – thu dọn sạch gọn (10′); giao nhiệm vụ vận dụng cải tiến STEM: mạch trễ 2–3s, công tắc + nguồn USB 5V, vỏ fomex/mica chịu nước (5′)."}
-];
-
-const PLAN_ROWS = [
-  ["I", "<b>Ổn định lớp học</b>", "Kiểm tra sĩ số, chia nhóm (3–4 HS/nhóm), bố trí bàn thực hành; phổ biến nội quy và quy định an toàn (điện, nhiệt keo nến, dao rọc giấy, nước).", "Ổn định chỗ ngồi theo nhóm, lắng nghe và ghi nhớ quy định an toàn.", "5′"],
-  ["A", "<b>Dẫn nhập</b><br><small><i>(gợi mở, trao đổi phương pháp học, tạo tâm thế tích cực)</i></small>", "– Vận hành mô hình mẫu/chiếu video máy rửa tay tự động; nêu câu hỏi gợi mở: “Vì sao đưa tay vào dưới vòi thì nước tự chảy, rút tay ra nước tự ngắt?”.<br>– Giới thiệu mục tiêu (mức 3 – Làm chính xác), tiến trình 3 bước và tiêu chí đánh giá (Bảng 7).", "– Quan sát mô hình, thảo luận nhanh và trả lời câu hỏi gợi mở.<br>– Nắm rõ mục tiêu, yêu cầu an toàn và tiêu chí đánh giá.", "10′"],
-  ["B.1", "<b>Hướng dẫn ban đầu:</b> Chuẩn bị vật liệu, dụng cụ và điều kiện thực hiện", "– Giới thiệu và hướng dẫn các nhóm kiểm đếm vật liệu, linh kiện, dụng cụ theo Bảng 4.<br>– Nhắc lại quy tắc an toàn khi dùng súng bắn keo, dao rọc giấy và khi thử bơm với nước.", "– Nhận bộ vật liệu, dụng cụ; kiểm tra tình trạng linh kiện và sắp xếp gọn lên thảm cắt.", "5′"],
-  ["B.2", "Tìm hiểu quy trình và sơ đồ mạch", "– Phân tích sơ đồ khối (Hình 2), sơ đồ nối dây (Hình 3), cách chọn jumper H/L và trình bày tổng quan quy trình lắp ráp 12 bước (Bảng 5).<br>– Đặt câu hỏi kiểm tra nhanh kiến thức trước khi làm mẫu.", "– Theo dõi sơ đồ, đối chiếu chân linh kiện thực tế (VCC, GND, OUT; DC+, DC−, IN, COM, NO), ghi chú và nêu câu hỏi.", "10′"],
-  ["B.3", "Tạo lập động hình vận động (làm mẫu thao tác)", "– Làm mẫu trực quan các thao tác trọng tâm: vạch dấu – cắt thành bên chữ C trên thảm, dán vuông góc bằng keo nến, đấu dây nguồn qua cút nối nhanh, siết vít cổng relay, nhúng ngập bơm vào cốc nước để thử mạch.<br>– Vừa thao tác vừa phân tích yêu cầu kỹ thuật.", "– Quan sát kỹ thao tác mẫu và tư thế sử dụng dụng cụ an toàn.<br>– Đại diện HS thực hiện thử thao tác kẹp cút nối nhanh và siết vít relay dưới sự giám sát của GV.", "15′"],
-  ["B.4", "Lưu ý những sai hỏng thường gặp và cách phòng tránh", "– Phân tích Bảng 6 (10 sai hỏng/sự cố điển hình): bơm không chạy, mạch chạy ngược logic H/L, relay kêu “tạch tạch” do sụt áp pin, rò nước, chập mạch, bỏng keo nến...", "– Ghi nhớ dấu hiệu nhận biết, cách phòng tránh và nguyên tắc ngắt nguồn trước khi chỉnh sửa mạch.", "5′"],
-  ["B.5", "Giao nhiệm vụ và phân công vị trí luyện tập", "– Giao phiếu nhiệm vụ thực hành, quy định thời gian hoàn thành (100 phút) và phân công bàn thực hành cho từng nhóm.", "– Nhận phiếu nhiệm vụ, phân công công việc trong nhóm (gia công vỏ, lắp – đấu mạch, kiểm tra – hoàn thiện).", "5′"],
-  ["C.1", "<b>Hướng dẫn thường xuyên:</b> Tổ chức cho HS luyện tập theo quy trình", "– Bao quát lớp, quan sát từng nhóm thực hiện quy trình 12 bước; uốn nắn kịp thời thao tác cắt bìa, dán keo, đấu dây và nhắc nhở an toàn.<br>– Kiểm tra mạch của nhóm trước khi cho cấp điện thử với nước.", "– Thực hành gia công vỏ, đấu nối mạch, thử mạch ngoài hộp rồi lắp hoàn thiện và hiệu chỉnh theo quy trình (Bảng 5).", "100′"],
-  ["C.2", "Hỗ trợ HS/nhóm gặp khó khăn", "– Đặt câu hỏi gợi mở để nhóm tự chẩn đoán lỗi theo Bảng 6; hướng dẫn riêng hoặc làm mẫu lại thao tác khi cần.", "– Chủ động trao đổi, đối chiếu sơ đồ Hình 3 và Bảng 6 để xử lý vướng mắc.", "xen kẽ"],
-  ["C.3", "Thu nhận thông tin quá trình luyện tập và nghiệm thu sơ bộ", "– Theo dõi tiến độ, ghi nhận ưu điểm và các lỗi điển hình vào phiếu quan sát để làm cơ sở nhận xét cuối bài.", "– Báo cáo hoàn thành, vận hành thử sản phẩm tại bàn và tự rà soát theo tiêu chí Bảng 7.", "10′"],
-  ["D.1", "<b>Hướng dẫn kết thúc:</b> Tổng kết, đánh giá kết quả và rút kinh nghiệm", "– Tổ chức các nhóm trưng bày, chạy thử mô hình; nhận xét quá trình, chấm điểm sản phẩm theo Bảng 7.<br>– Hệ thống hóa kiến thức, kỹ năng trọng tâm, an toàn và phân tích rút kinh nghiệm các lỗi thực tế đã gặp.", "– Trình bày, vận hành sản phẩm; tự đánh giá, đánh giá chéo và rút kinh nghiệm.<br>– Tháo pin, đổ nước, lau khô và thu dọn sạch gọn vị trí thực hành.", "10′"],
-  ["D.2", "Giao và hướng dẫn nhiệm vụ vận dụng", "– Giao nhiệm vụ cải tiến STEM (mục V Phần 2): thiết kế thêm mạch trễ định lượng nước, công tắc nguồn, nguồn USB 5V và vỏ chống thấm nước.", "– Ghi nhận nhiệm vụ và trao đổi ý tưởng cải tiến của nhóm.", "5′"]
-];
-
-const STRUCT_ROWS = [
-  ["Môn học &amp; Chủ đề", "<b>Công nghệ 8 – Chủ đề STEM:</b> Lắp ráp mô hình máy rửa tay tự động · <b>Thời gian:</b> 4 tiết (180 phút) · <b>Người thiết kế:</b> Nhóm 4 – Sư phạm Công nghệ (12/2026)"],
-  ["1. Năng lực (Yêu cầu cần đạt)", "Lắp ráp, đấu nối và vận hành mô hình máy rửa tay tự động (đạt <b>mức 3 – Làm chính xác</b>, Bảng 3).<br>• <i>Năng lực công nghệ:</i> nhận thức công nghệ (nguyên lý, chức năng linh kiện); sử dụng công nghệ (lắp ráp, đấu nối, vận hành an toàn); đánh giá công nghệ (kiểm tra, đánh giá, đề xuất cải tiến mô hình).<br>• <i>Năng lực chung &amp; phẩm chất:</i> giao tiếp và hợp tác; giải quyết vấn đề và sáng tạo; chăm chỉ, trung thực, trách nhiệm."],
-  ["2. Nội dung (Kiến thức &amp; Kỹ năng)", "Nguyên lý hoạt động; cấu tạo &amp; chức năng cảm biến hồng ngoại, module relay 5V, bơm chìm mini, hộp pin; đọc sơ đồ khối &amp; sơ đồ nối dây; gia công vỏ bìa carton; đấu nối mạch điều khiển – động lực theo quy trình 12 bước; kiểm tra, vận hành, hiệu chỉnh &amp; xử lý sai hỏng; củng cố, vận dụng; tự đánh giá, rút kinh nghiệm."],
-  ["3. Hoạt động dạy học", "<b>a) Hướng dẫn ban đầu (40′):</b> hệ thống hóa lý thuyết liên quan, hướng dẫn tìm hiểu quy trình 12 bước &amp; làm mẫu thao tác trọng tâm, kiểm tra vật liệu/dụng cụ &amp; phổ biến an toàn.<br><b>b) Hướng dẫn thường xuyên (110′):</b> tổ chức luyện tập theo nhóm 3–4 HS, quan sát, uốn nắn và hỗ trợ xử lý sai hỏng.<br><b>c) Hướng dẫn kết thúc (15′):</b> củng cố, đánh giá sản phẩm, rút kinh nghiệm và giao nhiệm vụ vận dụng. <i>(Kèm 5′ ổn định lớp + 10′ dẫn nhập)</i>."],
-  ["4. Phương tiện &amp; điều kiện", "Mô hình mẫu, video hướng dẫn [1], Hình 2, Hình 3; bộ linh kiện &amp; dụng cụ gia công/đấu nối theo Bảng 4 (có tua vít, kìm tuốt dây, băng keo cách điện, cốc chứa nước cấp, hộp nhựa hứng nước, nước sạch, thảm cắt); phiếu nhiệm vụ &amp; phiếu đánh giá Bảng 7."],
-  ["5 &amp; 6. Tiêu chí &amp; hình thức đánh giá", "• <i>Kiến thức &amp; an toàn:</i> vấn đáp nhanh / trắc nghiệm.<br>• <i>Quá trình thực hành:</i> phiếu quan sát thao tác dụng cụ, tuân thủ quy trình &amp; hợp tác nhóm.<br>• <i>Sản phẩm thực hành:</i> chấm theo thang điểm Bảng 7 kết hợp tự đánh giá &amp; đánh giá chéo."]
-];
-
-const BLOOM_ROWS = [
-  ["1. Biết", "Xác định, gọi tên, nhận biết, liệt kê", "Nhận biết và gọi đúng tên, các chân kết nối của cảm biến hồng ngoại, module relay 5V, máy bơm chìm mini, hộp pin, cút nối nhanh."],
-  ["2. Hiểu", "Giải thích, tóm tắt, mô tả, suy luận", "Giải thích được nguyên lý: đưa tay vào vùng cảm biến → chân OUT đổi mức → relay đóng tiếp điểm COM–NO → bơm hút nước đẩy ra vòi."],
-  ["3. Vận dụng (Trọng tâm)", "Thực hiện, lắp ráp, đấu nối, vận hành", "Gia công vỏ hộp bìa carton và đấu nối mạch điện đúng sơ đồ; sử dụng đúng và an toàn súng bắn keo, dao cắt, tua vít, kìm tuốt dây."],
-  ["4. Phân tích", "So sánh, phân biệt, chẩn đoán, lựa chọn", "Phân tích nguyên nhân các sự cố (bơm không chạy, relay kêu “tạch tạch”, mạch chạy ngược logic...); chọn đúng vị trí jumper H/L và chỉnh độ nhạy."],
-  ["5. Tổng hợp", "Thiết kế lại, kết hợp, đề xuất cải tiến", "Đề xuất phương án cải tiến mô hình (bổ sung mạch tạo trễ, công tắc nguồn, nguồn 5V ổn định, vỏ nhựa/mica chống thấm nước)."],
-  ["6. Đánh giá", "Đánh giá, nhận xét, đối chiếu tiêu chí", "Tự đánh giá và đánh giá chéo chất lượng sản phẩm theo thang điểm tiêu chí (Bảng 7); rút kinh nghiệm về kỹ thuật và an toàn."]
-];
-
-const LEVELS = [
-  ["1. Bắt chước", "Quan sát mẫu và sao chép, làm theo từng thao tác.", "Lắp theo mẫu từng bước nhưng còn lúng túng; mối dán chưa kín, mối nối dây còn lỏng, khoảng cách cảm biến chưa phù hợp."],
-  ["2. Làm được", "Thực hiện được công việc theo hướng dẫn nhưng còn thiếu sót nhỏ hoặc động tác thừa.", "Hoàn thành vỏ và mạch điện nhưng phải chỉnh sửa lại một vài mối nối, chiều pin hoặc vị trí jumper H/L mới vận hành đúng."],
-  ["3. Làm chính xác (Mức cần đạt)", "Thực hiện độc lập, đúng quy trình kỹ thuật, chính xác, không còn thao tác thừa.", "Gia công vỏ vuông vắn, đấu nối đúng sơ đồ, bơm chạy/dừng dứt khoát theo tay đưa vào, nước chảy gọn vào khay hứng, đảm bảo an toàn."],
-  ["4. Làm phối hợp", "Phối hợp linh hoạt nhiều kỹ năng và thích ứng khi thay đổi điều kiện, linh kiện.", "Lắp ráp và hiệu chỉnh thành công ngay cả khi thay đổi loại cảm biến, đổi sang nguồn USB 5V hoặc thay đổi kết cấu vỏ hộp."],
-  ["5. Làm thuần thục", "Thực hiện công việc tự nhiên, chuẩn xác với tốc độ cao và tính thẩm mỹ tốt.", "Hoàn thành mô hình sớm hơn thời gian quy định, chạy ổn định ngay lần thử đầu tiên, bố trí dây gọn đẹp, hỗ trợ được nhóm khác xử lý lỗi."]
-];
-
-// Bảng 7: Ma trận Rubric chuẩn theo đúng từng mốc điểm và mô tả trong báo cáo
-const RUBRIC = [
-  {
-    name: "Vỏ mô hình",
-    max: 2.0,
-    levels: [
-      { pts: 2.0, tier: "best", label: "Tốt", desc: "Đúng kích thước, vuông vắn, lỗ khoét gọn, mối dán kín chắc và sạch keo." },
-      { pts: 1.0, tier: "mid", span: 2, label: "Cần chỉnh sửa", desc: "Lệch nhẹ kích thước hoặc còn 1–2 mối dán lem keo, chưa thật cứng vững." },
-      { pts: 0.0, tier: "zero", label: "Chưa đạt", desc: "Sai lệch nhiều, thân hộp xô vẹo hoặc bong rời mối dán." }
-    ]
-  },
-  {
-    name: "Mạch điện",
-    max: 3.0,
-    core: "Cốt lõi ≥ 2,0đ",
-    levels: [
-      { pts: 3.0, tier: "best", label: "Tốt", desc: "Đấu nối đúng sơ đồ Hình 3, đúng cực, vít và cút nối chắc, bọc cách điện an toàn, bố trí dây gọn." },
-      { pts: 2.0, tier: "good", label: "Đạt chuẩn", desc: "Đúng sơ đồ nhưng đi dây chưa gọn hoặc phải siết/chỉnh lại 1 mối nối." },
-      { pts: 1.0, tier: "low", label: "Chưa đạt ngưỡng", desc: "Còn nhầm lẫn nhỏ (như đặt sai jumper H/L), cần giáo viên gợi ý mới tự sửa được." },
-      { pts: 0.0, tier: "zero", label: "Chưa đạt", desc: "Đấu sai sơ đồ gây chập mạch hoặc không hoàn thành mạch." }
-    ]
-  },
-  {
-    name: "Khả năng vận hành",
-    max: 3.0,
-    core: "Cốt lõi ≥ 2,0đ",
-    levels: [
-      { pts: 3.0, tier: "best", label: "Tốt", desc: "Đưa tay (3–6cm) nước chảy ngay, rút tay ngắt dứt khoát; nước chảy gọn vào khay hứng, không rò rỉ." },
-      { pts: 2.0, tier: "good", label: "Đạt chuẩn", desc: "Hoạt động đúng nguyên lý nhưng phải chỉnh lại biến trở/đầu vòi hoặc còn bắn nhẹ nước." },
-      { pts: 1.0, tier: "low", label: "Chưa đạt ngưỡng", desc: "Hoạt động chập chờn, đóng ngắt chưa dứt khoát hoặc nước lên yếu." },
-      { pts: 0.0, tier: "zero", label: "Chưa đạt", desc: "Mô hình không hoạt động." }
-    ]
-  },
-  {
-    name: "An toàn và vệ sinh",
-    max: 1.0,
-    core: "Bắt buộc > 0đ",
-    levels: [
-      { pts: 1.0, tier: "best", label: "Tốt", desc: "Tuân thủ nghiêm an toàn điện, súng bắn keo, dao cắt; thu dọn sạch và khô ráo vị trí thực hành." },
-      { pts: 0.5, tier: "mid", span: 2, label: "Đạt", desc: "Thao tác an toàn nhưng thu dọn dụng cụ, vệ sinh bàn thực hành chưa triệt để." },
-      { pts: 0.0, tier: "zero", label: "Vi phạm (Liệt)", desc: "Vi phạm quy tắc an toàn hoặc để khu vực thực hành bừa bộn, ướt nước." }
-    ]
-  },
-  {
-    name: "Thời gian và hợp tác nhóm",
-    max: 1.0,
-    levels: [
-      { pts: 1.0, tier: "best", label: "Tốt", desc: "Hoàn thành đúng thời gian, phân công hợp lý, mọi thành viên đều tham gia thao tác." },
-      { pts: 0.5, tier: "mid", span: 2, label: "Đạt", desc: "Hoàn thành trễ nhẹ (&lt; 5 phút) hoặc phân công công việc chưa đồng đều." },
-      { pts: 0.0, tier: "zero", label: "Chưa đạt", desc: "Không hoàn thành trong thời gian quy định hoặc thiếu hợp tác nhóm." }
-    ]
-  }
 ];
 
 const REFS = [
@@ -238,40 +135,41 @@ const REFS = [
 ];
 
 const QUIZ = [
-  {q:"Ở module cảm biến hồng ngoại thông dụng dùng IC LM393, khi có bàn tay chắn phía trước thì chân OUT có trạng thái nào và cần đặt jumper relay ở đâu?", a:["OUT xuống mức thấp (LOW ≈ 0V) → cắm jumper ở L","OUT lên mức cao (HIGH ≈ 5V) → cắm jumper ở H","OUT không đổi mức → tháo bỏ jumper","OUT phát xung xoay chiều → cắm cả H và L"], k:0, e:"Tia hồng ngoại phản xạ về photodiode thu làm IC so sánh LM393 kéo chân OUT xuống mức thấp (LOW ≈ 0V), nên cần cắm cầu nối jumper trên relay ở L (kích mức thấp)."},
-  {q:"Hiện tượng relay đóng ngắt liên tục (kêu “tạch tạch”) và bơm chạy giật cục khi đưa tay vào là do nguyên nhân nào?", a:["Jumper H/L đặt sai vị trí nên relay liên tục đảo trạng thái giữa mức kích cao và mức kích thấp","Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ của cuộn hút relay (định mức 5VDC) khi bơm khởi động","Ống dẫn nước bị gập khúc làm áp suất trong bơm tăng, đẩy tiếp điểm relay bật mở ra liên tục","Mắt cảm biến bị mép bìa carton che khuất nên relay đóng mãi, không ngắt dù đã rút tay ra"], k:1, e:"Theo Bảng 6 (mục 9), dòng khởi động của bơm làm áp pin 4,5V yếu tụt dưới ngưỡng giữ của cuộn hút relay 5VDC; cần thay đồng bộ 3 pin AAA mới hoặc dùng nguồn 5VDC ổn định."},
-  {q:"Trong mô hình chuẩn của bài thực hành, máy bơm chìm và khay hứng nước được bố trí như thế nào?", a:["Bơm chìm đặt ngập trong khay hứng phía trước; cốc nước sạch phía sau chỉ dùng để châm thêm nước khi cần","Bơm chìm đặt ngập trong cốc nước sạch phía sau hộp; khay nhựa trong đặt ở khoang dưới phía trước để hứng nước","Bơm chìm đặt ở ngăn khô phía trên cạnh relay cho an toàn; ống hút thả xuống cốc nước sạch đặt ở phía sau hộp","Bơm chìm và mạch điện đặt chung trong khoang dưới phía trước để rút ngắn dây dẫn và ống nước"], k:1, e:"Cốc/hộp nước cấp đặt phía sau chứa nước sạch ngập bơm chìm; hộp nhựa trong ở khoang dưới phía trước chỉ hứng nước chảy xuống; mạch điện ở ngăn khô phía trên."},
-  {q:"Nếu mô hình chạy ngược logic (đưa tay vào bơm dừng, rút tay ra bơm lại chạy), cách xử lý đúng và an toàn là gì?", a:["Giữ nguyên nguồn, đảo chiều 3 viên pin AAA để đổi mức logic ở chân OUT của cảm biến","Ngắt nguồn điện, rút cầu nối jumper trên relay đổi sang vị trí còn lại (H ↔ L)","Vẫn cấp nguồn, dùng tua vít đổi jumper H ↔ L ngay khi mạch đang chạy để thử nhanh","Xoay biến trở cảm biến hết cỡ để tăng độ nhạy tối đa, rồi cấp nguồn chạy thử lại"], k:1, e:"Theo Bảng 6 (mục 3), do jumper H/L đặt ngược mức logic chân OUT của cảm biến; cần ngắt nguồn rồi đổi jumper H ↔ L."},
-  {q:"Hai thành bên chữ C của vỏ mô hình được gia công từ tấm bìa carton có kích thước ban đầu bao nhiêu?", a:["2 tấm 30×20cm (khoét hốc mặt trước sâu 12cm)","2 tấm 20×12cm (dán vuông góc với tấm đáy)","2 tấm 20×5cm (khoét hốc mặt trước sâu 3cm)","3 tấm 20×20cm (khoét hốc mặt trước sâu 12cm)"], k:0, e:"Bộ bìa gồm 2 tấm 30×20cm khoét hốc sâu 12cm làm thành bên chữ C, 3 tấm 20×20cm (đáy, vách đứng, nắp), 2 tấm 20×12cm và 2 tấm 20×5cm."},
-  {q:"Chức năng của module relay 5V trong sơ đồ khối máy rửa tay tự động là gì?", a:["Bộ ổn áp tuyến tính, hạ điện áp hộp pin 4,5V xuống 3,3V để cấp nguồn an toàn cho cả cảm biến hồng ngoại và máy bơm chìm","Công tắc điện từ có cách ly opto, dùng tín hiệu dòng nhỏ từ cảm biến để đóng/ngắt tiếp điểm COM–NO cấp nguồn cho bơm","Bộ phát và thu tia hồng ngoại, phát hiện bàn tay trong vùng 1–7cm rồi gửi tín hiệu thẳng sang máy bơm chìm","Bộ biến đổi điện một chiều 4,5V thành điện xoay chiều 220V để máy bơm chìm hút và đẩy được nhiều nước hơn"], k:1, e:"Relay cách ly mạch điều khiển với mạch động lực và đóng/ngắt tiếp điểm thường hở COM–NO cho máy bơm."},
-  {q:"Khi bơm có tiếng quay nhưng nước không lên hoặc chảy rất yếu, nguyên nhân nào sau đây là phù hợp nhất?", a:["Mực nước trong cốc cấp chưa ngập buồng bơm (gây lọt khí), ống bị gập/hở hoặc pin yếu","Jumper đặt sai vị trí H/L nên relay chỉ đóng được nửa chừng, cấp dòng yếu cho bơm","Biến trở cảm biến chỉnh quá nhạy nên gửi tín hiệu liên tục, làm bơm quá tải và yếu đi","Khay hứng phía trước đặt quá sát đầu vòi nên nước bị đẩy ngược trở lại vào ống dẫn"], k:0, e:"Theo Bảng 6 (mục 5), cần châm nước ngập hoàn toàn thân bơm trong cốc cấp, kiểm tra ống dẫn không gập khúc và thay pin mới."},
-  {q:"Relay không ngắt, bơm chạy liên tục dù đã rút tay ra ngoài thường xuất phát từ lỗi nào khi lắp vỏ?", a:["Biến trở chỉnh quá thấp hoặc mắt cảm biến đặt quá xa vùng đưa tay nên không nhận được tia hồng ngoại phản xạ","Biến trở chỉnh quá nhạy hoặc mắt cảm biến bị mép vách bìa carton che khuất gây phản xạ tia hồng ngoại liên tục","Thiếu dây GND cho module relay nên tiếp điểm COM–NO bị dính lại, không nhả ra được khi chân OUT đổi mức","Cốc nước cấp phía sau đổ quá đầy nên nước tràn vào buồng bơm, làm bơm tự quay dù relay đã ngắt tiếp điểm"], k:1, e:"Theo Bảng 6 (mục 2), mép lỗ bìa carton che trước đầu thu – phát sẽ phản xạ tia hồng ngoại liên tục làm cảm biến luôn báo có vật cản."},
-  {q:"Chân OUT của cảm biến hồng ngoại được đấu vào chân nào trên module relay 5V?", a:["DC+","DC−","IN","COM"], k:2, e:"Theo Hình 3, dây tín hiệu nối từ chân OUT của cảm biến vào chân IN của module relay."},
-  {q:"Trong mạch động lực (Hình 3), máy bơm chìm được mắc qua cặp cổng vít nào của module relay?", a:["COM và NO (tiếp điểm thường hở)","COM và NC (tiếp điểm thường đóng)","DC+ và DC− (nguồn nuôi cuộn hút)","IN và DC− (ngõ vào tín hiệu điều khiển)"], k:0, e:"Cút nối (+) → COM; NO → dây (+) bơm; dây (−) bơm → cút nối (−). Nếu đấu nhầm sang NC bơm sẽ không hoạt động đúng."},
-  {q:"Khi dán ghép các tấm bìa carton bằng súng bắn keo nến, thao tác nào đúng yêu cầu kỹ thuật và an toàn?", a:["Bắn keo đều lên cả hai mép bìa, đợi keo nguội đông lại hoàn toàn rồi mới ép hai tấm, giữ cố định 5–10 giây cho chắc chắn","Bắn keo đều, ghép vuông góc ngay khi keo còn nóng chảy, giữ cố định 5–10 giây; đặt súng lên chân đế, không chạm đầu kim loại nóng","Bắn keo thành giọt cách quãng, dùng ngón tay miết dàn đều lớp keo còn nóng rồi ghép ngay để mối dán phẳng đẹp","Bắn keo phủ kín cả chân cắm và jumper H/L trên thanh bìa gắn mạch để chống bung mối nối và chống nước lọt vào tuyệt đối khi vận hành"], k:1, e:"Keo phải ghép lúc còn nóng chảy và giữ 5–10 giây; tuyệt đối không chạm đầu súng nóng và không để keo dính vào chân cắm/jumper."},
-  {q:"Quy tắc an toàn nào cần tuân thủ khi dùng dao rọc giấy cắt bìa và khi chỉnh sửa mạch điện?", a:["Cắt trên thảm lót, kéo lưỡi dao về phía người cho dễ lấy lực, tay giữ bìa đặt ngay trên đường cắt; giữ nguồn khi sửa mạch để thấy kết quả","Cắt trên thảm lót, đẩy lưỡi dao xa người, tay giữ bìa lệch khỏi đường cắt; tháo pin ngắt nguồn trước khi chỉnh sửa mạch","Kê bìa lên đùi để cắt cho chắc tay; dùng răng tuốt vỏ dây điện cho nhanh, chỉ tháo pin khi thấy mạch đã nóng lên","Cắt trực tiếp trên mặt bàn không cần thảm, đẩy dao một nhát thật nhanh; vừa cấp nguồn vừa đổi dây để tiết kiệm thời gian"], k:1, e:"Luôn cắt trên thảm cắt, đẩy dao xa người, dùng kìm tuốt dây và tháo pin ngắt nguồn trước mọi thao tác sửa mạch."},
-  {q:"Theo Bảng 7, điều kiện để sản phẩm thực hành được công nhận ĐẠT yêu cầu (chuẩn mức 3 – Làm chính xác) là gì?", a:["Tổng điểm từ 5,0/10 trở lên, trong đó Vỏ mô hình ≥ 2,0đ, Mạch điện ≥ 1,0đ và hoàn thành đúng thời gian quy định","Tổng điểm từ 7,0/10 trở lên, trong đó Mạch điện ≥ 2,0đ, Khả năng vận hành ≥ 2,0đ và không vi phạm an toàn","Tổng điểm từ 7,0/10 trở lên, không cần điều kiện điểm thành phần, chỉ cần nộp sản phẩm trước khi hết buổi học","Tổng điểm đạt tuyệt đối 10,0/10, mọi tiêu chí đều đạt điểm tối đa và không vi phạm bất kỳ quy định an toàn nào"], k:1, e:"Bảng 7 quy định: tổng điểm ≥ 7,0/10, đồng thời hai tiêu chí cốt lõi Mạch điện và Khả năng vận hành đều ≥ 2,0 điểm và không vi phạm an toàn."},
-  {q:"Chuẩn đầu ra kỹ năng “Thực hiện độc lập, đúng quy trình kỹ thuật, chính xác, không còn thao tác thừa” tương ứng cấp độ nào trong Bảng 3?", a:["Mức 1 – Bắt chước","Mức 2 – Làm được","Mức 3 – Làm chính xác","Mức 5 – Làm thuần thục"], k:2, e:"Mức 3 – Làm chính xác là chuẩn đầu ra kỹ năng cần đạt của bài thực hành."},
-  {q:"Hoạt động “chẩn đoán nguyên nhân relay kêu tạch tạch hoặc mạch chạy ngược logic và chọn đúng jumper H/L” thuộc cấp độ nào của thang nhận thức Bloom (Bảng 2)?", a:["1. Biết","2. Hiểu","4. Phân tích","6. Sáng tạo"], k:2, e:"Theo Bảng 2, so sánh, phân biệt, chẩn đoán sự cố và lựa chọn cấu hình phù hợp thuộc cấp độ 4 – Phân tích."},
-  {q:"Để khắc phục hiện tượng lượng nước chảy ra phụ thuộc thời gian giữ tay lâu hay mau, báo cáo đề xuất hướng cải tiến STEM nào ở mục V?", a:["Thay ống dẫn 6mm bằng ống 12mm để nước chảy nhanh hơn, rút ngắn thời gian người dùng phải giữ tay dưới vòi","Thêm mạch tạo trễ (tụ – transistor hoặc module timer) để bơm tự ngắt sau 2–3 giây giúp định lượng nước ổn định","Nối tiếp thêm 5 viên pin AAA (tổng 8 viên, 12V) để bơm chạy mạnh hơn, đẩy đủ nước trong thời gian rất ngắn","Bỏ cảm biến hồng ngoại, thay bằng nút nhấn cơ khí để người dùng tự quyết định thời gian lấy nước mỗi lần"], k:1, e:"Mục V đề xuất 3 cải tiến: (1) mạch tạo trễ 2–3 giây định lượng nước; (2) công tắc + nguồn USB 5VDC ổn định; (3) vỏ fomex/mica chịu nước khép kín."},
-  {q:"Trong giáo án thực hành 3 bước (Bảng 8 – tổng 180 phút), thời lượng dành cho giai đoạn C – Hướng dẫn thường xuyên là bao nhiêu?", a:["40 phút (30 phút làm mẫu thao tác + 10 phút kiểm tra hiểu biết của học sinh)","15 phút (10 phút nhận xét, rút kinh nghiệm + 5 phút thu dọn, vệ sinh xưởng)","110 phút (100 phút luyện tập + 10 phút thu nhận thông tin, nghiệm thu sơ bộ)","175 phút (toàn bộ thời lượng trừ 5 phút ổn định tổ chức lớp đầu buổi học)"], k:2, e:"Phân bổ 180 phút gồm: Ổn định 5′ + A. Dẫn nhập 10′ + B. Hướng dẫn ban đầu 40′ + C. Hướng dẫn thường xuyên 110′ + D. Hướng dẫn kết thúc 15′."},
-  {q:"Vì sao mô hình trong bài thực hành không dùng trực tiếp để rửa tay sát khuẩn vệ sinh thực tế?", a:["Vì tia hồng ngoại của cảm biến chiếu liên tục ở khoảng cách 1–7cm trong thời gian dài có thể gây bỏng nhẹ và kích ứng da tay người dùng","Vì mô hình dùng vỏ bìa carton và nước sạch để minh họa nguyên lý tự động hóa, chưa có bình chứa kín và dung dịch sát khuẩn chuyên dụng","Vì điện áp hộp pin 4,5VDC truyền theo dòng nước chảy ra có thể gây giật điện nguy hiểm khi người dùng đưa tay ướt vào ngay dưới vòi nước","Vì máy bơm chìm mini chỉ bơm được dung dịch sát khuẩn đặc, không bơm được nước sạch có độ nhớt thấp như nước máy thông thường"], k:1, e:"Theo mục III.1 Phần 2, mô hình dùng nước sạch minh họa nguyên lý tự động hóa; muốn dùng thực tế cần cải tiến lên vỏ nhựa fomex/mica khép kín chứa dung dịch rửa tay."}
+  {q:"Ở mô đun cảm biến vật cản hồng ngoại thông dụng, khi có bàn tay chắn phía trước thì chân OUT có trạng thái nào và cần đặt jumper rơ le ở đâu để đưa tay vào thì bơm chạy (mắc qua COM–NO)?", a:["OUT xuống mức thấp (LOW ≈ 0V) → cắm jumper ở L","OUT lên mức cao (HIGH ≈ 5V) → cắm jumper ở H","OUT không đổi mức → tháo bỏ hẳn jumper","OUT phát xung xoay chiều → cắm cả H và L"], k:0, e:"Tia hồng ngoại phản xạ về mắt thu làm mạch so sánh kéo chân OUT xuống mức thấp (LOW ≈ 0V) và bật đèn báo; jumper ở L (kích mức thấp) giúp rơ le được kích đúng lúc có tay."},
+  {q:"Hiện tượng rơ le đóng ngắt liên tục (kêu “tạch tạch”) và bơm chạy giật cục khi đưa tay vào thường do nguyên nhân nào?", a:["Jumper H/L đặt sai vị trí nên rơ le liên tục đảo trạng thái giữa mức kích cao và mức kích thấp","Điện áp pin 4,5V yếu bị sụt dưới ngưỡng giữ của cuộn hút rơ le (định mức 5VDC) khi bơm khởi động","Ống dẫn nước bị gập khúc làm áp suất trong bơm tăng, đẩy tiếp điểm rơ le bật mở ra liên tục","Mắt cảm biến bị mép bìa che khuất nên rơ le đóng mãi, không ngắt dù đã rút tay ra"], k:1, e:"Dòng khởi động của bơm làm điện áp pin yếu tụt dưới ngưỡng giữ của cuộn hút rơ le 5VDC: rơ le nhả ra, bơm dừng, áp hồi lại, rơ le lại hút… Khắc phục: thay đồng bộ 3 pin AAA mới hoặc dùng nguồn 5VDC ổn định."},
+  {q:"Vì sao mô hình cần có ngăn khô đặt mạch điện tách biệt với khu vực nước?", a:["Để nước không bắn, rò vào mối nối và linh kiện gây chập mạch, hỏng mạch và mất an toàn điện","Để tia hồng ngoại của cảm biến không bị nước hấp thụ làm giảm khoảng cách phát hiện bàn tay","Để máy bơm chìm luôn được làm mát bằng không khí khô, tránh bị nóng khi chạy liên tục","Để rơ le 5V đóng ngắt nhanh hơn vì cuộn hút chỉ hoạt động được trong môi trường khô ráo"], k:0, e:"Nguyên tắc an toàn bắt buộc của bài học: tách biệt khu vực mạch điện khỏi nước. Nước lọt vào mối nối, chân linh kiện có thể gây chập mạch và hỏng mô đun."},
+  {q:"Nếu mô hình chạy ngược logic (đưa tay vào bơm dừng, rút tay ra bơm lại chạy), cách xử lý đúng và an toàn là gì?", a:["Giữ nguyên nguồn, đảo chiều 3 viên pin AAA để đổi mức logic ở chân OUT của cảm biến","Ngắt nguồn điện, rút cầu nối jumper trên rơ le đổi sang vị trí còn lại (H ↔ L)","Vẫn cấp nguồn, dùng tua vít đổi jumper H ↔ L ngay khi mạch đang chạy để thử nhanh","Xoay biến trở cảm biến hết cỡ để tăng độ nhạy tối đa, rồi cấp nguồn chạy thử lại"], k:1, e:"Jumper H/L đang đặt ngược với mức tín hiệu chân OUT của cảm biến. Phải ngắt nguồn trước rồi mới đổi jumper H ↔ L."},
+  {q:"Khi khảo sát, tờ giấy đen thường chỉ được phát hiện ở khoảng cách rất gần (có khi không phát hiện được). Vì sao?", a:["Bề mặt đen hấp thụ phần lớn tia hồng ngoại nên lượng tia phản xạ về mắt thu quá yếu","Bề mặt đen phát ra tia hồng ngoại mạnh hơn mắt phát nên làm mắt thu bị chói và tắt","Giấy đen dẫn điện tốt nên làm thay đổi điện áp ở chân OUT của mô đun cảm biến","Giấy đen nặng hơn giấy trắng nên phải đưa lại thật gần thì cảm biến mới nhận ra"], k:0, e:"Mắt thu chỉ nhận ra vật khi tia phản xạ về đủ mạnh. Bề mặt tối màu hấp thụ nhiều hồng ngoại, bề mặt sáng màu (giấy trắng) phản xạ nhiều nên được phát hiện ở xa hơn."},
+  {q:"Chức năng của mô đun rơ le 5V trong mạch điện điều khiển máy rửa tay tự động là gì?", a:["Bộ ổn áp tuyến tính, hạ điện áp hộp pin 4,5V xuống 3,3V để cấp nguồn an toàn cho cả cảm biến hồng ngoại và máy bơm chìm","Công tắc điện từ, dùng tín hiệu dòng nhỏ từ chân OUT của cảm biến để đóng/ngắt tiếp điểm cấp nguồn cho bơm","Bộ phát và thu tia hồng ngoại, phát hiện bàn tay trong vùng 1–7cm rồi gửi tín hiệu thẳng sang máy bơm chìm","Bộ biến đổi điện một chiều 4,5V thành điện xoay chiều 220V để máy bơm chìm hút và đẩy được nhiều nước hơn"], k:1, e:"Tín hiệu ở chân OUT chỉ là dòng nhỏ, không đủ chạy bơm; rơ le là khối đóng – ngắt trung gian, dùng tín hiệu nhỏ đó để đóng/ngắt tiếp điểm cấp điện cho bơm."},
+  {q:"Biến trở trên mô đun cảm biến hồng ngoại dùng để làm gì?", a:["Chỉnh độ nhạy, tức là thay đổi khoảng cách phát hiện vật cản của cảm biến","Chỉnh điện áp nguồn cấp từ hộp pin lên đúng 5V cho cuộn hút rơ le","Chỉnh lưu lượng nước chảy ra vòi mỗi lần đưa tay vào dưới cảm biến","Chỉnh thời gian bơm tiếp tục chạy sau khi đã rút tay ra khỏi cảm biến"], k:0, e:"Biến trở thay đổi ngưỡng của mạch so sánh, nhờ đó điều chỉnh khoảng cách phát hiện (độ nhạy) của cảm biến."},
+  {q:"Sơ đồ khối nào đúng với mạch điện điều khiển của máy rửa tay tự động?", a:["Nguồn điện → Mô đun cảm biến hồng ngoại → Rơ le → Bơm nước","Nguồn điện → Rơ le → Mô đun cảm biến hồng ngoại → Bơm nước","Nguồn điện → Bơm nước → Rơ le → Mô đun cảm biến hồng ngoại","Mô đun cảm biến hồng ngoại → Bơm nước → Nguồn điện → Rơ le"], k:0, e:"Khối nguồn cấp điện; mô đun cảm biến phát hiện tay và xuất tín hiệu; khối đóng – ngắt (rơ le) nhận tín hiệu để đóng/ngắt; đối tượng điều khiển là bơm nước."},
+  {q:"Chân OUT của cảm biến hồng ngoại được đấu vào chân nào trên mô đun rơ le 5V?", a:["DC+","DC−","IN","COM"], k:2, e:"Dây tín hiệu nối từ chân OUT của cảm biến vào chân IN (ngõ vào điều khiển) của mô đun rơ le."},
+  {q:"Với jumper đặt ở L, máy bơm cần mắc qua cặp cổng nào của rơ le để đưa tay vào thì bơm chạy, rút tay ra thì bơm dừng?", a:["COM và NO (tiếp điểm thường mở)","COM và NC (tiếp điểm thường đóng)","DC+ và DC− (nguồn nuôi cuộn hút)","IN và DC− (ngõ vào tín hiệu điều khiển)"], k:0, e:"Jumper L: có tay → rơ le được kích → COM–NO đóng → bơm chạy. Nếu mắc qua COM–NC mà vẫn để jumper L thì bơm chạy khi KHÔNG có tay (ngược yêu cầu)."},
+  {q:"Khi dán ghép các tấm vật liệu bằng súng bắn keo nến, thao tác nào đúng yêu cầu kỹ thuật và an toàn?", a:["Bắn keo đều lên cả hai mép bìa, đợi keo nguội đông lại hoàn toàn rồi mới ép hai tấm, giữ cố định 5–10 giây cho chắc chắn","Bắn keo đều, ghép ngay khi keo còn nóng chảy, giữ cố định 5–10 giây; đặt súng lên chân đế, không chạm đầu kim loại nóng","Bắn keo thành giọt cách quãng, dùng ngón tay miết dàn đều lớp keo còn nóng rồi ghép ngay để mối dán phẳng đẹp","Bắn keo phủ kín cả chân cắm và jumper H/L trên thanh gắn mạch để chống bung mối nối và chống nước lọt vào tuyệt đối khi vận hành"], k:1, e:"Keo phải ghép lúc còn nóng chảy và giữ 5–10 giây; không chạm đầu súng nóng và không để keo dính vào chân cắm, jumper."},
+  {q:"Quy tắc an toàn nào cần tuân thủ khi dùng dao rọc giấy cắt vật liệu và khi chỉnh sửa mạch điện?", a:["Cắt trên thảm lót, kéo lưỡi dao về phía người cho dễ lấy lực, tay giữ vật liệu đặt ngay trên đường cắt; giữ nguồn khi sửa mạch để thấy kết quả","Cắt trên thảm lót, đẩy lưỡi dao xa người, tay giữ vật liệu lệch khỏi đường cắt; tháo pin ngắt nguồn trước khi chỉnh sửa mạch","Kê vật liệu lên đùi để cắt cho chắc tay; dùng răng tuốt vỏ dây điện cho nhanh, chỉ tháo pin khi thấy mạch đã nóng lên","Cắt trực tiếp trên mặt bàn không cần thảm, đẩy dao một nhát thật nhanh; vừa cấp nguồn vừa đổi dây để tiết kiệm thời gian"], k:1, e:"Luôn cắt trên thảm, đẩy dao xa người, tay giữ lệch khỏi đường cắt; tháo pin ngắt nguồn trước mọi thao tác sửa mạch."},
+  {q:"Theo nguyên tắc an toàn bắt buộc của bài học, nhóm được lắp pin vào mạch khi nào?", a:["Chỉ sau khi GV đã duyệt sơ đồ mạch và kiểm tra an toàn chống chập cực","Ngay khi đấu xong dây nguồn để kiểm tra đèn báo của cảm biến có sáng không","Ngay từ đầu Tiết 2 để vừa thi công vừa chạy thử từng bộ phận cho nhanh","Bất kì lúc nào nhóm muốn, miễn là đã đổ đầy nước vào bình chứa trước"], k:0, e:"Chỉ lắp pin sau khi GV đã duyệt sơ đồ mạch và kiểm tra an toàn chống chập cực; chỉ dùng pin 4,5V DC, tuyệt đối không dùng điện lưới."},
+  {q:"Khi rơ le CHƯA được kích (cuộn hút không có điện), cặp tiếp điểm nào đang nối thông với nhau?", a:["COM và NC (tiếp điểm thường đóng)","COM và NO (tiếp điểm thường mở)","NO và NC (hai tiếp điểm hai bên)","Không cặp nào nối với nhau cả"], k:0, e:"NC (Normally Closed) – thường đóng: nối với COM khi rơ le chưa kích và mở ra khi rơ le được kích; NO (Normally Open) – thường mở: chỉ đóng khi rơ le được kích."},
+  {q:"Nếu lắp máy ở khu vực ngoài trời có nắng gắt, vì sao cảm biến hồng ngoại dễ hoạt động sai?", a:["Ánh nắng chứa nhiều tia hồng ngoại chiếu vào mắt thu, gây nhiễu nên dễ báo sai","Nhiệt độ cao làm pin 4,5V tăng điện áp quá mức khiến cuộn rơ le bị cháy ngay","Ánh nắng làm bay hơi hết nước trong bình chứa nên bơm chìm luôn chạy khô","Tia cực tím trong nắng phá hủy lớp vỏ nhựa của mắt phát chỉ sau vài phút đầu"], k:0, e:"Bức xạ mặt trời có thành phần hồng ngoại mạnh, lẫn vào tia phản xạ mà mắt thu nhận nên dễ báo sai. Khắc phục: che chắn mắt cảm biến, đặt dưới mái che, hoặc cân nhắc loại cảm biến khác."},
+  {q:"Để lượng nước mỗi lần rửa không phụ thuộc vào việc giữ tay lâu hay mau, có thể nâng cấp mô hình theo hướng nào?", a:["Thay ống dẫn 6mm bằng ống 12mm để nước chảy nhanh hơn, rút ngắn thời gian người dùng phải giữ tay dưới vòi","Thêm mạch tạo trễ (tụ – transistor hoặc mô đun timer) để bơm tự ngắt sau 2–3 giây giúp định lượng nước ổn định","Nối tiếp thêm 5 viên pin AAA (tổng 8 viên, 12V) để bơm chạy mạnh hơn, đẩy đủ nước trong thời gian rất ngắn","Bỏ cảm biến hồng ngoại, thay bằng nút nhấn cơ khí để người dùng tự quyết định thời gian lấy nước mỗi lần"], k:1, e:"Mạch tạo trễ giữ bơm chạy một khoảng thời gian cố định rồi tự ngắt, giúp định lượng nước — một trong các hướng nâng cấp khi triển khai thực tế (cùng nguồn ổn định, van điện từ, vỏ chống nước)."},
+  {q:"Loại cảm biến nào ít phụ thuộc vào màu sắc bề mặt và ánh sáng môi trường, có thể thay cảm biến hồng ngoại ở nơi nắng gắt?", a:["Cảm biến siêu âm (đo thời gian sóng siêu âm dội về)","Cảm biến ánh sáng (quang trở đo độ sáng xung quanh)","Cảm biến nhiệt độ (đo nhiệt độ không khí xung quanh)","Cảm biến độ ẩm (đo lượng hơi nước trong không khí)"], k:0, e:"Cảm biến siêu âm dựa vào sóng âm dội lại nên ít phụ thuộc màu sắc và ánh sáng; tuy nhiên loại thông dụng thường cần thêm mạch xử lí (vi điều khiển) để điều khiển rơ le."},
+  {q:"Vì sao mô hình trong bài học không dùng trực tiếp để rửa tay sát khuẩn thực tế?", a:["Vì tia hồng ngoại của cảm biến chiếu liên tục ở khoảng cách 1–7cm trong thời gian dài có thể gây bỏng nhẹ và kích ứng da tay của người sử dụng","Vì mô hình làm từ vật liệu đơn giản, dùng nước sạch để minh họa nguyên lý tự động hóa, chưa có bình chứa kín và dung dịch sát khuẩn chuyên dụng","Vì điện áp hộp pin 4,5VDC truyền theo dòng nước chảy ra có thể gây giật điện nguy hiểm khi người dùng đưa tay ướt vào ngay dưới vòi nước","Vì máy bơm chìm mini chỉ bơm được dung dịch sát khuẩn đặc, hoàn toàn không bơm được nước sạch có độ nhớt thấp như nước máy thông thường"], k:1, e:"Mô hình chỉ minh họa nguyên lý tự động hóa; muốn dùng thực tế cần vỏ chống nước khép kín, nguồn ổn định và bình chứa dung dịch rửa tay chuyên dụng."}
 ];
 
 const CARDS = [
-  ["IC LM393 & chân OUT cảm biến", "Khi có bàn tay chắn trong vùng 1–7cm, tia hồng ngoại phản xạ về photodiode thu làm IC LM393 kéo chân OUT xuống mức thấp (LOW ≈ 0V) và sáng đèn báo."],
-  ["Cầu nối Jumper H/L trên Relay 5V", "Chọn mức tín hiệu kích relay (H: kích mức cao; L: kích mức thấp). Với cảm biến xuất LOW khi có tay, phải cắm jumper ở L."],
-  ["Nguyên nhân Relay kêu “tạch tạch”", "Nguồn pin 4,5V yếu bị sụt áp dưới ngưỡng giữ của cuộn hút relay (định mức 5VDC) mỗi khi dòng khởi động của bơm tăng vọt (Bảng 6 – mục 9)."],
-  ["Bố trí cấp nước & hứng nước", "Cốc nước cấp đặt PHÍA SAU chứa nước sạch ngập hoàn toàn bơm chìm; hộp nhựa trong đặt khoang dưới PHÍA TRƯỚC hứng nước từ vòi."],
-  ["Ngăn khô phía trên", "Tạo bởi vách đứng và tấm che 20×12cm để đặt thanh bìa mạch điện (pin, cút nối, relay) cách ly an toàn với nước."],
-  ["Kích thước bộ bìa carton (Bảng 4)", "2 tấm 30×20cm (khoét sâu 12cm tạo thành bên chữ C); 3 tấm 20×20cm (đáy, vách đứng, nắp); 2 tấm 20×12cm; 2 tấm 20×5cm."],
-  ["Mạch điều khiển & Mạch động lực", "Điều khiển: Cảm biến (OUT) → Relay (IN). Động lực: Cút nối (+) → COM – NO relay → Bơm chìm (+) → Cút nối (−)."],
-  ["Chuẩn kỹ năng Mức 3 – Làm chính xác", "Thực hiện độc lập, đúng quy trình kỹ thuật, chính xác, không còn thao tác thừa (tương ứng trọng tâm mức Vận dụng thang Bloom)."],
-  ["Điều kiện Đạt yêu cầu (Bảng 7)", "Tổng điểm ≥ 7,0/10, trong đó Mạch điện ≥ 2,0đ, Khả năng vận hành ≥ 2,0đ và không vi phạm an toàn (An toàn & vệ sinh > 0)."],
-  ["Tiến trình dạy học thực hành 3 bước", "Ổn định (5′) + Dẫn nhập (10′) → B. Hướng dẫn ban đầu (40′) → C. Hướng dẫn thường xuyên (110′) → D. Hướng dẫn kết thúc (15′) = 180′."],
-  ["3 hướng cải tiến STEM (Mục V)", "(1) Mạch tạo trễ tự ngắt sau 2–3s định lượng nước; (2) Công tắc + nguồn USB 5VDC ổn định; (3) Vỏ nhựa fomex/mica chịu nước khép kín."],
-  ["Quy tắc an toàn cốt lõi", "Tháo pin ngắt nguồn trước khi sửa mạch/đổi jumper; đặt súng keo lên chân đế, không chạm đầu nóng; cắt bìa trên thảm lót, đẩy dao xa người."]
+  ["2 vấn đề xuyên suốt bài học", "Vấn đề 1 (Mục đích): máy rửa tay không chạm – đưa tay vào nước chảy, rút tay ra nước ngừng, tránh lây nhiễm chéo. Vấn đề 2 (Giải pháp): dùng mô đun cảm biến hồng ngoại tự thiết kế mạch điều khiển và mô hình an toàn, hiệu quả."],
+  ["Cấu tạo mô đun cảm biến hồng ngoại", "Mắt phát (LED hồng ngoại), mắt thu (photodiode), mạch so sánh, đèn báo nguồn, đèn báo vật cản, biến trở chỉnh độ nhạy và 3 chân VCC – GND – OUT."],
+  ["Tín hiệu chân OUT", "Có vật cản: tia phản xạ về mắt thu → OUT mức thấp (LOW ≈ 0V), đèn báo sáng. Không có vật cản: OUT mức cao (HIGH)."],
+  ["Ảnh hưởng của bề mặt", "Bề mặt sáng (giấy trắng) phản xạ nhiều hồng ngoại → phát hiện ở xa; bề mặt tối (giấy đen) hấp thụ nhiều → phải đưa rất gần, có khi không phát hiện."],
+  ["Sơ đồ khối mạch điều khiển", "Nguồn điện → Mô đun cảm biến hồng ngoại → Mô đun đóng – ngắt (Rơ le) → Đối tượng điều khiển (Bơm nước)."],
+  ["Jumper H/L trên rơ le", "Chọn mức tín hiệu kích rơ le (H: kích mức cao; L: kích mức thấp). Với cảm biến xuất LOW khi có tay, cắm jumper ở L để đồng bộ."],
+  ["Tiếp điểm COM – NO – NC", "NO (thường mở): đóng với COM khi rơ le được kích. NC (thường đóng): nối COM khi rơ le chưa kích, mở ra khi được kích."],
+  ["Hai cách đấu bơm đúng nguyên lí", "Jumper L + COM–NO (phổ biến). Hoặc jumper H + COM–NC: vẫn đúng logic nhưng cuộn hút rơ le bị kích suốt khi không có tay nên tốn pin hơn."],
+  ["Nguyên tắc an toàn bắt buộc", "Chỉ dùng pin 4,5V DC; chỉ lắp pin sau khi GV duyệt sơ đồ và kiểm tra chống chập cực; tách mạch điện khỏi nước; không để bơm chạy khô; an toàn dao rọc giấy, súng bắn keo."],
+  ["Thử nghiệm và hoàn thiện", "Thử ít nhất 03 lần liên tiếp: đo khoảng cách nhận diện, kiểm tra đưa tay chảy – rút tay ngừng, độ kín nước; ghi trung thực vào Phần 4 và tự hiệu chỉnh."],
+  ["Mở rộng: cảm biến khác", "Siêu âm: ít phụ thuộc màu và ánh sáng, thường cần mạch xử lí. Ánh sáng (quang trở): rẻ nhưng phụ thuộc mạnh ánh sáng môi trường. Hồng ngoại dễ nhiễu dưới nắng gắt."],
+  ["Nâng cấp khi triển khai thực tế", "Nguồn ổn định (5VDC), van điện từ, mạch tạo trễ định lượng nước, vỏ chống nước khép kín."]
 ];
+
 
 /* ====== TIỆN ÍCH & ĐỒNG BỘ THANH TIẾN ĐỘ ====== */
 const $ = (s, r=document) => r.querySelector(s);
@@ -290,44 +188,418 @@ const onKeyActivate = (el, fn) => {
   });
 };
 
+/* ====== DỮ LIỆU TRÒ CHƠI (HĐ1, HĐ2) – từ khóa theo KHBD, gợi ý do nhóm biên soạn ====== */
+const CROSS = [
+  {w:"LÂY NHIỄM", c:"Hiện tượng mầm bệnh truyền từ người này sang người khác qua bề mặt dùng chung như tay vặn vòi nước."},
+  {w:"KHÔNG CHẠM", c:"Yêu cầu của vòi rửa tay mới: bàn tay sạch … vào vòi khi mở và khóa nước."},
+  {w:"TIẾT KIỆM", c:"Nước chỉ chảy khi đưa tay vào, rút tay ra là ngừng giúp … nước."},
+  {w:"CẢM BIẾN", c:"Thiết bị nhận biết sự thay đổi của môi trường (vật cản, ánh sáng, nhiệt độ…) và chuyển thành tín hiệu điện."},
+  {w:"HỒNG NGOẠI", c:"Loại tia không nhìn thấy được mà mắt phát của mô đun cảm biến vật cản chiếu ra để dò vật."},
+  {w:"AN TOÀN", c:"Yêu cầu bắt buộc khi điện và nước ở gần nhau: chỉ dùng pin 4,5V, tách mạch điện khỏi nước để bảo đảm …"}
+];
+const CROSS_KEY = {w:"TỰ ĐỘNG", c:"Từ khóa chủ đề: máy rửa tay tự mở nước khi có tay và tự ngừng khi rút tay, không cần người điều khiển."};
+const BINGO = [
+  ["HỒNG NGOẠI","Loại bức xạ không nhìn thấy mà mắt phát của cảm biến chiếu ra để dò vật cản."],
+  ["PHẢN XẠ","Hiện tượng tia hồng ngoại gặp bàn tay bị hắt ngược trở lại mắt thu."],
+  ["BIẾN TRỞ","Linh kiện trên mô đun cảm biến dùng để chỉnh độ nhạy (khoảng cách phát hiện)."],
+  ["RƠ LE","Công tắc điện từ dùng tín hiệu nhỏ từ cảm biến để đóng/ngắt mạch cấp điện cho bơm."],
+  ["TIẾP ĐIỂM NO","Tiếp điểm thường mở: chỉ nối với COM khi cuộn hút rơ le được kích."],
+  ["TIẾP ĐIỂM NC","Tiếp điểm thường đóng: nối với COM khi rơ le chưa kích, mở ra khi rơ le được kích."],
+  ["BƠM CHÌM","Đối tượng điều khiển, bắt buộc đặt ngập trong nước, không được chạy khô."],
+  ["NGUỒN 4,5V","Khối nguồn an toàn gồm 3 pin AAA mắc nối tiếp cấp điện cho toàn mạch."],
+  ["NGĂN KHÔ","Khoang đặt mạch điện tách biệt khỏi nước để bảo đảm an toàn điện."]
+];
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "D").replace(/[^a-z0-9]/gi, "").toUpperCase();
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ====== THANH TIẾN ĐỘ ====== */
 const Progress = {
-  wireOk: localStorage.getItem("ruatay_wire_ok") === "1",
-  bestQuiz: JSON.parse(localStorage.getItem("ruatay_best_quiz") || "null"),
-  stepsDone: 0,
-  rubricScore: 0,
-  rubricGraded: 0,
-  rubricPass: false,
+  wireOk: store.get("ruatay_wire_ok", 0) === 1,
+  bestQuiz: store.get("ruatay_best_quiz", null),
+  crossSolved: 0, sheetParts: 0,
   refresh() {
-    const wEl = $("#psWire"), sEl = $("#psSteps"), qEl = $("#psQuiz"), rEl = $("#psRubric");
-    if (wEl) {
-      wEl.textContent = this.wireOk ? "✔ Đạt chuẩn an toàn" : "Chưa kiểm tra";
-      wEl.closest(".ps-item").classList.toggle("done", this.wireOk);
-    }
-    if (sEl) {
-      sEl.textContent = `${this.stepsDone} / 12 bước`;
-      sEl.closest(".ps-item").classList.toggle("done", this.stepsDone === 12);
-    }
-    if (qEl) {
-      if (this.bestQuiz) {
-        const pct = Math.round(this.bestQuiz.s / this.bestQuiz.t * 100);
-        qEl.textContent = `Tốt nhất: ${this.bestQuiz.s}/${this.bestQuiz.t} (${pct}%)`;
-        qEl.closest(".ps-item").classList.toggle("done", pct >= 80);
-      } else {
-        qEl.textContent = "Chưa làm (18 câu)";
-      }
-    }
-    if (rEl) {
-      if (this.rubricGraded === 0) {
-        rEl.textContent = "Chưa chấm (10,0đ)";
-      } else if (this.rubricGraded < RUBRIC.length) {
-        rEl.textContent = `${fmtScore(this.rubricScore)}đ (${this.rubricGraded}/${RUBRIC.length} tiêu chí)`;
-      } else {
-        rEl.textContent = `${fmtScore(this.rubricScore)} / 10,0 ${this.rubricPass ? "(Đạt)" : "(Chưa đạt)"}`;
-      }
-      rEl.closest(".ps-item").classList.toggle("done", this.rubricPass);
-    }
+    const set = (id, txt, done) => { const el = $(id); if (!el) return; el.textContent = txt; el.closest(".ps-item").classList.toggle("done", !!done); };
+    set("#psCross", `${this.crossSolved} / ${CROSS.length} hàng`, this.crossSolved === CROSS.length);
+    set("#psSheet", `${this.sheetParts} / 5 phần`, this.sheetParts === 5);
+    set("#psWire", this.wireOk ? "✔ Đạt chuẩn an toàn" : "Chưa kiểm tra", this.wireOk);
+    if (this.bestQuiz) {
+      const pct = Math.round(this.bestQuiz.s / this.bestQuiz.t * 100);
+      set("#psQuiz", `Tốt nhất: ${this.bestQuiz.s}/${this.bestQuiz.t} (${pct}%)`, pct >= 80);
+    } else set("#psQuiz", `Chưa làm (${QUIZ.length} câu)`, false);
   }
 };
+
+/* ====== IN A4 MỘT KHỐI NỘI DUNG ====== */
+function printBlock(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  const hidden = [];
+  for (let n = el; n && n.tagName !== "MAIN" && n.parentElement; n = n.parentElement) {
+    [...n.parentElement.children].forEach(c => { if (c !== n && !c.classList.contains("print-hide")) { c.classList.add("print-hide"); hidden.push(c); } });
+  }
+  document.body.classList.add("print-one");
+  $$("textarea", el).forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; });
+  let cleaned = false;
+  const done = () => { if (cleaned) return; cleaned = true; hidden.forEach(c => c.classList.remove("print-hide")); document.body.classList.remove("print-one"); };
+  window.addEventListener("afterprint", done, {once: true});
+  window.print();
+  setTimeout(done, 1000);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-print]");
+  if (b) printBlock(b.dataset.print);
+});
+
+/* ====== NỘI DUNG KHBD: THÔNG TIN STEM, HỌC LIỆU, AN TOÀN ====== */
+(function(){
+  const lines = arr => arr.map(l => `<div>${esc(l)}</div>`).join("");
+  const st = $("#stemTable tbody");
+  if (st) st.innerHTML = KHBD.stem.map(r => `<tr><th style="width:24%">${esc(r[0].join(" "))}</th><td>${lines(r[1])}</td></tr>`).join("");
+  const mat = KHBD.materials.map(r => `<tr><td style="text-align:center">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("");
+  ["#khbdMatMain tbody", "#khbdMat tbody"].forEach(s => { const t = $(s); if (t) t.innerHTML = mat; });
+  const sf = $("#safetyText");
+  if (sf) sf.textContent = KHBD.safety.replace(/^Nguyên tắc an toàn bắt buộc:\s*/, "");
+})();
+
+/* ====== HĐ1: Ô CHỮ “MẬT MÃ KHÔNG CHẠM” ====== */
+(function(){
+  const box = $("#crossRows"); if (!box) return;
+  const KEY = "ruatay_cross_v1";
+  let solved = store.get(KEY, []), keyOk = store.get(KEY + "_key", false);
+  const msg = $("#crossMsg");
+  const cells = w => [...w.replace(/\s/g, "")];
+  function render(){
+    box.innerHTML = CROSS.map((r, i) => {
+      const ok = solved.includes(i), letters = cells(r.w);
+      return `<div class="cross-row ${ok ? "ok" : ""}">
+        <span class="cr-n">${i + 1}</span>
+        <div class="cr-main">
+          <p class="cr-clue">${esc(r.c)} <small>(${letters.length} chữ cái)</small></p>
+          <div class="cr-cells">${letters.map(ch => `<span>${ok ? ch : ""}</span>`).join("")}</div>
+          ${ok ? "" : `<input type="text" data-i="${i}" autocomplete="off" aria-label="Đáp án hàng ${i + 1}" placeholder="Nhập đáp án hàng ${i + 1}…">`}
+        </div></div>`;
+    }).join("");
+    $$("input", box).forEach(inp => inp.onkeydown = e => { if (e.key === "Enter") check(inp); });
+    $$("input", box).forEach(inp => inp.onblur = () => { if (inp.value.trim()) check(inp, true); });
+    Progress.crossSolved = solved.length; Progress.refresh();
+    if (keyOk) { msg.className = "msg good"; msg.innerHTML = `🎉 Từ khóa chủ đề: <b>${CROSS_KEY.w}</b> — ${esc(CROSS_KEY.c.replace(/^Từ khóa chủ đề:\s*/, ""))}`; }
+    else if (solved.length === CROSS.length) { msg.className = "msg good"; msg.textContent = "Đã giải đủ 6 hàng ngang! Hãy đoán từ khóa chủ đề."; }
+    else { msg.className = "msg idle"; msg.textContent = solved.length ? `Đã giải ${solved.length}/6 hàng.` : "Chưa giải hàng nào."; }
+  }
+  function check(inp, quiet){
+    const i = +inp.dataset.i;
+    if (norm(inp.value) === norm(CROSS[i].w)) { solved = [...new Set([...solved, i])]; store.set(KEY, solved); render(); }
+    else if (!quiet) { inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake"); msg.className = "msg warn"; msg.textContent = `Hàng ${i + 1} chưa đúng, thử lại nhé.`; }
+  }
+  $("#crossKeyBtn").onclick = () => {
+    const v = $("#crossKey").value;
+    if (norm(v) === norm(CROSS_KEY.w)) { keyOk = true; store.set(KEY + "_key", true); render(); }
+    else { msg.className = "msg warn"; msg.textContent = "Từ khóa chưa đúng. Gợi ý: " + CROSS_KEY.c.replace(/^Từ khóa chủ đề:\s*/, ""); }
+  };
+  $("#crossKey").onkeydown = e => { if (e.key === "Enter") $("#crossKeyBtn").click(); };
+  $("#crossReset").onclick = () => { solved = []; keyOk = false; store.set(KEY, []); store.set(KEY + "_key", false); $("#crossKey").value = ""; render(); };
+  render();
+
+  const vb = $("#vanDeBtn");
+  if (vb) vb.onclick = () => {
+    const body = $("#vanDeBody"), open = body.hidden;
+    body.hidden = !open; vb.setAttribute("aria-expanded", open ? "true" : "false");
+    vb.textContent = open ? "Ẩn kết luận" : "Hiện kết luận của GV (Bước 4)";
+  };
+})();
+
+/* ====== HĐ2: KHẢO SÁT CẢM BIẾN (MÔ PHỎNG ĐỊNH TÍNH) ====== */
+(function(){
+  const D = $("#svD"); if (!D) return;
+  const P = $("#svP"), obj = $("#svObj"), led = $("#svLed"), back = $("#svBack"), beam = $("#svBeam"), msg = $("#svMsg");
+  const SURF = { hand:{k:.75, fill:"#f2c9a0", stroke:"#8a5a2b", n:"Bàn tay"}, white:{k:1, fill:"#ffffff", stroke:"#64748b", n:"Giấy trắng"}, black:{k:.22, fill:"#111827", stroke:"#111827", n:"Giấy đen"} };
+  let surf = "hand";
+  const X0 = 88, PXCM = 35; // 1 cm = 35 px trên hình
+  $("#svTicks").innerHTML = Array.from({length: 13}, (_, i) => `<line x1="${X0 + i * PXCM}" y1="146" x2="${X0 + i * PXCM}" y2="154" stroke="#94a3b8"/><text x="${X0 + i * PXCM}" y="166" text-anchor="middle" class="svgt s">${i}</text>`).join("");
+  const fmt = n => n.toFixed(1).replace(".", ",");
+  function upd(){
+    const d = +D.value, pot = +P.value;
+    const dmax = (2 + pot / 100 * 6) * SURF[surf].k;   // tầm phát hiện tối đa (minh họa định tính)
+    const on = d <= dmax;
+    const x = X0 + d * PXCM;
+    obj.setAttribute("x", x); obj.setAttribute("fill", SURF[surf].fill); obj.setAttribute("stroke", SURF[surf].stroke);
+    beam.setAttribute("x2", x); back.setAttribute("x1", x); back.setAttribute("opacity", on ? ".9" : "0");
+    $("#svDist").setAttribute("x", x + 9); $("#svDist").textContent = fmt(d) + " cm";
+    led.setAttribute("fill", on ? "#22c55e" : "#94a3b8");
+    $("#svDv").textContent = fmt(d) + " cm"; $("#svPv").textContent = pot + "%";
+    msg.className = "msg " + (on ? "good" : "idle");
+    msg.innerHTML = on
+      ? `💡 <b>Đèn báo SÁNG</b> – ${SURF[surf].n} ở ${fmt(d)} cm phản xạ đủ tia hồng ngoại → chân OUT xuống mức thấp (LOW).`
+      : `Đèn báo tắt – tia phản xạ từ ${SURF[surf].n.toLowerCase()} ở ${fmt(d)} cm chưa đủ mạnh → chân OUT ở mức cao (HIGH). Thử đưa lại gần hoặc xoay biến trở.`;
+  }
+  $$("#svSurface button").forEach(b => b.onclick = () => { $$("#svSurface button").forEach(x => x.classList.toggle("on", x === b)); surf = b.dataset.v; upd(); });
+  D.oninput = upd; P.oninput = upd; upd();
+})();
+
+/* ====== HĐ2: BINGO ====== */
+(function(){
+  const grid = $("#bingoGrid"); if (!grid) return;
+  let cells, marked, pool, cur, done;
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function newGame(){
+    cells = shuffle(BINGO.map(b => b[0])); marked = []; pool = shuffle(BINGO.slice()); cur = null; done = false;
+    $("#bingoCall").textContent = "Chưa bốc định nghĩa nào."; $("#bingoCall").className = "bingo-call";
+    render();
+  }
+  function render(){
+    grid.innerHTML = cells.map((t, i) => `<button type="button" class="bg-cell ${marked.includes(i) ? "on" : ""}" data-i="${i}">${t}</button>`).join("");
+    $$(".bg-cell", grid).forEach(b => b.onclick = () => pick(+b.dataset.i, b));
+    $("#bingoStat").textContent = `Đã đánh dấu ${marked.length}/9 · còn ${pool.length} định nghĩa`;
+  }
+  function pick(i, btn){
+    if (!cur || done) return;
+    if (cells[i] === cur[0]) {
+      marked.push(i); cur = null;
+      $("#bingoCall").className = "bingo-call ok"; $("#bingoCall").textContent = "✔ Chính xác! Bốc định nghĩa tiếp theo.";
+      render();
+      const win = LINES.find(l => l.every(x => marked.includes(x)));
+      if (win) {
+        done = true;
+        win.forEach(x => grid.children[x].classList.add("win"));
+        $("#bingoCall").className = "bingo-call win";
+        $("#bingoCall").innerHTML = `🎉 <b>BINGO!</b> Nhóm giải thích ý nghĩa công nghệ của các thuật ngữ <b>${win.map(x => cells[x]).join(", ")}</b> đối với Vấn đề 2.`;
+      }
+    } else {
+      btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+    }
+  }
+  $("#bingoDraw").onclick = () => {
+    if (done) return;
+    if (cur) { $("#bingoCall").className = "bingo-call"; $("#bingoCall").innerHTML = `Hãy tìm ô đúng cho định nghĩa: <b>${esc(cur[1])}</b>`; return; }
+    if (!pool.length) { $("#bingoCall").textContent = "Đã hết định nghĩa."; return; }
+    cur = pool.pop();
+    $("#bingoCall").className = "bingo-call"; $("#bingoCall").innerHTML = `📢 <b>${esc(cur[1])}</b>`;
+    render();
+  };
+  $("#bingoNew").onclick = newGame;
+  newGame();
+})();
+
+/* ====== PHIẾU HỌC TẬP STEM SỐ (PHỤ LỤC 3) ====== */
+(function(){
+  const sheet = $("#sheet"); if (!sheet) return;
+  const KEY = "ruatay_sheet_v1";
+  let data = store.get(KEY, {});
+  const rows = (n, cols) => Array.from({length: n}, (_, i) => cols(i)).join("");
+  $("#costBody").innerHTML = rows(6, i => `<tr><td><input data-f="c_n${i}" type="text"></td><td><input data-f="c_q${i}" type="number" min="0" step="1" inputmode="numeric"></td><td><input data-f="c_p${i}" type="number" min="0" step="500" inputmode="numeric"></td><td class="num" data-sum="${i}">0</td></tr>`);
+  $("#planBody").innerHTML = rows(5, i => `<tr><td><b>${i + 1}.</b> <input data-f="k_c${i}" type="text"></td><td><input data-f="k_m${i}" type="text"></td><td><input data-f="k_t${i}" type="text"></td></tr>`);
+  $("#testBody").innerHTML = rows(3, i => `<tr><td>Lần ${i + 1}</td><td><input data-f="t_d${i}" type="text" inputmode="decimal"></td><td><select data-f="t_ok${i}"><option value=""></option><option>Đạt</option><option>Chưa</option></select></td><td><input data-f="t_k${i}" type="text"></td><td><input data-f="t_a${i}" type="text"></td></tr>`);
+  $("#selfBody").innerHTML = KHBD.self.map((r, i) => `<tr><td style="text-align:center">${esc(r[0])}</td><td>${esc(r[1])}</td>${[1,2,3].map(s => `<td class="star-c"><input type="radio" name="self${i}" data-f="s_${i}" value="${s}" aria-label="${s} sao"></td>`).join("")}</tr>`).join("");
+
+  const fields = () => $$("[data-f]", sheet);
+  function load(){
+    fields().forEach(el => {
+      const v = data[el.dataset.f];
+      if (el.type === "radio") el.checked = v === el.value;
+      else if (v != null) el.value = v;
+    });
+  }
+  const fmtVnd = n => n.toLocaleString("vi-VN");
+  function calcCost(){
+    let tot = 0;
+    for (let i = 0; i < 6; i++) {
+      const q = parseFloat(data["c_q" + i]) || 0, p = parseFloat(data["c_p" + i]) || 0, s = q * p;
+      tot += s; const td = $(`[data-sum="${i}"]`, sheet); if (td) td.textContent = fmtVnd(s);
+    }
+    $("#costTotal").textContent = fmtVnd(tot) + " đ";
+  }
+  const PARTS = {
+    1: ["p1_v1","p1_v2","p1_yc"],
+    2: ["p2_d1","p2_d2","p2_d3","p2_kl","p2_b1","p2_b2","p2_b3","p2_rl"],
+    3: ["p3_pa1","p3_pa2","p3_opt","p3_ct","p3_kq","k_c0"],
+    4: ["t_d0","t_d1","t_d2","t_ok0","t_ok1","t_ok2"],
+    5: ["p5_kt","p5_v1","p5_v2","p5_mr","s_0","s_1","s_2","s_3","s_4"]
+  };
+  function count(){
+    const has = k => data[k] != null && String(data[k]).trim() !== "";
+    const n = Object.values(PARTS).filter(keys => keys.every(has)).length;
+    Progress.sheetParts = n; Progress.refresh();
+    const filled = Object.values(data).filter(v => String(v).trim() !== "").length;
+    $("#sheetSaved").textContent = filled ? `✔ Đã tự lưu ${filled} ô trên máy này · hoàn thành ${n}/5 phần` : "Phiếu trống.";
+    $$("#sheetTabs button").forEach(b => b.classList.toggle("done", PARTS[b.dataset.p].every(has)));
+  }
+  sheet.addEventListener("input", e => {
+    const f = e.target.dataset && e.target.dataset.f; if (!f) return;
+    data[f] = e.target.type === "radio" ? e.target.value : e.target.value;
+    store.set(KEY, data); calcCost(); count();
+  });
+  $$("input[type=radio][data-f], select[data-f]", sheet).forEach(el => el.addEventListener("change", () => {
+    data[el.dataset.f] = el.value; store.set(KEY, data); count();
+  }));
+
+  let cur = 1;
+  function show(p){
+    cur = p;
+    $$("#sheetTabs button").forEach(b => b.classList.toggle("on", +b.dataset.p === p));
+    $$(".sheet-part", sheet).forEach(d => d.classList.toggle("on", +d.dataset.part === p));
+    $("#sheetPrev").disabled = p === 1; $("#sheetNext").disabled = p === 5;
+  }
+  $$("#sheetTabs button").forEach(b => b.onclick = () => show(+b.dataset.p));
+  $("#sheetPrev").onclick = () => show(Math.max(1, cur - 1));
+  $("#sheetNext").onclick = () => show(Math.min(5, cur + 1));
+  $$("[data-sheet-tab]").forEach(a => a.addEventListener("click", () => show(+a.dataset.sheetTab)));
+  $("#sheetClear").onclick = () => {
+    if (!confirm("Xóa toàn bộ nội dung phiếu học tập đã nhập trên máy này?")) return;
+    data = {}; store.set(KEY, data);
+    fields().forEach(el => { if (el.type === "radio") el.checked = false; else el.value = ""; });
+    calcCost(); count();
+  };
+  $("#blkCheck").onclick = () => {
+    const a = [data.p2_b1, data.p2_b2, data.p2_b3].map(v => norm(v || ""));
+    const ok = [/CAMBIEN/.test(a[0]), /(ROLE|RELAY|DONGNGAT)/.test(a[1]), /(BOM|DOITUONG|TAI)/.test(a[2])];
+    const m = $("#blkMsg"); m.hidden = false;
+    m.className = "msg no-print " + (ok.every(Boolean) ? "good" : "warn");
+    m.innerHTML = ok.every(Boolean) ? "✔ Đúng: Nguồn → Mô đun cảm biến hồng ngoại → Mô đun đóng – ngắt (rơ le) → Đối tượng điều khiển (bơm nước)."
+      : `Chưa đúng ở khối ${ok.map((v, i) => v ? null : i + 1).filter(Boolean).join(", ")}. Gợi ý: khối nào phát hiện tay, khối nào đóng – ngắt, khối nào là đối tượng được điều khiển?`;
+  };
+  load(); calcCost(); count(); show(1);
+})();
+
+/* ====== HĐ4: ĐỒNG HỒ TRÌNH BÀY 05 PHÚT ====== */
+(function(){
+  const v = $("#timerV"); if (!v) return;
+  let left = 300, t = null;
+  const draw = () => { v.textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`; v.classList.toggle("warn", left <= 60); v.classList.toggle("end", left === 0); };
+  $("#timerGo").onclick = () => {
+    if (t) { clearInterval(t); t = null; $("#timerGo").textContent = "▶ Tiếp tục"; return; }
+    if (left === 0) left = 300;
+    t = setInterval(() => { left = Math.max(0, left - 1); draw(); if (!left) { clearInterval(t); t = null; $("#timerGo").textContent = "▶ Bắt đầu"; } }, 1000);
+    $("#timerGo").textContent = "⏸ Tạm dừng";
+  };
+  $("#timerReset").onclick = () => { clearInterval(t); t = null; left = 300; $("#timerGo").textContent = "▶ Bắt đầu"; draw(); };
+  draw();
+})();
+
+/* ====== HĐ4: PHIẾU ĐÁNH GIÁ CHÉO DẠNG SAO (PHỤ LỤC 1.1) ====== */
+(function(){
+  const body = $("#ceBody"); if (!body) return;
+  const KEY = "ruatay_cross_eval_v1";
+  let all = store.get(KEY, {});
+  const from = $("#ceFrom"), to = $("#ceTo");
+  from.innerHTML = [1,2,3,4,5,6].map(n => `<option value="${n}">Nhóm ${n}</option>`).join("");
+  body.innerHTML = KHBD.cross.map((r, i) => `<tr><td style="text-align:center">${esc(r[0])}</td><td>${esc(r[1])}</td>${[1,2,3].map(s => `<td class="star-c"><input type="radio" name="ce${i}" value="${s}" aria-label="${s} sao"></td>`).join("")}</tr>`).join("");
+  const target = n => n % 6 + 1;
+  function load(){
+    const g = from.value, d = all[g] || {};
+    to.value = `Nhóm ${target(+g)}`;
+    KHBD.cross.forEach((_, i) => $$(`input[name=ce${i}]`, body).forEach(r => r.checked = String(d["s" + i]) === r.value));
+    $("#ceGood").value = d.good || ""; $("#ceImprove").value = d.imp || ""; $("#ceClass").value = d.cls || "";
+    sum();
+  }
+  function save(){
+    const g = from.value, d = { good: $("#ceGood").value, imp: $("#ceImprove").value, cls: $("#ceClass").value };
+    KHBD.cross.forEach((_, i) => { const r = $(`input[name=ce${i}]:checked`, body); if (r) d["s" + i] = +r.value; });
+    all[g] = d; store.set(KEY, all); sum();
+  }
+  function sum(){
+    const d = all[from.value] || {}, vals = KHBD.cross.map((_, i) => d["s" + i]).filter(Boolean);
+    $("#ceSum").textContent = vals.length ? `Đã chấm ${vals.length}/6 tiêu chí · tổng ${vals.reduce((a, b) => a + b, 0)}/18 sao.` : "Chưa chấm tiêu chí nào.";
+  }
+  from.onchange = load;
+  ["#ceGood", "#ceImprove", "#ceClass"].forEach(s => $(s).oninput = save);
+  body.onchange = save;
+  load();
+})();
+
+/* ====== HĐ4: BẢNG CHẤM ĐIỂM GV 3–5–2 (PHỤ LỤC 1.2) ====== */
+(function(){
+  const body = $("#gsBody"); if (!body) return;
+  const KEY = "ruatay_gv_score_v1";
+  let all = store.get(KEY, {});
+  const grp = $("#gsGroup");
+  grp.innerHTML = [1,2,3,4,5,6].map(n => `<option value="${n}">Nhóm ${n}</option>`).join("");
+  const R = KHBD.gvRubric, max = r => parseFloat(r[3].replace(",", "."));
+  const LV = [["", "— chọn —"], ["1", "Đạt đầy đủ (100%)"], ["0.75", "Đạt một phần (75%)"], ["0.5", "Đạt một phần (50%)"], ["0", "Không có / vi phạm an toàn (0)"]];
+  body.innerHTML = R.map((r, i) => {
+    const first = i === 0 || R[i - 1][0] !== r[0], span = R.filter(x => x[0] === r[0]).length;
+    return `<tr>${first ? `<th rowspan="${span}">${esc(r[0])}</th>` : ""}<td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="num">${esc(r[3])}</td>
+      <td><select data-i="${i}" aria-label="Mức đạt ${esc(r[1])}">${LV.map(l => `<option value="${l[0]}">${l[1]}</option>`).join("")}</select></td><td class="num" data-sc="${i}">–</td></tr>`;
+  }).join("");
+  $("#gsRule").textContent = KHBD.gvRule;
+  const f1 = n => n.toFixed(2).replace(/0$/, "").replace(".", ",");
+  function calc(g){
+    const d = all[g] || {};
+    let tot = 0, n = 0;
+    R.forEach((r, i) => { if (d[i] !== undefined && d[i] !== "") { tot += max(r) * d[i]; n++; } });
+    return { tot, n };
+  }
+  function load(){
+    const d = all[grp.value] || {};
+    $$("select", body).forEach(s => { s.value = d[s.dataset.i] != null ? String(d[s.dataset.i]) : ""; });
+    upd();
+  }
+  function upd(){
+    const d = all[grp.value] || {};
+    R.forEach((r, i) => { const c = $(`[data-sc="${i}"]`, body); c.textContent = d[i] !== undefined && d[i] !== "" ? f1(max(r) * d[i]) : "–"; });
+    const { tot } = calc(grp.value);
+    $("#gsTotal").textContent = f1(tot);
+    $("#gsSum").innerHTML = `<tr>${[1,2,3,4,5,6].map(g => `<th>Nhóm ${g}</th>`).join("")}</tr><tr>${[1,2,3,4,5,6].map(g => { const c = calc(g); return `<td>${c.n ? f1(c.tot) + (c.n < R.length ? ` <small>(${c.n}/${R.length})</small>` : "") : "–"}</td>`; }).join("")}</tr>`;
+  }
+  body.onchange = e => {
+    const s = e.target; if (!s.dataset.i) return;
+    const d = all[grp.value] = all[grp.value] || {};
+    if (s.value === "") delete d[s.dataset.i]; else d[s.dataset.i] = parseFloat(s.value);
+    store.set(KEY, all); upd();
+  };
+  grp.onchange = load;
+  load();
+})();
+
+/* ====== HỒ SƠ KHBD (DÀNH CHO GV) ====== */
+(function(){
+  const info = $("#infoTable tbody"); if (!info) return;
+  const I = KHBD.info;
+  info.innerHTML = [["Vị trí", I.bai], ["Thời gian thực hiện", I.time], ["Đối tượng", I.doi_tuong], ["Tổ chức", I.to_chuc], ["Học phần", I.mon], ["Giảng viên hướng dẫn", I.gvhd], ["Đơn vị thực hiện", I.nhom]]
+    .map(r => `<tr><th style="width:30%">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("");
+  const li = (title, arr) => `<h4 class="tbl-sub">${title}</h4><ul class="ticks">${arr.map(x => { const m = x.match(/^([^:]{2,40}):\s*(.*)$/); return `<li>${m ? `<b>${esc(m[1])}:</b> ${esc(m[2])}` : esc(x)}</li>`; }).join("")}</ul>`;
+  $("#objBox").innerHTML = li("Yêu cầu cần đạt (CTGDPT 2018 – TT 32/2018)", KHBD.yccd) + li("Phẩm chất", KHBD.pc) + li("Năng lực chung", KHBD.nlc) + li("Năng lực công nghệ", KHBD.nlcn);
+  // Tiến trình 6E: gộp các dòng phụ (dòng thứ 2 của mỗi hoạt động chỉ ghi giai đoạn 6E hoặc tiêu đề phụ)
+  const prog = []; KHBD.progress.forEach(r => {
+    if (!r[0] && prog.length) { const p = prog[prog.length - 1]; if (r[2]) p[2] += " · " + r[2]; if (r[1]) p[1] += " " + r[1]; }
+    else prog.push(r.slice());
+  });
+  $("#progTable tbody").innerHTML = prog.map(r => `<tr><td style="text-align:center">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("");
+
+  const ACTS = [
+    { t: "HĐ1. Xác định vấn đề", m: 0, tables: [0] },
+    { t: "HĐ2. Khám phá kiến thức nền", m: 1, tables: [1] },
+    { t: "HĐ3. Giải quyết vấn đề", m: 2, tables: [2, 3, 4], sub: ["4.3.1. Thảo luận nhiều giải pháp, tự tính toán, lập kế hoạch và thiết kế trên A4 (30 phút, Tiết 2)", "4.3.2. Tự thi công mô hình và hệ thống dẫn nước (15 phút, Tiết 2)", "4.3.3. Tự lắp ráp mạch điện, thử nghiệm và hoàn thiện sản phẩm (45 phút, Tiết 3)"] },
+    { t: "HĐ4. Vận dụng, chia sẻ, đánh giá", m: 3, tables: [5] }
+  ];
+  const cellHtml = lines => lines.map(l => /^Bước \d/.test(l) ? `<p class="step-h">${esc(l)}</p>` : `<p>${esc(l)}</p>`).join("");
+  const tbl = rows => `<div class="table-wrap"><table class="act-tbl"><thead><tr><th>Hoạt động của giáo viên</th><th>Hoạt động của học sinh</th></tr></thead><tbody>${rows.map(r => `<tr><td>${cellHtml(r[0])}</td><td>${cellHtml(r[1])}</td></tr>`).join("")}</tbody></table></div>`;
+  const tabs = $("#actTabs"), view = $("#actView");
+  tabs.innerHTML = ACTS.map((a, i) => `<button data-i="${i}">${a.t}</button>`).join("");
+  function show(i){
+    $$("button", tabs).forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+    const a = ACTS[i], M = KHBD.actsMeta[a.m];
+    view.innerHTML = `<div class="card act-card">
+      <p class="note">${esc(M.time)}</p>
+      <p><b>a) Mục tiêu:</b> ${esc(M.a)}</p>
+      <p><b>b) Nội dung:</b> ${M.b ? esc(M.b) : ""}</p>${(M.stages || []).map(s => `<p class="indent">${esc(s)}</p>`).join("")}
+      <p><b>c) Sản phẩm:</b> ${esc(M.c)}</p>
+      <p><b>d) Tổ chức thực hiện:</b> ${esc(M.d)}</p>
+      ${a.tables.map((t, k) => (a.sub ? `<h4 class="tbl-sub">${esc(a.sub[k])}</h4>` : "") + tbl(KHBD.acts[t])).join("")}
+    </div>`;
+  }
+  $$("button", tabs).forEach(b => b.onclick = () => show(+b.dataset.i));
+  show(0);
+  $("#p2Note").textContent = KHBD.p2note;
+  $("#abbrBox").innerHTML = KHBD.abbr.map(x => `<p class="note">${esc(x)}</p>`).join("");
+  $("#refsList").innerHTML = KHBD.refs.map(r => `<li>${esc(r.replace(/^\[\d+\]\s*/, ""))}</li>`).join("");
+  $("#srcList").innerHTML = REFS.slice(0, 7).map(r => `<li>${r}</li>`).join("");
+  const tg = $("#toGuideWiring");
+  if (tg) tg.addEventListener("click", () => { const b = $('#wireModeBar button[data-wm="guide"]'); if (b) b.click(); });
+})();
+
 
 /* ====== NAV & CHẾ ĐỘ XEM (HS / GV) ====== */
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
@@ -342,19 +614,19 @@ window.addEventListener("scroll", () => {
 
 (function(){
   const btns = $$(".role-bar button");
-  function setRole(role, scrollGv){
+  function setRole(role, jump){
     btns.forEach(b => b.classList.toggle("on", b.dataset.role === role));
-    const isHs = role === "hs";
-    document.body.classList.toggle("mode-hs", isHs);
-    const navGa = $("#navGiaoAn"), titleGa = $("#giaoAnTitle");
-    if (navGa) navGa.textContent = isHs ? "Tự đánh giá" : "Đánh giá & Giáo án";
-    if (titleGa) titleGa.textContent = isHs ? "Phiếu tự đánh giá kết quả thực hành (Bảng 7)" : "Đánh giá kết quả (Bảng 7) & Hồ sơ sư phạm";
-    if (role === "gv" && scrollGv) {
-      const sec = $("#giao-an");
-      if (sec) sec.scrollIntoView({behavior:"smooth"});
-    }
+    document.body.classList.toggle("mode-hs", role === "hs");
+    document.body.classList.toggle("mode-gv", role === "gv");
+    store.set("ruatay_role", role);
+    if (role === "hs") { const pb = $('#wireModeBar button[data-wm="practice"]'); if (pb && !pb.classList.contains("on")) pb.click(); }
+    if (jump && role === "gv") { const z = $("#khu-gv"); if (z) z.scrollIntoView({behavior:"smooth"}); }
   }
   btns.forEach(b => b.onclick = () => setRole(b.dataset.role, true));
+  window.addEventListener("load", () => {
+    const pb = $('#wireModeBar button[data-wm="practice"]'); if (pb && !pb.classList.contains("on")) pb.click();
+    setRole(store.get("ruatay_role", "all"), false);
+  });
 })();
 
 /* ====== HỘP THOẠI PHÓNG TO ẢNH (LIGHTBOX) ====== */
@@ -633,58 +905,57 @@ const Lightbox = (function(){
     conns.forEach(([a, b]) => unite(a, b));
     const same = (a, b) => find(a) === find(b);
 
-    // 1. Kiểm tra chập nguồn (+) và (-) -> Sự cố #8
+    // 1. Chập nguồn (+) và (−)
     if (same("bat_p", "bat_n") || same("bus_p", "bus_n") || same("bat_p", "bus_n") || same("bat_n", "bus_p")) {
-      setFb("🚨 <b>NGUY HIỂM – Sự cố #8 (Bảng 6): CHẬP MẠCH NGUỒN (+) VÀ (−)!</b> Hai cực nguồn đang nối thông nhau sẽ làm hộp pin và dây dẫn nóng rực. Tuyệt đối không lắp pin, hãy kiểm tra gỡ dây chập!", "bad");
+      setFb("🚨 <b>NGUY HIỂM – CHẬP MẠCH NGUỒN (+) VÀ (−)!</b> Hai cực nguồn đang nối thông nhau sẽ làm hộp pin và dây dẫn nóng lên nhanh. Tuyệt đối không lắp pin, hãy gỡ dây chập!", "bad");
       return;
     }
-    // 2. Kiểm tra ngược cực linh kiện
+    // 2. Ngược cực linh kiện
     if (same("bat_p", "gnd") || same("bat_p", "dcn") || same("bat_n", "vcc") || same("bat_n", "dcp")) {
-      setFb("🚨 <b>LỖI NGƯỢC CỰC NGUỒN (Sự cố #8):</b> Bạn đang đấu nhầm cực (+) vào chân âm (GND/DC−) hoặc cực (−) vào chân dương (VCC/DC+)! Có thể gây hỏng IC LM393 và opto relay.", "bad");
+      setFb("🚨 <b>NGƯỢC CỰC NGUỒN:</b> Cực (+) đang nối vào chân âm (GND/DC−) hoặc cực (−) nối vào chân dương (VCC/DC+) — có thể làm hỏng mô đun cảm biến và rơ le.", "bad");
       return;
     }
-    // 3. Kiểm tra đấu nhầm cổng thường đóng NC -> Sự cố #1
-    if (conns.some(([a, b]) => a === "nc" || b === "nc")) {
-      setFb("⚠ <b>Sự cố #1 (Bảng 6):</b> Bạn đang đấu dây vào cổng thường đóng <b>NC</b> của relay! Phải đấu mạch bơm qua cặp tiếp điểm thường hở <b>COM – NO</b>.", "bad");
-      return;
-    }
-    // 4. Kiểm tra chạm tín hiệu OUT/IN vào đường nguồn
+    // 3. Tín hiệu OUT/IN chạm đường nguồn
     if (same("out", "bat_p") || same("out", "bat_n") || same("rin", "bat_p") || same("rin", "bat_n")) {
-      setFb("⚠ <b>Sai đường tín hiệu:</b> Chân <b>OUT</b> cảm biến và chân <b>IN</b> relay là đường tín hiệu logic riêng, không được đấu chập vào thanh nguồn (+) hay (−)!", "bad");
+      setFb("⚠ <b>Sai đường tín hiệu:</b> Chân <b>OUT</b> cảm biến và chân <b>IN</b> rơ le là đường tín hiệu riêng, không được nối vào thanh nguồn (+) hay (−).", "bad");
       return;
     }
-    if (same("no", "bat_p") || same("pmp_p", "bat_p")) {
-      setFb("⚠ <b>Bơm chạy trực tiếp không qua relay:</b> Dây (+) máy bơm đang nối thẳng vào nguồn (+) nên bơm sẽ chạy suốt không ngắt được! Phải đi qua tiếp điểm <b>COM → NO → Bơm (+)</b>.", "bad");
+    // 4. Bơm nối thẳng nguồn, không qua tiếp điểm rơ le
+    if (same("pmp_p", "bat_p") || same("no", "bat_p") || same("nc", "bat_p") || same("no", "nc")) {
+      setFb("⚠ <b>Bơm không được rơ le điều khiển:</b> Dây (+) bơm đang nối thẳng vào nguồn (+) (hoặc nối tắt NO với NC) nên bơm chạy suốt, không ngắt được. Bơm phải đi qua <b>một</b> cặp tiếp điểm của rơ le.", "bad");
       return;
     }
-
-    // 5. Kiểm tra đủ các nhánh bắt buộc theo Hình 3
+    const viaNO = same("no", "pmp_p"), viaNC = same("nc", "pmp_p");
+    // 5. Đủ các nhánh theo nguyên lí (chấp nhận COM–NO hoặc COM–NC)
     const checks = [
-      [same("bat_p", "bus_p"), "Chưa nối dây (+) hộp pin vào Cút nối (+)"],
-      [same("bat_n", "bus_n"), "Chưa nối dây (−) hộp pin vào Cút nối (−)"],
+      [same("bat_p", "bus_p") || same("bat_p", "vcc"), "Chưa đưa nguồn (+) của hộp pin ra mạch"],
+      [same("bat_n", "bus_n") || same("bat_n", "gnd"), "Chưa đưa nguồn (−) của hộp pin ra mạch"],
       [same("bat_p", "vcc"), "Chưa cấp nguồn (+) cho chân VCC cảm biến"],
       [same("bat_n", "gnd"), "Chưa nối âm nguồn (−) cho chân GND cảm biến"],
-      [same("out", "rin"), "Chưa nối dây tín hiệu OUT cảm biến → IN relay"],
-      [same("bat_p", "dcp"), "Chưa cấp nguồn (+) cho chân DC+ relay"],
-      [same("bat_n", "dcn"), "Chưa nối âm nguồn (−) cho chân DC− relay"],
-      [same("bat_p", "com"), "Chưa cấp nguồn (+) vào cổng chung COM của relay"],
-      [same("no", "pmp_p"), "Chưa nối cổng thường hở NO của relay tới dây (+) máy bơm"],
-      [same("bat_n", "pmp_n"), "Chưa nối dây (−) máy bơm về Cút nối (−)"]
+      [same("out", "rin"), "Chưa nối dây tín hiệu OUT cảm biến → IN rơ le"],
+      [same("bat_p", "dcp"), "Chưa cấp nguồn (+) cho chân DC+ rơ le"],
+      [same("bat_n", "dcn"), "Chưa nối âm nguồn (−) cho chân DC− rơ le"],
+      [same("bat_p", "com"), "Chưa cấp nguồn (+) vào cổng chung COM của rơ le"],
+      [viaNO || viaNC, "Chưa nối tiếp điểm của rơ le (NO hoặc NC) tới dây (+) máy bơm"],
+      [same("bat_n", "pmp_n"), "Chưa nối dây (−) máy bơm về nguồn (−)"]
     ];
     const missing = checks.filter(c => !c[0]).map(c => c[1]);
     if (missing.length) {
-      setFb(`🔧 <b>Mạch chưa đủ dây (${10 - missing.length}/10 kết nối):</b><br>• ${missing.slice(0, 3).join("<br>• ")}${missing.length > 3 ? `<br><i>(và ${missing.length - 3} kết nối khác — có thể nhấn “💡 Gợi ý 1 dây”)</i>` : ""}`, "warn");
+      setFb(`🔧 <b>Mạch chưa đủ (${checks.length - missing.length}/${checks.length} yêu cầu):</b><br>• ${missing.slice(0, 3).join("<br>• ")}${missing.length > 3 ? `<br><i>(và ${missing.length - 3} yêu cầu khác)</i>` : ""}`, "warn");
       return;
     }
-    // 6. Kiểm tra Jumper L
-    if (jumperPos !== "L") {
-      setFb("⚠ <b>Sự cố #3 (Bảng 6):</b> Toàn bộ dây nối đã đúng Hình 3, nhưng cầu nối trên relay đang đặt ở <b>Jumper H</b> → mạch sẽ chạy ngược logic (có tay dừng, rút tay chạy)! Hãy nhấn nút Jumper trên thân Relay để đổi về <b>L</b>.", "warn");
+    // 6. Logic đóng – ngắt: cảm biến xuất LOW khi có tay
+    //    Jumper L: có tay → rơ le được kích → COM–NO đóng.  Jumper H: không có tay → rơ le được kích → COM–NC mở; có tay → nhả → COM–NC đóng.
+    const pumpWithHand = (viaNO && jumperPos === "L") || (viaNC && jumperPos === "H");
+    if (!pumpWithHand) {
+      setFb(`⚠ <b>Mạch chạy ngược logic:</b> Với cách đấu bơm qua <b>COM–${viaNO ? "NO" : "NC"}</b> và jumper ở <b>${jumperPos}</b>, bơm sẽ chạy khi <b>không có tay</b> và dừng khi đưa tay vào. Hãy xem lại mức tín hiệu chân OUT khi có tay và chọn lại jumper (nhấn nút Jumper trên rơ le) hoặc đổi tiếp điểm.`, "warn");
       return;
     }
     Progress.wireOk = true;
-    localStorage.setItem("ruatay_wire_ok", "1");
+    store.set("ruatay_wire_ok", 1);
     Progress.refresh();
-    setFb("✅ <b>ĐẠT CHUẨN AN TOÀN ĐIỆN (Hình 3)!</b> Đủ mạch điều khiển, mạch động lực COM–NO, tách biệt cực (+)/(−) và Jumper đặt đúng ở <b>L</b>. Nhóm đủ điều kiện lắp pin và nhúng bơm vào cốc nước để chạy thử!", "good");
+    if (viaNO) setFb("✅ <b>ĐẠT YÊU CẦU AN TOÀN ĐIỆN & ĐÚNG NGUYÊN LÍ!</b> Đủ mạch điều khiển, bơm qua <b>COM–NO</b>, jumper <b>L</b>: có tay → OUT xuống LOW → rơ le kích → bơm chạy. Mời GV kiểm tra trước khi lắp pin thật.", "good");
+    else setFb("✅ <b>ĐẠT YÊU CẦU AN TOÀN ĐIỆN & ĐÚNG NGUYÊN LÍ</b> (phương án sáng tạo): bơm qua <b>COM–NC</b>, jumper <b>H</b> — không có tay OUT ở mức cao nên rơ le được kích, NC mở; có tay rơ le nhả, NC đóng → bơm chạy. <b>Lưu ý:</b> cuộn hút rơ le bị kích suốt khi không dùng nên tốn pin hơn cách COM–NO + jumper L. Mời GV kiểm tra trước khi lắp pin thật.", "good");
   }
 
   $("#btnCheckCircuit").onclick = checkCircuit;
@@ -693,7 +964,7 @@ const Lightbox = (function(){
     const next = CANONICAL_HINTS.find(([a, b]) => !conns.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
     if (!next) {
       if (jumperPos !== "L") { jumperPos = "L"; renderPractice(); setFb("💡 Gợi ý: Đã đổi Jumper trên relay về vị trí <b>L</b>. Hãy nhấn “⚡ Kiểm tra mạch”!", "good"); }
-      else setFb("💡 Bạn đã nối đủ cả 10 đoạn dây chuẩn rồi! Hãy nhấn “⚡ Kiểm tra mạch”.", "good");
+      else setFb("💡 Đã đủ các dây của sơ đồ đối chiếu. Hãy nhấn “⚡ Kiểm tra mạch”.", "good");
       return;
     }
     conns.push(next); selPin = null; renderPractice();
@@ -715,8 +986,8 @@ const Lightbox = (function(){
     setHidden($("#relayJumperTxt"), prac);
     setHidden($("#wirePracSide"), !prac);
     $("#wireModeSub").textContent = prac
-      ? "Chế độ thực hành ảo: tự nối dây giữa các chân linh kiện và bấm “⚡ Kiểm tra mạch” trước khi lắp thật."
-      : "Chế độ xem giải thích: chạm hoặc rê chuột vào từng nhánh dây để tô sáng và xem vai trò kỹ thuật.";
+      ? "Chế độ thực hành ảo: tự nối dây giữa các chân linh kiện theo sơ đồ nhóm đã vẽ trên A4 và bấm “⚡ Kiểm tra mạch” trước khi lắp thật."
+      : "Sơ đồ đối chiếu dành cho GV (Phụ lục 2): chạm hoặc rê chuột vào từng nhánh dây để tô sáng và xem vai trò kỹ thuật.";
     $("#wireFootNote").textContent = prac
       ? "Nhấn chọn 2 chân tròn để nối dây; nhấn vào dây để gỡ; nhấn nút Jumper trên Relay để chọn L/H."
       : "Chấm tròn đặc: điểm nối vào thanh nối. Đường giao nhau không có chấm: không nối.";
@@ -819,252 +1090,6 @@ let getDoneSteps = () => [], syncPrintReport = () => {};
   $$("[data-sim-stem]").forEach(btn => btn.onclick = () => {
     if (window.SimControl) window.SimControl.applyPreset("stem_" + btn.dataset.simStem);
   });
-})();
-
-/* ====== ĐÁNH GIÁ TOÀN DIỆN (MỤC IV.1, IV.2, BẢNG 7), HỒ SƠ SƯ PHẠM & IN A4 ====== */
-(function(){
-  const tl = $("#timeline"), info = $("#tlInfo");
-  tl.innerHTML = TL.map((t,i) => `<div class="tl" data-i="${i}" tabindex="0" role="button" style="flex:${t.m} 1 0;min-width:96px;background:${t.col}">${t.n}<small>${t.m} phút</small></div>`).join("");
-  const pick = i => {
-    $$(".tl", tl).forEach((x,j) => x.classList.toggle("on", i === j));
-    info.innerHTML = `<b>${TL[i].n} – ${TL[i].m} phút</b><br>${TL[i].d}`;
-  };
-  $$(".tl", tl).forEach(el => {
-    el.onclick = () => pick(+el.dataset.i);
-    onKeyActivate(el, () => pick(+el.dataset.i));
-  });
-  pick(2);
-
-  if ($("#planTable tbody")) {
-    $("#planTable tbody").innerHTML = PLAN_ROWS.map(r => `<tr><td style="text-align:center"><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td style="text-align:center">${r[4]}</td></tr>`).join("");
-  }
-  $("#levels").innerHTML = LEVELS.map(l => `<div class="lv ${l[0].startsWith("3") ? "target" : ""}"><b>${l[0]}</b> — ${l[1]}<div class="lv-ex">↳ <i>Biểu hiện:</i> ${l[2]}</div></div>`).join("");
-  if ($("#structTable tbody")) {
-    $("#structTable tbody").innerHTML = STRUCT_ROWS.map(r => `<tr><th style="width:26%">${r[0]}</th><td>${r[1]}</td></tr>`).join("");
-  }
-  if ($("#bloomTable tbody")) {
-    $("#bloomTable tbody").innerHTML = BLOOM_ROWS.map(r => `<tr class="${r[0].startsWith("3") ? "bloom-focus" : ""}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
-  }
-  if ($("#refsList")) {
-    $("#refsList").innerHTML = REFS.map(r => `<li>${r}</li>`).join("");
-  }
-
-  // Trạng thái lưu trữ Phiếu đánh giá Rubric (v3: chưa chọn mặc định = null, chỉ nhận đúng mốc điểm chuẩn)
-  const EVAL_KEY = "ruatay_eval_v3";
-  const legacyEval = JSON.parse(localStorage.getItem("ruatay_eval_v2") || "{}");
-  const savedEval = JSON.parse(localStorage.getItem(EVAL_KEY) || "null") || {
-    g: legacyEval.g || "",
-    c: legacyEval.c || "",
-    obs: legacyEval.obs || {},
-    scores: [null, null, null, null, null]
-  };
-  let scores = RUBRIC.map((r, i) => {
-    const raw = Array.isArray(savedEval.scores) ? savedEval.scores[i] : null;
-    if (raw === null || raw === undefined || raw === "") return null;
-    const num = Number(raw);
-    return r.levels.some(lv => lv.pts === num) ? num : null;
-  });
-  let obs = savedEval.obs || {};
-
-  const mGroup = $("#metaGroup"), mClass = $("#metaClass");
-  if (savedEval.g) mGroup.value = savedEval.g;
-  if (savedEval.c) mClass.value = savedEval.c;
-
-  $$("[data-obs]").forEach(chk => {
-    const k = chk.dataset.obs;
-    chk.checked = !!obs[k];
-    chk.onchange = () => { obs[k] = chk.checked; persistEval(); };
-  });
-
-  const fmtPtsLabel = p => p === 0 ? "0 điểm" : `${fmtScore(p)} điểm`;
-
-  // Render Bảng 7 theo ma trận Rubric tương tác (mỗi ô = 1 mức điểm kèm mô tả chuẩn)
-  function renderRubricRows() {
-    $("#rubric").innerHTML = RUBRIC.map((r, i) => {
-      const selVal = scores[i];
-      const hasScore = selVal !== null;
-      const cellsHtml = r.levels.map(lv => {
-        const isSel = hasScore && selVal === lv.pts;
-        return `<td class="rub-cell-td" ${lv.span ? `colspan="${lv.span}"` : ""}>
-          <button type="button" class="rub-cell tier-${lv.tier}${isSel ? " on" : ""}" data-ri="${i}" data-val="${lv.pts}" aria-pressed="${isSel ? "true" : "false"}">
-            <span class="rc-top">
-              <span class="rc-chk" aria-hidden="true">${isSel ? "✔" : ""}</span>
-              <span class="rc-pts">${fmtPtsLabel(lv.pts)}</span>
-            </span>
-            <span class="rc-lbl">${lv.label}</span>
-            <span class="rc-desc">${lv.desc}</span>
-          </button>
-        </td>`;
-      }).join("");
-
-      return `<tr data-row="${i}">
-        <td class="rub-tt">${i + 1}</td>
-        <td class="rub-crit">
-          <div class="rub-crit-head">
-            <span class="rub-m-tt">${i + 1}.</span>
-            <b>${r.name}</b>
-          </div>
-          <div class="rub-max">Tối đa ${fmtScore(r.max)} điểm</div>
-          ${r.core ? `<span class="rub-req-tag">${r.core}</span>` : ""}
-        </td>
-        ${cellsHtml}
-        <td class="rub-score-td">
-          <div class="rub-row-score${hasScore ? " graded" : ""}" id="rvBox${i}">
-            <b id="rv${i}">${hasScore ? fmtScore(selVal) : "—"}</b>
-            <small>/ ${fmtScore(r.max)}đ</small>
-          </div>
-        </td>
-      </tr>`;
-    }).join("");
-
-    $$(".rub-cell", $("#rubric")).forEach(btn => {
-      btn.onclick = () => {
-        const ri = +btn.dataset.ri;
-        const val = +btn.dataset.val;
-        scores[ri] = (scores[ri] === val) ? null : val;
-        const row = $(`tr[data-row="${ri}"]`, $("#rubric"));
-        $$(".rub-cell", row).forEach(b => {
-          const on = scores[ri] !== null && +b.dataset.val === scores[ri];
-          b.classList.toggle("on", on);
-          b.setAttribute("aria-pressed", on ? "true" : "false");
-          $(".rc-chk", b).textContent = on ? "✔" : "";
-        });
-        const has = scores[ri] !== null;
-        $("#rv" + ri).textContent = has ? fmtScore(scores[ri]) : "—";
-        $("#rvBox" + ri).classList.toggle("graded", has);
-        upd();
-      };
-    });
-  }
-
-  renderRubricRows();
-
-  function evalPass(sc){
-    const graded = sc.filter(v => v !== null).length;
-    const total = sc.reduce((a, b) => a + (b ?? 0), 0);
-    const complete = graded === RUBRIC.length;
-    const reasons = [];
-    if (complete) {
-      if (total < 7.0) reasons.push("tổng điểm < 7,0");
-      if (sc[1] < 2.0) reasons.push("Mạch điện < 2,0đ");
-      if (sc[2] < 2.0) reasons.push("Khả năng vận hành < 2,0đ");
-      if (sc[3] <= 0) reasons.push("vi phạm An toàn & vệ sinh (0đ)");
-    }
-    return { total, graded, complete, pass: complete && reasons.length === 0, reasons };
-  }
-
-  function persistEval(){
-    localStorage.setItem(EVAL_KEY, JSON.stringify({
-      g: mGroup.value, c: mClass.value, scores, obs
-    }));
-    buildPrintSheet();
-  }
-
-  function buildPrintSheet(){
-    const done = getDoneSteps();
-    const ev = evalPass(scores);
-    const grp = esc(mGroup.value.trim()) || "........................................";
-    const cls = esc(mClass.value.trim()) || "....................";
-    const today = new Date().toLocaleDateString("vi-VN");
-    const kList = [
-      ["k1", "Câu 1: Trình bày đúng nguyên lý hoạt động theo sơ đồ khối (Hình 2)"],
-      ["k2", "Câu 2: Giải thích đúng vai trò relay 5V, jumper H/L (đặt ở L) & biến trở cảm biến"],
-      ["k3", "Câu 3: Giải thích vì sao cấm bơm chạy khô & vì sao pin 4,5V yếu làm relay kêu “tạch tạch”"]
-    ];
-    const pList = [
-      ["p1", "Tuân thủ đúng trình tự 12 bước quy trình lắp ráp (Bảng 5)"],
-      ["p2", "Thao tác dụng cụ đúng kỹ thuật (cắt trên thảm, kẹp cút nối, siết vít relay, bọc cách điện)"],
-      ["p3", "Thực hiện nghiêm an toàn điện – nhiệt keo nến – cơ khí & hợp tác nhóm đều"],
-      ["p4", "Chủ động phân tích, chẩn đoán & tự xử lý vướng mắc theo Bảng 6"]
-    ];
-    $("#printReport").innerHTML = `
-      <div class="pr-head">
-        <div><b>TRƯỜNG ĐH CÔNG NGHỆ KỸ THUẬT TP.HCM – VIỆN SƯ PHẠM KỸ THUẬT</b><br><small>Học phần Giáo dục STEM · Công nghệ 8: Thực hành lắp ráp mô hình máy rửa tay tự động</small></div>
-        <div class="pr-date">Ngày: ${today}</div>
-      </div>
-      <h1>PHIẾU RUBRIC ĐÁNH GIÁ KẾT QUẢ THỰC HÀNH (MỤC IV &amp; BẢNG 7)</h1>
-      <p class="pr-meta"><b>Nhóm / Học sinh:</b> ${grp} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Lớp:</b> ${cls} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Tiến độ quy trình:</b> ${done.length}/${STEPS.length} bước</p>
-      <h2>1. Đánh giá kiến thức cốt lõi &amp; Quan sát quá trình thực hành (Mục IV.1 – IV.2)</h2>
-      <div class="pr-steps">
-        ${kList.map(([k, t]) => `<div>${obs[k] ? "☑" : "☐"} ${t}</div>`).join("")}
-        ${pList.map(([k, t]) => `<div>${obs[k] ? "☑" : "☐"} ${t}</div>`).join("")}
-      </div>
-      <h2>2. Bảng Rubric chấm điểm sản phẩm thực hành (Bảng 7)</h2>
-      <table>
-        <thead><tr><th style="width:34px">TT</th><th style="width:140px">Tiêu chí</th><th>Mức độ &amp; Mô tả yêu cầu đạt được theo Rubric</th><th style="width:74px">Tối đa</th><th style="width:78px">Điểm đạt</th></tr></thead>
-        <tbody>
-          ${RUBRIC.map((r,i) => {
-            const sc = scores[i];
-            const lv = sc !== null ? r.levels.find(x => x.pts === sc) : null;
-            const descCell = lv
-              ? `<b>☑ ${fmtPtsLabel(lv.pts)} (${lv.label}):</b> ${lv.desc}`
-              : r.levels.map(x => `☐ <b>${fmtPtsLabel(x.pts)}:</b> ${x.desc}`).join("<br>");
-            const scoreCell = sc !== null ? `<b>${fmtScore(sc)}</b>` : "........";
-            return `<tr><td style="text-align:center">${i+1}</td><td><b>${r.name}</b>${r.core ? `<br><small>(${r.core})</small>` : ""}</td><td>${descCell}</td><td style="text-align:center">${fmtScore(r.max)}</td><td style="text-align:center">${scoreCell}</td></tr>`;
-          }).join("")}
-          <tr><td colspan="3" style="text-align:right"><b>Tổng cộng</b></td><td style="text-align:center"><b>10,0</b></td><td style="text-align:center"><b>${ev.graded > 0 ? fmtScore(ev.total) + " / 10,0" : "........ / 10,0"}</b></td></tr>
-        </tbody>
-      </table>
-      <p><b>Kết luận chuẩn đầu ra (Mức 3 – Làm chính xác):</b> ${!ev.complete ? "☐ ĐẠT YÊU CẦU &nbsp;&nbsp;&nbsp; ☐ CHƯA ĐẠT &nbsp; <i>(Điều kiện: Tổng ≥ 7,0/10; Mạch điện ≥ 2,0đ; Khả năng vận hành ≥ 2,0đ; An toàn &amp; vệ sinh &gt; 0đ)</i>" : (ev.pass ? "☑ ĐẠT YÊU CẦU (≥ 7,0/10; Mạch điện ≥ 2,0đ; Khả năng vận hành ≥ 2,0đ; đảm bảo an toàn)" : "☒ CHƯA ĐẠT (" + ev.reasons.join("; ") + ")")}</p>
-      <h2>3. Bảng kiểm 12 bước quy trình thực hành (Bảng 5)</h2>
-      <div class="pr-steps">
-        ${STEPS.map((s,i) => `<div class="pr-step">${done.includes(i) ? "☑" : "☐"} <b>Bước ${i+1}:</b> ${s.n}</div>`).join("")}
-      </div>
-      <p class="pr-sign"><b>Nhận xét &amp; hướng cải tiến STEM của nhóm:</b> .................................................................................................................................<br>....................................................................................................................................................................................................................</p>
-      <div class="pr-credit">Học liệu số STEM Công nghệ 8 · Thiết kế &amp; phát triển web: Võ Thành Long (Nhóm 4 – Sư phạm Công nghệ, HCM-UTE)</div>
-    `;
-  }
-
-  mGroup.oninput = persistEval;
-  mClass.oninput = persistEval;
-
-  function upd(){
-    const ev = evalPass(scores);
-    $("#rubTotal").textContent = fmtScore(ev.total);
-    const pill = $("#rubCountPill");
-    if (pill) {
-      pill.textContent = `Đã chấm: ${ev.graded}/${RUBRIC.length} tiêu chí`;
-      pill.classList.toggle("done", ev.complete);
-    }
-    const badge = $("#rubPassBadge");
-    if (badge) {
-      if (ev.graded === 0) {
-        badge.textContent = "Chưa chấm — hãy nhấn chọn mức điểm trên bảng Rubric";
-        badge.className = "pass-badge wait";
-      } else if (!ev.complete) {
-        badge.textContent = `Đang chấm (${ev.graded}/${RUBRIC.length} tiêu chí) — hãy chọn đủ ${RUBRIC.length} hàng`;
-        badge.className = "pass-badge wait";
-      } else if (ev.pass) {
-        badge.textContent = "✔ ĐẠT chuẩn Mức 3 – Làm chính xác";
-        badge.className = "pass-badge ok";
-      } else {
-        badge.textContent = `Chưa đạt (${ev.reasons.join(", ")})`;
-        badge.className = "pass-badge bad";
-      }
-    }
-    Progress.rubricScore = ev.total;
-    Progress.rubricGraded = ev.graded;
-    Progress.rubricPass = ev.pass;
-    Progress.refresh();
-    persistEval();
-  }
-
-  if ($("#rubResetBtn")) {
-    $("#rubResetBtn").onclick = () => {
-      scores = RUBRIC.map(() => null);
-      obs = {};
-      $$("[data-obs]").forEach(c => c.checked = false);
-      renderRubricRows();
-      upd();
-    };
-  }
-
-  syncPrintReport = buildPrintSheet;
-  upd();
-  window.addEventListener("beforeprint", buildPrintSheet);
-  const triggerPrint = () => { buildPrintSheet(); window.print(); };
-  $("#printSheetBtn").onclick = triggerPrint;
-  $("#printSheetBtn2").onclick = triggerPrint;
 })();
 
 /* ====== ÔN TẬP (18 CÂU TRẮC NGHIỆM + 12 THẺ GHI NHỚ + TAB CẢI TIẾN STEM) ====== */
