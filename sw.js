@@ -1,12 +1,12 @@
 /* Service worker: cho phép học liệu chạy offline sau lần mở đầu tiên (phòng học mạng yếu). */
-const CACHE = "ruatay-v9";
+const CACHE = "ruatay-v10";
 const CORE = [
     "./",
     "./index.html",
-    "./style.css?v=9",
-    "./data-khbd.js?v=9",
-    "./app.js?v=9",
-    "./sim.js?v=9",
+    "./style.css?v=10",
+    "./data-khbd.js?v=10",
+    "./app.js?v=10",
+    "./sim.js?v=10",
     "./manifest.webmanifest",
     "./assets/demo_poster.jpg",
     "./assets/g_aaa.jpg",

@@ -1,17 +1,17 @@
 /*! Học liệu số STEM Công nghệ 8: Mô hình máy rửa tay tự động | Thiết kế & phát triển web: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) */
 /* ====== DỮ LIỆU CHUẨN BÁM SÁT BÁO CÁO HOÀN CHỈNH ====== */
 const PARTS = [
-  {n:"Hộp pin 3×AAA, dây nối dài 20cm", img:"g_pin.jpg", c:"dien", ref:"[2]", spec:"Vỏ nhựa PP · mắc nối tiếp 3 × 1,5V = 4,5VDC · 01 cái", d:"Nguồn nuôi chung 4,5VDC cho toàn mạch, đảm bảo an toàn điện một chiều áp thấp cho học sinh lớp 8.", url:"https://www.thegioiic.com/hop-pin-khay-pin-3xaaa-day-noi-dai-20cm"},
-  {n:"Pin AAA 1,5V", img:"g_aaa.jpg", c:"dien", photo:true, ref:"[1]", spec:"Điện áp 1,5V · 03 viên (pin mới, cùng loại)", d:"Cần dùng đồng bộ 3 viên pin mới để tránh sụt áp dưới ngưỡng giữ của cuộn hút relay (định mức 5VDC) khi bơm khởi động."},
-  {n:"Module 1 relay 5V kích mức cao/thấp", img:"g_relay.jpg", c:"dien", ref:"[3]", spec:"Cuộn hút 5VDC · tải 250VAC/10A hoặc 30VDC/10A · cách ly opto · jumper H/L", d:"Công tắc điện từ điều khiển bằng tín hiệu dòng nhỏ tại chân IN, đóng/ngắt tiếp điểm thường hở COM–NO cho bơm. Cắm jumper ở L khi dùng cảm biến xuất mức thấp.", url:"https://www.thegioiic.com/module-1-relay-5v-kich-muc-cao-thap"},
-  {n:"Cảm biến vật cản hồng ngoại", img:"g_cb.jpg", c:"dien", ref:"[6]", spec:"Nguồn 3,3–5VDC · khoảng cách 1–7cm (biến trở) · ngõ ra TTL (VCC, GND, OUT)", d:"Gồm LED phát hồng ngoại và photodiode thu (LED thu). Loại thông dụng dùng IC LM393: khi có bàn tay chắn, chân OUT xuống mức thấp (LOW ≈ 0V) và đèn báo sáng.", url:"https://www.thegioiic.com/cam-bien-vat-can-hong-ngoai-khoang-cach-1-7cm-ngo-ra-ttl"},
-  {n:"Máy bơm chìm mini 5V", img:"g_bom.jpg", c:"dien", ref:"[4]", spec:"Nguồn 3–5VDC · dòng 100–200mA · lưu lượng 1,2–1,6 L/phút", d:"Động cơ một chiều có vỏ và buồng cánh bơm kín chống nước. Bắt buộc đặt ngập hoàn toàn trong cốc nước cấp phía sau, không chạy khô.", url:"https://www.thegioiic.com/may-bom-chim-mini-5v-1-2-1-6l-phut"},
-  {n:"Ống nước nhựa dẻo 6mm", img:"g_ong.jpg", c:"dien", ref:"[5]", spec:"Đường kính trong 6mm, ngoài 8mm · dài ~30cm · 01 đoạn", d:"Lồng khít vào miệng ra của bơm ở cốc cấp phía sau, luồn qua lỗ vách lên ngăn trên ra đầu vòi phía trước, không để gập khúc.", url:"https://www.thegioiic.com/ong-nuoc-nhua-deo-6mm-cho-may-bom-r385"},
-  {n:"Dây bẹ đực-cái", img:"g_day.jpg", c:"dien", ref:"[7]", spec:"Dài 20cm · chuẩn chân cắm 2,54mm · 06 sợi", d:"Đầu cái cắm vào các chân VCC, GND, OUT (cảm biến) và DC+, DC−, IN (module relay); đầu đực kẹp vào cút nối nhanh hoặc cổng vít COM.", url:"https://www.thegioiic.com/day-be-duc-cai-dai-20cm"},
-  {n:"Cút nối dây nhanh", img:"g_wago.jpg", c:"dien", photo:true, ref:"[1]", spec:"Loại nhiều cổng (4–5 cổng) hoặc kẹp lò xo CH-2 · 02 cái", d:"Tạo hai thanh nối nguồn chung (+) và (−) gọn chắc mà không cần hàn; tuyệt đối tách riêng kênh (+) và kênh (−)."},
-  {n:"Bìa carton đã cắt, ghi kích thước", img:"g_carton.jpg", c:"vo", ref:"[1]", spec:"2 tấm 30×20 (chữ C) · 3 tấm 20×20 · 2 tấm 20×12 · 2 tấm 20×5 (cm)", d:"Gia công hai thành bên chữ C (khoét hốc mặt trước sâu 12cm), đáy, vách đứng, nắp, tấm che khoang trên, gờ chắn trước và thanh gắn mạch."},
-  {n:"Súng bắn keo nến và keo nến", img:"g_glue.jpg", c:"vo", ref:"[1]", spec:"Công suất 20–60W · 02–03 thanh keo nến · 01 bộ", d:"Bắn keo đều, ghép vuông góc khi keo còn nóng chảy và giữ cố định 5–10 giây. Đặt súng lên chân đế, không chạm đầu kim loại nóng."},
-  {n:"Hộp nhựa trong (khay hứng nước)", img:"g_tray.jpg", c:"vo", ref:"[1]", spec:"Hình chữ nhật · đặt vừa khoang dưới phía trước · 01 cái", d:"Đặt ở khoang dưới phía trước để hứng nước từ vòi chảy xuống (tách riêng với cốc/hộp chứa nước cấp đặt ngập bơm ở phía sau)."}
+  {n:"Hộp pin 3×AAA, dây nối dài 20cm", img:"g_pin.jpg", c:"dien", ref:"[2]", spec:"Vỏ nhựa PP · mắc nối tiếp 3 × 1,5V = 4,5VDC · 01 cái", d:"Nguồn điện cho toàn mạch.", g:"Nguồn nuôi chung 4,5VDC cho toàn mạch, đảm bảo an toàn điện một chiều áp thấp cho học sinh lớp 8.", url:"https://www.thegioiic.com/hop-pin-khay-pin-3xaaa-day-noi-dai-20cm"},
+  {n:"Pin AAA 1,5V", img:"g_aaa.jpg", c:"dien", photo:true, ref:"[1]", spec:"Điện áp 1,5V · 03 viên (pin mới, cùng loại)", d:"Dùng 3 viên mới, cùng loại.", g:"Cần dùng đồng bộ 3 viên pin mới để tránh sụt áp dưới ngưỡng giữ của cuộn hút relay (định mức 5VDC) khi bơm khởi động."},
+  {n:"Module 1 relay 5V kích mức cao/thấp", img:"g_relay.jpg", c:"dien", ref:"[3]", spec:"Cuộn hút 5VDC · tải 250VAC/10A hoặc 30VDC/10A · cách ly opto · jumper H/L", d:"Công tắc đóng/ngắt bằng tín hiệu điện. Xem lại kết quả của nhóm ở Trạm 2.", g:"Công tắc điện từ điều khiển bằng tín hiệu dòng nhỏ tại chân IN, đóng/ngắt tiếp điểm thường hở COM–NO cho bơm. Cắm jumper ở L khi dùng cảm biến xuất mức thấp.", url:"https://www.thegioiic.com/module-1-relay-5v-kich-muc-cao-thap"},
+  {n:"Cảm biến vật cản hồng ngoại", img:"g_cb.jpg", c:"dien", ref:"[6]", spec:"Nguồn 3,3–5VDC · khoảng cách 1–7cm (biến trở) · ngõ ra TTL (VCC, GND, OUT)", d:"Nhận biết vật ở gần. Xem lại kết quả của nhóm ở Trạm 1.", g:"Gồm LED phát hồng ngoại và photodiode thu (LED thu). Loại thông dụng dùng IC LM393: khi có bàn tay chắn, chân OUT xuống mức thấp (LOW ≈ 0V) và đèn báo sáng.", url:"https://www.thegioiic.com/cam-bien-vat-can-hong-ngoai-khoang-cach-1-7cm-ngo-ra-ttl"},
+  {n:"Máy bơm chìm mini 5V", img:"g_bom.jpg", c:"dien", ref:"[4]", spec:"Nguồn 3–5VDC · dòng 100–200mA · lưu lượng 1,2–1,6 L/phút", d:"Hút và đẩy nước. An toàn: luôn đặt bơm ngập trong nước, không để chạy khô.", g:"Động cơ một chiều có vỏ và buồng cánh bơm kín chống nước. Bắt buộc đặt ngập hoàn toàn trong cốc nước cấp phía sau, không chạy khô.", url:"https://www.thegioiic.com/may-bom-chim-mini-5v-1-2-1-6l-phut"},
+  {n:"Ống nước nhựa dẻo 6mm", img:"g_ong.jpg", c:"dien", ref:"[5]", spec:"Đường kính trong 6mm, ngoài 8mm · dài ~30cm · 01 đoạn", d:"Dẫn nước. Không để ống bị gập.", g:"Lồng khít vào miệng ra của bơm ở cốc cấp phía sau, luồn qua lỗ vách lên ngăn trên ra đầu vòi phía trước, không để gập khúc.", url:"https://www.thegioiic.com/ong-nuoc-nhua-deo-6mm-cho-may-bom-r385"},
+  {n:"Dây bẹ đực-cái", img:"g_day.jpg", c:"dien", ref:"[7]", spec:"Dài 20cm · chuẩn chân cắm 2,54mm · 06 sợi", d:"Nối các chân linh kiện theo sơ đồ của nhóm.", g:"Đầu cái cắm vào các chân VCC, GND, OUT (cảm biến) và DC+, DC−, IN (module relay); đầu đực kẹp vào cút nối nhanh hoặc cổng vít COM.", url:"https://www.thegioiic.com/day-be-duc-cai-dai-20cm"},
+  {n:"Cút nối dây nhanh", img:"g_wago.jpg", c:"dien", photo:true, ref:"[1]", spec:"Loại nhiều cổng (4–5 cổng) hoặc kẹp lò xo CH-2 · 02 cái", d:"Nối chung nhiều đầu dây mà không cần hàn.", g:"Tạo hai thanh nối nguồn chung (+) và (−) gọn chắc mà không cần hàn; tuyệt đối tách riêng kênh (+) và kênh (−)."},
+  {gv:true, n:"Bìa carton đã cắt, ghi kích thước", img:"g_carton.jpg", c:"vo", ref:"[1]", spec:"2 tấm 30×20 (chữ C) · 3 tấm 20×20 · 2 tấm 20×12 · 2 tấm 20×5 (cm)", d:"Gia công hai thành bên chữ C (khoét hốc mặt trước sâu 12cm), đáy, vách đứng, nắp, tấm che khoang trên, gờ chắn trước và thanh gắn mạch."},
+  {n:"Súng bắn keo nến và keo nến", img:"g_glue.jpg", c:"vo", ref:"[1]", spec:"Công suất 20–60W · 02–03 thanh keo nến · 01 bộ", d:"Dán vật liệu. An toàn: đặt súng lên chân đế, không chạm đầu kim loại nóng.", g:"Bắn keo đều, ghép vuông góc khi keo còn nóng chảy và giữ cố định 5–10 giây. Đặt súng lên chân đế, không chạm đầu kim loại nóng."},
+  {gv:true, n:"Hộp nhựa trong (khay hứng nước)", img:"g_tray.jpg", c:"vo", ref:"[1]", spec:"Hình chữ nhật · đặt vừa khoang dưới phía trước · 01 cái", d:"Đặt ở khoang dưới phía trước để hứng nước từ vòi chảy xuống (tách riêng với cốc/hộp chứa nước cấp đặt ngập bơm ở phía sau)."}
 ];
 
 const MATERIALS_20 = [
@@ -224,13 +224,96 @@ const Progress = {
     const set = (id, txt, done) => { const el = $(id); if (!el) return; el.textContent = txt; el.closest(".ps-item").classList.toggle("done", !!done); };
     set("#psCross", `${this.crossSolved} / ${CROSS.length} hàng`, this.crossSolved === CROSS.length);
     set("#psSheet", `${this.sheetParts} / 5 phần`, this.sheetParts === 5);
-    set("#psWire", this.wireOk ? "✔ Đạt chuẩn an toàn" : "Chưa kiểm tra", this.wireOk);
+    const n = typeof Stations === "undefined" ? 0 : Stations.count();
+    set("#psWire", `${n} / 3 trạm`, n === 3);
     if (this.bestQuiz) {
       const pct = Math.round(this.bestQuiz.s / this.bestQuiz.t * 100);
       set("#psQuiz", `Tốt nhất: ${this.bestQuiz.s}/${this.bestQuiz.t} (${pct}%)`, pct >= 80);
     } else set("#psQuiz", `Chưa làm (${QUIZ.length} câu)`, false);
   }
 };
+
+/* ====== GÓC GIÁO VIÊN: KHÓA MÃ ======
+   Trang web tĩnh nên khóa này chỉ để giữ giao diện HS sạch trong giờ học,
+   KHÔNG phải bảo mật: người rành kĩ thuật vẫn đọc được mã nguồn.
+   Đổi mã: thay HASH bằng SHA-256 của chuỗi "ruatay-gv:" + mã mới (chữ thường). */
+const GV = (function(){
+  const HASH = "f5dcfd8b6d4f62038877d43d536f1010f0c5c81bee80447954546f6a3118dad6";
+  const dlg = $("#gvDialog"), code = $("#gvCode"), err = $("#gvErr");
+  const subs = [];
+  const on = () => !document.body.classList.contains("mode-hs");
+  const ss = { get(){ try { return sessionStorage.getItem("ruatay_gv") === "1"; } catch(e){ return false; } },
+               set(v){ try { v ? sessionStorage.setItem("ruatay_gv", "1") : sessionStorage.removeItem("ruatay_gv"); } catch(e){} } };
+  function apply(v){
+    document.body.classList.toggle("mode-hs", !v);
+    ss.set(v);
+    const k = $(".gv-key"); k.textContent = v ? "🔓 Khóa" : "🔒 GV"; k.setAttribute("aria-label", v ? "Khóa Góc Giáo viên" : "Góc Giáo viên");
+    subs.forEach(f => f(v));
+  }
+  async function sha(t){
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+  }
+  $$("[data-gv-toggle]").forEach(b => b.onclick = () => {
+    if (on()) { apply(false); $("#tong-quan").scrollIntoView(); return; }
+    code.value = ""; err.textContent = ""; dlg.showModal(); code.focus();
+  });
+  $("#gvCancel").onclick = () => dlg.close();
+  $("#gvForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!window.crypto || !crypto.subtle) { err.textContent = "Trình duyệt không hỗ trợ. Hãy mở web bằng địa chỉ https."; return; }
+    if (await sha("ruatay-gv:" + code.value.trim().toLowerCase()) !== HASH) { err.textContent = "Mã chưa đúng. Hãy nhập lại."; code.select(); return; }
+    dlg.close(); apply(true); $("#khu-gv").scrollIntoView({behavior: "smooth"});
+  };
+  return { on, onChange: f => subs.push(f), start: () => apply(ss.get()) };
+})();
+
+/* ====== 3 TRẠM TRẢI NGHIỆM: LÀM XONG MỚI MỞ KẾT LUẬN ====== */
+const Stations = (function(){
+  const KEY = "ruatay_stations_v1";
+  const st = Object.assign({ log: [], obs: {} }, store.get(KEY, {}));
+  let answers = {};
+  const has = k => String(answers[k] || "").trim() !== "";
+  const NAMES = { hand: "Bàn tay", white: "Giấy trắng", black: "Giấy đen" };
+  const TODO = {
+    1: () => [["hand", "white", "black"].every(v => st.log.some(r => r.v === v && r.on)), new Set(st.log.map(r => r.p)).size >= 2, has("p2_t1a") && has("p2_t1b")],
+    2: () => [["H0", "H1", "L0", "L1"].every(k => k in st.obs), has("p2_t2a") && has("p2_t2b")],
+    3: () => [Progress.wireOk, has("p2_t3a")]
+  };
+  const done = n => TODO[n]().every(Boolean);
+  const count = () => [1, 2, 3].filter(done).length;
+  const save = () => { store.set(KEY, st); refresh(); };
+  function closeConcl(n){ setHidden($("#concl" + n), true); const b = $(`[data-concl="${n}"]`); b.setAttribute("aria-expanded", "false"); b.textContent = "Xem kết luận đối chiếu"; }
+  function refresh(){
+    const gv = GV.on();
+    [1, 2, 3].forEach(n => {
+      const t = TODO[n](), ok = t.every(Boolean);
+      t.forEach((v, i) => $(`[data-todo="${n}.${i}"]`).classList.toggle("ok", !!v));
+      const s = $(`[data-st-state="${n}"]`); s.textContent = ok ? "✔ Xong" : "Chưa xong"; s.classList.toggle("ok", ok);
+      $(`[data-concl="${n}"]`).disabled = !ok && !gv;
+      if (!ok && !gv) closeConcl(n);
+    });
+    $$("[data-need]").forEach(el => setHidden(el, !gv && ![1, 2, 3].slice(0, +el.dataset.need).every(done)));
+    $$("[data-lock-note]").forEach(el => setHidden(el, gv || [1, 2, 3].slice(0, +el.dataset.lockNote).every(done)));
+    $("#svLogBody").innerHTML = st.log.length ? st.log.map(r => `<tr><td>${NAMES[r.v]}</td><td>${r.p}%</td><td>${r.d.toFixed(1).replace(".", ",")} cm</td><td>${r.on ? "🟢 Sáng" : "⚪ Tắt"}</td></tr>`).join("")
+      : `<tr><td colspan="4" class="empty">Chưa có lần đo nào</td></tr>`;
+    $$("[data-obs]").forEach(td => { const v = st.obs[td.dataset.obs]; td.textContent = v == null ? "?" : v ? "💧 Chạy" : "Dừng"; td.className = v == null ? "" : v ? "run" : "stop"; });
+    Progress.refresh();
+  }
+  $$("[data-concl]").forEach(b => b.onclick = () => {
+    const n = b.dataset.concl, box = $("#concl" + n), open = box.hasAttribute("hidden");
+    if (!open) return closeConcl(n);
+    setHidden(box, false); b.setAttribute("aria-expanded", "true"); b.textContent = "Ẩn kết luận";
+  });
+  $("#svLogClear").onclick = () => { st.log = []; save(); };
+  GV.onChange(refresh);
+  return {
+    count, refresh,
+    log(r){ st.log.push(r); if (st.log.length > 12) st.log.shift(); save(); },
+    observe(jumper, hand, pump){ const k = jumper + (hand ? 1 : 0), v = pump ? 1 : 0; if (st.obs[k] === v) return; st.obs[k] = v; save(); },
+    setAnswers(d){ answers = d; refresh(); }
+  };
+})();
 
 /* ====== IN A4 MỘT KHỐI NỘI DUNG ====== */
 function printBlock(id){
@@ -311,19 +394,19 @@ document.addEventListener("click", e => {
   };
 })();
 
-/* ====== HĐ2: KHẢO SÁT CẢM BIẾN (MÔ PHỎNG ĐỊNH TÍNH) ====== */
+/* ====== TRẠM 1: THỬ NGHIỆM CẢM BIẾN (MÔ PHỎNG ĐỊNH TÍNH) ====== */
 (function(){
   const D = $("#svD"); if (!D) return;
   const P = $("#svP"), obj = $("#svObj"), led = $("#svLed"), back = $("#svBack"), beam = $("#svBeam"), msg = $("#svMsg");
   const SURF = { hand:{k:.75, fill:"#f2c9a0", stroke:"#8a5a2b", n:"Bàn tay"}, white:{k:1, fill:"#ffffff", stroke:"#64748b", n:"Giấy trắng"}, black:{k:.22, fill:"#111827", stroke:"#111827", n:"Giấy đen"} };
-  let surf = "hand";
+  let surf = "hand", on = false;
   const X0 = 88, PXCM = 35; // 1 cm = 35 px trên hình
   $("#svTicks").innerHTML = Array.from({length: 13}, (_, i) => `<line x1="${X0 + i * PXCM}" y1="146" x2="${X0 + i * PXCM}" y2="154" stroke="#94a3b8"/><text x="${X0 + i * PXCM}" y="166" text-anchor="middle" class="svgt s">${i}</text>`).join("");
   const fmt = n => n.toFixed(1).replace(".", ",");
   function upd(){
     const d = +D.value, pot = +P.value;
-    const dmax = (2 + pot / 100 * 6) * SURF[surf].k;   // tầm phát hiện tối đa (minh họa định tính)
-    const on = d <= dmax;
+    const dmax = (1.5 + pot / 100 * 5.5) * SURF[surf].k;   // tầm phát hiện tối đa (minh họa định tính)
+    on = d <= dmax;
     const x = X0 + d * PXCM;
     obj.setAttribute("x", x); obj.setAttribute("fill", SURF[surf].fill); obj.setAttribute("stroke", SURF[surf].stroke);
     beam.setAttribute("x2", x); back.setAttribute("x1", x); back.setAttribute("opacity", on ? ".9" : "0");
@@ -331,11 +414,10 @@ document.addEventListener("click", e => {
     led.setAttribute("fill", on ? "#22c55e" : "#94a3b8");
     $("#svDv").textContent = fmt(d) + " cm"; $("#svPv").textContent = pot + "%";
     msg.className = "msg " + (on ? "good" : "idle");
-    msg.innerHTML = on
-      ? `💡 <b>Đèn báo SÁNG</b> – ${SURF[surf].n} ở ${fmt(d)} cm phản xạ đủ tia hồng ngoại → chân OUT xuống mức thấp (LOW).`
-      : `Đèn báo tắt – tia phản xạ từ ${SURF[surf].n.toLowerCase()} ở ${fmt(d)} cm chưa đủ mạnh → chân OUT ở mức cao (HIGH). Thử đưa lại gần hoặc xoay biến trở.`;
+    msg.innerHTML = `${SURF[surf].n}, cách ${fmt(d)} cm: đèn báo <b>${on ? "SÁNG" : "TẮT"}</b>`;
   }
   $$("#svSurface button").forEach(b => b.onclick = () => { $$("#svSurface button").forEach(x => x.classList.toggle("on", x === b)); surf = b.dataset.v; upd(); });
+  $("#svLog").onclick = () => Stations.log({ v: surf, p: +P.value, d: +D.value, on });
   D.oninput = upd; P.oninput = upd; upd();
 })();
 
@@ -402,6 +484,15 @@ document.addEventListener("click", e => {
       else if (v != null) el.value = v;
     });
   }
+  // Ô trả lời ngay tại trạm và ô trong phiếu là một: gõ ở đâu cũng cập nhật cả hai
+  function mirror(){
+    $$("[data-q]").forEach(el => { const v = data[el.dataset.q] || ""; if (el.value !== v) el.value = v; });
+    Stations.setAnswers(data);
+  }
+  $$("[data-q]").forEach(el => el.addEventListener("input", () => {
+    const f = $(`[data-f="${el.dataset.q}"]`, sheet); f.value = el.value;
+    f.dispatchEvent(new Event("input", { bubbles: true }));
+  }));
   const fmtVnd = n => n.toLocaleString("vi-VN");
   function calcCost(){
     let tot = 0;
@@ -413,7 +504,7 @@ document.addEventListener("click", e => {
   }
   const PARTS = {
     1: ["p1_v1","p1_v2","p1_yc"],
-    2: ["p2_d1","p2_d2","p2_d3","p2_kl","p2_b1","p2_b2","p2_b3","p2_rl"],
+    2: ["p2_t1a","p2_t1b","p2_t2a","p2_t2b","p2_t3a","p2_d1","p2_d2","p2_d3","p2_kl","p2_b1","p2_b2","p2_b3","p2_rl"],
     3: ["p3_pa1","p3_pa2","p3_opt","p3_ct","p3_kq","k_c0"],
     4: ["t_d0","t_d1","t_d2","t_ok0","t_ok1","t_ok2"],
     5: ["p5_kt","p5_v1","p5_v2","p5_mr","s_0","s_1","s_2","s_3","s_4"]
@@ -429,7 +520,7 @@ document.addEventListener("click", e => {
   sheet.addEventListener("input", e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
     data[f] = e.target.type === "radio" ? e.target.value : e.target.value;
-    store.set(KEY, data); calcCost(); count();
+    store.set(KEY, data); calcCost(); count(); mirror();
   });
   $$("input[type=radio][data-f], select[data-f]", sheet).forEach(el => el.addEventListener("change", () => {
     data[el.dataset.f] = el.value; store.set(KEY, data); count();
@@ -450,7 +541,7 @@ document.addEventListener("click", e => {
     if (!confirm("Xóa toàn bộ nội dung phiếu học tập đã nhập trên máy này?")) return;
     data = {}; store.set(KEY, data);
     fields().forEach(el => { if (el.type === "radio") el.checked = false; else el.value = ""; });
-    calcCost(); count();
+    calcCost(); count(); mirror();
   };
   $("#blkCheck").onclick = () => {
     const a = [data.p2_b1, data.p2_b2, data.p2_b3].map(v => norm(v || ""));
@@ -460,7 +551,7 @@ document.addEventListener("click", e => {
     m.innerHTML = ok.every(Boolean) ? "✔ Đúng: Nguồn → Mô đun cảm biến hồng ngoại → Mô đun đóng – ngắt (rơ le) → Đối tượng điều khiển (bơm nước)."
       : `Chưa đúng ở khối ${ok.map((v, i) => v ? null : i + 1).filter(Boolean).join(", ")}. Gợi ý: khối nào phát hiện tay, khối nào đóng – ngắt, khối nào là đối tượng được điều khiển?`;
   };
-  load(); calcCost(); count(); show(1);
+  load(); calcCost(); count(); show(1); mirror();
 })();
 
 /* ====== HĐ4: ĐỒNG HỒ TRÌNH BÀY 05 PHÚT ====== */
@@ -612,23 +703,6 @@ window.addEventListener("scroll", () => {
   $$("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 });
 
-(function(){
-  const btns = $$(".role-bar button");
-  function setRole(role, jump){
-    btns.forEach(b => b.classList.toggle("on", b.dataset.role === role));
-    document.body.classList.toggle("mode-hs", role === "hs");
-    document.body.classList.toggle("mode-gv", role === "gv");
-    store.set("ruatay_role", role);
-    if (role === "hs") { const pb = $('#wireModeBar button[data-wm="practice"]'); if (pb && !pb.classList.contains("on")) pb.click(); }
-    if (jump && role === "gv") { const z = $("#khu-gv"); if (z) z.scrollIntoView({behavior:"smooth"}); }
-  }
-  btns.forEach(b => b.onclick = () => setRole(b.dataset.role, true));
-  window.addEventListener("load", () => {
-    const pb = $('#wireModeBar button[data-wm="practice"]'); if (pb && !pb.classList.contains("on")) pb.click();
-    setRole(store.get("ruatay_role", "all"), false);
-  });
-})();
-
 /* ====== HỘP THOẠI PHÓNG TO ẢNH (LIGHTBOX) ====== */
 const Lightbox = (function(){
   const lb = $("#lightbox"), img = $("#lbImg"), cap = $("#lbCap"), cnt = $("#lbCount");
@@ -709,13 +783,15 @@ const Lightbox = (function(){
 /* ====== HÌNH 1 & BẢNG 4 VẬT LIỆU – DỤNG CỤ ====== */
 (function(){
   const box = $("#parts");
-  const gallery = PARTS.map(p => ({
+  // HS chỉ thấy ảnh và mô tả không lộ cách lắp; GV (đã mở khóa) thấy đầy đủ
+  const visible = () => PARTS.filter(p => !p.gv || GV.on());
+  const gallery = () => visible().map(p => ({
     src: `assets/${p.img}`,
     alt: p.n,
-    cap: `<b>${p.n}</b> <small>(Nguồn: ${p.ref})</small> — ${p.spec} · ${p.d}`
+    cap: `<b>${p.n}</b> <small>(Nguồn: ${p.ref})</small> — ${p.spec} · ${GV.on() && p.g || p.d}`
   }));
   box.innerHTML = PARTS.map((p,i) => `
-    <article class="part" data-c="${p.c}" data-i="${i}" ${p.photo ? 'data-photo="1"' : ""} tabindex="0" role="button" aria-expanded="false">
+    <article class="part${p.gv ? " gv-only" : ""}" data-c="${p.c}" data-i="${i}" ${p.photo ? 'data-photo="1"' : ""} tabindex="0" role="button" aria-expanded="false">
       <div class="part-img-wrap">
         <img src="assets/${p.img}" alt="${p.n}" loading="lazy">
         <button type="button" class="zoom-icon" data-zi="${i}" aria-label="Phóng to ảnh ${p.n}" title="Phóng to ảnh">🔍</button>
@@ -724,11 +800,11 @@ const Lightbox = (function(){
         <span class="tag">${p.c==="dien" ? "Linh kiện điện" : "Vật liệu & dụng cụ"}</span><span class="part-src">Nguồn: ${p.ref}</span>
         <h4>${p.n}</h4>
         <p class="spec">${p.spec}</p>
-        <div class="more">${p.d}${p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">Tham khảo thông số ${p.ref} (Thế Giới IC) ↗</a>` : ""}</div>
+        <div class="more">${p.d}${p.g ? `<span class="gv-only"><br><b>GV:</b> ${p.g}</span>` : ""}${p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">Tham khảo thông số ${p.ref} (Thế Giới IC) ↗</a>` : ""}</div>
       </div>
     </article>`).join("");
   $$(".zoom-icon", box).forEach(zb => {
-    zb.onclick = e => { e.stopPropagation(); Lightbox.open(gallery, +zb.dataset.zi, zb); };
+    zb.onclick = e => { e.stopPropagation(); Lightbox.open(gallery(), visible().indexOf(PARTS[+zb.dataset.zi]), zb); };
   });
   const toggleCard = el => {
     const open = el.classList.toggle("open");
@@ -774,8 +850,8 @@ const Lightbox = (function(){
   const PINS = [
     {id:"bat_p", n:"Pin (+)", x:190, y:60, role:"pos"},
     {id:"bat_n", n:"Pin (−)", x:190, y:120, role:"neg"},
-    {id:"bus_p", n:"Cút nối (+)", x:345, y:60, role:"pos"},
-    {id:"bus_n", n:"Cút nối (−)", x:345, y:120, role:"neg"},
+    {id:"bus_p", n:"Cút nối 1", x:345, y:60, role:"bus"},
+    {id:"bus_n", n:"Cút nối 2", x:345, y:120, role:"bus"},
     {id:"vcc",   n:"VCC cảm biến", x:240, y:330, role:"pos"},
     {id:"gnd",   n:"GND cảm biến", x:310, y:330, role:"neg"},
     {id:"out",   n:"OUT cảm biến", x:400, y:330, role:"sig"},
@@ -784,7 +860,7 @@ const Lightbox = (function(){
     {id:"rin",   n:"IN relay", x:725, y:330, role:"sig"},
     {id:"com",   n:"COM relay", x:820, y:365, role:"pos"},
     {id:"no",    n:"NO relay", x:820, y:410, role:"load"},
-    {id:"nc",    n:"NC relay (thường đóng)", x:820, y:450, role:"nc"},
+    {id:"nc",    n:"NC relay", x:820, y:450, role:"nc"},
     {id:"pmp_p", n:"Bơm (+)", x:870, y:480, role:"load"},
     {id:"pmp_n", n:"Bơm (−)", x:930, y:480, role:"neg"}
   ];
@@ -796,7 +872,7 @@ const Lightbox = (function(){
   ];
   const pinMap = Object.fromEntries(PINS.map(p => [p.id, p]));
   const pinsLayer = $("#pracPins"), uwLayer = $("#userWires"), uwList = $("#userWireList"), fb = $("#pracFeedback");
-  let selPin = null, conns = [], jumperPos = "L";
+  let selPin = null, conns = [], jumperPos = "H", tries = 0;
 
   pinsLayer.innerHTML = PINS.map(p => `
     <g class="p-pin" data-pid="${p.id}" tabindex="0" role="button" aria-label="Chân ${p.n}">
@@ -804,28 +880,36 @@ const Lightbox = (function(){
       <circle class="dot" cx="${p.x}" cy="${p.y}" r="8.5"/>
     </g>`).join("");
 
-  function wireColor(a, b) {
-    const roles = [pinMap[a].role, pinMap[b].role];
-    if (roles.includes("sig")) return "#16a34a";
-    if (roles.includes("neg")) return "#1e293b";
-    return "#d32f2f";
+  // Lưới điện: gộp các chân nối thông nhau (Union-Find)
+  function nets(extra) {
+    const parent = Object.fromEntries(PINS.map(p => [p.id, p.id]));
+    const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));
+    [...conns, ...(extra || [])].forEach(([a, b]) => { parent[find(a)] = find(b); });
+    return (a, b) => find(a) === find(b);
   }
+  function wireColor(a, same) {
+    return same(a, "bat_p") ? "#d32f2f" : same(a, "bat_n") ? "#1e293b" : "#16a34a";
+  }
+  // Đi dây vuông góc: mỗi dây có làn riêng để không chạy đè qua chân khác
   function routePoints(p1, p2, idx) {
-    if (p1.y === p2.y) return `${p1.x},${p1.y} ${p2.x},${p2.y}`;
-    if ((p1.id === "out" && p2.id === "rin") || (p1.id === "rin" && p2.id === "out")) {
-      return `${p1.x},${p1.y} ${p1.x},250 ${p2.x},250 ${p2.x},${p2.y}`;
+    const kind = p => p.id.startsWith("bat_") ? "bat" : p.id.startsWith("bus_") ? "bus" : p.x === 820 ? "right" : p.y === 480 ? "pump" : "top";
+    const rank = { bat: 0, bus: 1, top: 2, right: 3, pump: 4 };
+    let a = p1, b = p2;
+    if (rank[kind(a)] > rank[kind(b)]) [a, b] = [b, a];
+    const ka = kind(a), kb = kind(b), lane = 304 - (idx % 7) * 11, rx = 832 + (idx % 4) * 8, bx = a.x + 14 + (idx % 4) * 7;
+    let mid;
+    if (ka === "bat" && kb === "bat") mid = [[bx, a.y], [bx, b.y]];
+    else if (ka === "bat" && kb === "bus") mid = a.y === b.y ? [] : [[bx + 60, a.y], [bx + 60, b.y]];
+    else if (ka === "bus" && kb === "bus") mid = [[a.x - 20, a.y], [a.x - 20, b.y]];
+    else if (ka === "bus") mid = kb === "right" ? [[rx, a.y], [rx, b.y]] : [[b.x, a.y]];
+    else if (ka === "right" && kb === "right") mid = [[rx, a.y], [rx, b.y]];
+    else if (ka === "right") mid = [[b.x, a.y]];
+    else if (ka === "pump") mid = [[a.x, 464], [b.x, 464]];
+    else {
+      const start = ka === "bat" ? [[bx, a.y], [bx, lane]] : [[a.x, lane]];
+      mid = kb === "right" ? [...start, [rx, lane], [rx, b.y]] : [...start, [b.x, lane]];
     }
-    if (p1.id.startsWith("bus_") || p2.id.startsWith("bus_")) {
-      const bus = p1.id.startsWith("bus_") ? p1 : p2;
-      const oth = bus === p1 ? p2 : p1;
-      if (oth.id === "com" || oth.id === "no" || oth.id === "nc") {
-        const rx = 842 + (idx % 3) * 8;
-        return `${bus.x},${bus.y} ${rx},${bus.y} ${rx},${oth.y} ${oth.x},${oth.y}`;
-      }
-      return `${bus.x},${bus.y} ${oth.x},${bus.y} ${oth.x},${oth.y}`;
-    }
-    const midY = Math.round((p1.y + p2.y) / 2) - (idx % 3) * 10;
-    return `${p1.x},${p1.y} ${p1.x},${midY} ${p2.x},${midY} ${p2.x},${p2.y}`;
+    return [[a.x, a.y], ...mid, [b.x, b.y]].map(p => p.join(",")).join(" ");
   }
 
   function setFb(html, cls="idle") {
@@ -834,29 +918,31 @@ const Lightbox = (function(){
   }
 
   function renderPractice() {
+    const same = nets();
     $$(".p-pin", pinsLayer).forEach(g => g.classList.toggle("sel", g.dataset.pid === selPin));
     uwLayer.innerHTML = conns.map(([a, b], i) => {
-      const col = wireColor(a, b);
+      const col = wireColor(a, same);
       const pts = routePoints(pinMap[a], pinMap[b], i);
       return `<g class="u-wire" data-wi="${i}"><title>Nhấn để gỡ dây: ${pinMap[a].n} ↔ ${pinMap[b].n}</title><polyline points="${pts}" stroke="${col}"/></g>`;
     }).join("");
     $$(".u-wire", uwLayer).forEach(g => g.onclick = () => {
       conns.splice(+g.dataset.wi, 1);
-      renderPractice();
-      setFb(`Đã gỡ dây. Số dây hiện tại: <b>${conns.length}</b>.`, "idle");
+      changed();
+      setFb("Đã gỡ 1 dây.");
     });
 
     if (!conns.length) {
-      uwList.innerHTML = `<li class="empty">Chưa có dây nào. Hãy nhấn chọn 1 chân tròn trên sơ đồ rồi nhấn chân đích để nối dây!</li>`;
+      uwList.innerHTML = `<li class="empty">Chưa có dây nào</li>`;
     } else {
       uwList.innerHTML = conns.map(([a, b], i) => `
-        <li><span><span class="sw" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${wireColor(a,b)}"></span><b>${pinMap[a].n}</b> ↔ <b>${pinMap[b].n}</b></span>
+        <li><span><span class="sw" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${wireColor(a, same)}"></span><b>${pinMap[a].n}</b> ↔ <b>${pinMap[b].n}</b></span>
         <button type="button" class="uw-del" data-di="${i}">✕ Gỡ</button></li>`).join("");
       $$(".uw-del", uwList).forEach(btn => btn.onclick = () => {
         conns.splice(+btn.dataset.di, 1);
-        renderPractice();
+        changed();
       });
     }
+    $("#pracWireCnt").textContent = conns.length;
     $("#pracJumperLbl").textContent = `Jumper: ${jumperPos} (Nhấn để đổi)`;
     $("#pracJumperBtn rect").setAttribute("fill", jumperPos === "L" ? "#1f3864" : "#b91c1c");
   }
@@ -865,21 +951,20 @@ const Lightbox = (function(){
     if (!selPin) {
       selPin = pid;
       renderPractice();
-      setFb(`Đang chọn chân <b>${pinMap[pid].n}</b> → hãy nhấn chân thứ hai để nối dây.`, "idle");
+      setFb(`Đang chọn <b>${pinMap[pid].n}</b>. Nhấn chân thứ hai để nối.`);
       return;
     }
     if (selPin === pid) {
       selPin = null;
       renderPractice();
-      setFb(`Đã hủy chọn chân. Số dây đã nối: <b>${conns.length}</b>.`, "idle");
+      setFb("Đã bỏ chọn.");
       return;
     }
     const pair = [selPin, pid];
     const exists = conns.some(([a, b]) => (a === pair[0] && b === pair[1]) || (a === pair[1] && b === pair[0]));
     selPin = null;
-    if (!exists) conns.push(pair);
-    renderPractice();
-    setFb(exists ? "Hai chân này đã có dây nối rồi." : `Đã nối <b>${pinMap[pair[0]].n} ↔ ${pinMap[pair[1]].n}</b> (tổng ${conns.length} dây). Nhấn “⚡ Kiểm tra mạch” khi hoàn tất!`, "idle");
+    if (!exists) { conns.push(pair); changed(); } else renderPractice();
+    setFb(exists ? "Hai chân này đã có dây nối rồi." : `Đã nối <b>${pinMap[pair[0]].n} ↔ ${pinMap[pair[1]].n}</b>.`);
   }
 
   $$(".p-pin", pinsLayer).forEach(g => {
@@ -891,84 +976,84 @@ const Lightbox = (function(){
   });
   const jBtn = $("#pracJumperBtn");
   if (jBtn) {
-    const toggleJ = () => { jumperPos = jumperPos === "L" ? "H" : "L"; renderPractice(); setFb(`Đã chuyển cầu nối trên module relay sang <b>Jumper ${jumperPos}</b>.`, "idle"); };
+    const toggleJ = () => { jumperPos = jumperPos === "L" ? "H" : "L"; changed(); setFb(`Đã gạt jumper sang <b>${jumperPos}</b>.`); };
     jBtn.onclick = toggleJ;
     onKeyActivate(jBtn, toggleJ);
   }
 
-  // Kiểm tra mạch điện bằng đồ thị liên thông (Union-Find)
-  function checkCircuit() {
-    const parent = {};
-    PINS.forEach(p => parent[p.id] = p.id);
-    const find = x => parent[x] === x ? x : (parent[x] = find(parent[x]));
-    const unite = (a, b) => { parent[find(a)] = find(b); };
-    conns.forEach(([a, b]) => unite(a, b));
-    const same = (a, b) => find(a) === find(b);
-
-    // 1. Chập nguồn (+) và (−)
-    if (same("bat_p", "bat_n") || same("bus_p", "bus_n") || same("bat_p", "bus_n") || same("bat_n", "bus_p")) {
-      setFb("🚨 <b>NGUY HIỂM – CHẬP MẠCH NGUỒN (+) VÀ (−)!</b> Hai cực nguồn đang nối thông nhau sẽ làm hộp pin và dây dẫn nóng lên nhanh. Tuyệt đối không lắp pin, hãy gỡ dây chập!", "bad");
-      return;
+  /* Thử mạch bằng cách mô phỏng theo nguyên lí, không so với sơ đồ mẫu.
+     Với mỗi trường hợp (có tay / không tay) xét cả hai vị trí tiếp điểm rơ le rồi tìm trạng thái ổn định. */
+  function simulate() {
+    const contact = on => [["com", on ? "no" : "nc"]];
+    const short = same => same("bat_p", "bat_n");
+    // Ngược cực hoặc chân tín hiệu chạm nguồn: hỏng mô đun
+    const damage = same => ["vcc", "dcp"].some(p => same(p, "bat_n")) || ["gnd", "dcn"].some(p => same(p, "bat_p")) || ["out", "rin"].some(p => same(p, "bat_p") || same(p, "bat_n"));
+    const energised = (same, hand) => {
+      if (!(same("dcp", "bat_p") && same("dcn", "bat_n"))) return false;                          // rơ le chưa có nguồn
+      if (!(same("vcc", "bat_p") && same("gnd", "bat_n") && same("out", "rin"))) return false;    // chưa có tín hiệu
+      return jumperPos === "L" ? hand : !hand;                                                     // có tay: OUT mức thấp
+    };
+    const off = nets(contact(false)), on = nets(contact(true));
+    const reachOn = [true, false].some(h => energised(off, h));
+    if (short(off) || (reachOn && short(on))) return { v: "short" };
+    if (damage(off) || (reachOn && damage(on))) return { v: "fail", damage: true };
+    const run = {};
+    for (const hand of [true, false]) {
+      const states = [[false, off], [true, on]].filter(([r, same]) => energised(same, hand) === r);
+      const pumps = states.map(([, same]) => same("pmp_p", "bat_p") && same("pmp_n", "bat_n"));
+      run[hand] = pumps.length === 0 ? "chập chờn" : pumps.every(p => p === pumps[0]) ? pumps[0] : "không ổn định";
     }
-    // 2. Ngược cực linh kiện
-    if (same("bat_p", "gnd") || same("bat_p", "dcn") || same("bat_n", "vcc") || same("bat_n", "dcp")) {
-      setFb("🚨 <b>NGƯỢC CỰC NGUỒN:</b> Cực (+) đang nối vào chân âm (GND/DC−) hoặc cực (−) nối vào chân dương (VCC/DC+) — có thể làm hỏng mô đun cảm biến và rơ le.", "bad");
-      return;
-    }
-    // 3. Tín hiệu OUT/IN chạm đường nguồn
-    if (same("out", "bat_p") || same("out", "bat_n") || same("rin", "bat_p") || same("rin", "bat_n")) {
-      setFb("⚠ <b>Sai đường tín hiệu:</b> Chân <b>OUT</b> cảm biến và chân <b>IN</b> rơ le là đường tín hiệu riêng, không được nối vào thanh nguồn (+) hay (−).", "bad");
-      return;
-    }
-    // 4. Bơm nối thẳng nguồn, không qua tiếp điểm rơ le
-    if (same("pmp_p", "bat_p") || same("no", "bat_p") || same("nc", "bat_p") || same("no", "nc")) {
-      setFb("⚠ <b>Bơm không được rơ le điều khiển:</b> Dây (+) bơm đang nối thẳng vào nguồn (+) (hoặc nối tắt NO với NC) nên bơm chạy suốt, không ngắt được. Bơm phải đi qua <b>một</b> cặp tiếp điểm của rơ le.", "bad");
-      return;
-    }
-    const viaNO = same("no", "pmp_p"), viaNC = same("nc", "pmp_p");
-    // 5. Đủ các nhánh theo nguyên lí (chấp nhận COM–NO hoặc COM–NC)
-    const checks = [
-      [same("bat_p", "bus_p") || same("bat_p", "vcc"), "Chưa đưa nguồn (+) của hộp pin ra mạch"],
-      [same("bat_n", "bus_n") || same("bat_n", "gnd"), "Chưa đưa nguồn (−) của hộp pin ra mạch"],
-      [same("bat_p", "vcc"), "Chưa cấp nguồn (+) cho chân VCC cảm biến"],
-      [same("bat_n", "gnd"), "Chưa nối âm nguồn (−) cho chân GND cảm biến"],
-      [same("out", "rin"), "Chưa nối dây tín hiệu OUT cảm biến → IN rơ le"],
-      [same("bat_p", "dcp"), "Chưa cấp nguồn (+) cho chân DC+ rơ le"],
-      [same("bat_n", "dcn"), "Chưa nối âm nguồn (−) cho chân DC− rơ le"],
-      [same("bat_p", "com"), "Chưa cấp nguồn (+) vào cổng chung COM của rơ le"],
-      [viaNO || viaNC, "Chưa nối tiếp điểm của rơ le (NO hoặc NC) tới dây (+) máy bơm"],
-      [same("bat_n", "pmp_n"), "Chưa nối dây (−) máy bơm về nguồn (−)"]
-    ];
-    const missing = checks.filter(c => !c[0]).map(c => c[1]);
-    if (missing.length) {
-      setFb(`🔧 <b>Mạch chưa đủ (${checks.length - missing.length}/${checks.length} yêu cầu):</b><br>• ${missing.slice(0, 3).join("<br>• ")}${missing.length > 3 ? `<br><i>(và ${missing.length - 3} yêu cầu khác)</i>` : ""}`, "warn");
-      return;
-    }
-    // 6. Logic đóng – ngắt: cảm biến xuất LOW khi có tay
-    //    Jumper L: có tay → rơ le được kích → COM–NO đóng.  Jumper H: không có tay → rơ le được kích → COM–NC mở; có tay → nhả → COM–NC đóng.
-    const pumpWithHand = (viaNO && jumperPos === "L") || (viaNC && jumperPos === "H");
-    if (!pumpWithHand) {
-      setFb(`⚠ <b>Mạch chạy ngược logic:</b> Với cách đấu bơm qua <b>COM–${viaNO ? "NO" : "NC"}</b> và jumper ở <b>${jumperPos}</b>, bơm sẽ chạy khi <b>không có tay</b> và dừng khi đưa tay vào. Hãy xem lại mức tín hiệu chân OUT khi có tay và chọn lại jumper (nhấn nút Jumper trên rơ le) hoặc đổi tiếp điểm.`, "warn");
-      return;
-    }
-    Progress.wireOk = true;
-    store.set("ruatay_wire_ok", 1);
-    Progress.refresh();
-    if (viaNO) setFb("✅ <b>ĐẠT YÊU CẦU AN TOÀN ĐIỆN & ĐÚNG NGUYÊN LÍ!</b> Đủ mạch điều khiển, bơm qua <b>COM–NO</b>, jumper <b>L</b>: có tay → OUT xuống LOW → rơ le kích → bơm chạy. Mời GV kiểm tra trước khi lắp pin thật.", "good");
-    else setFb("✅ <b>ĐẠT YÊU CẦU AN TOÀN ĐIỆN & ĐÚNG NGUYÊN LÍ</b> (phương án sáng tạo): bơm qua <b>COM–NC</b>, jumper <b>H</b> — không có tay OUT ở mức cao nên rơ le được kích, NC mở; có tay rơ le nhả, NC đóng → bơm chạy. <b>Lưu ý:</b> cuộn hút rơ le bị kích suốt khi không dùng nên tốn pin hơn cách COM–NO + jumper L. Mời GV kiểm tra trước khi lắp pin thật.", "good");
+    return { v: run[true] === true && run[false] === false ? "pass" : "fail", run };
   }
 
-  $("#btnCheckCircuit").onclick = checkCircuit;
-  $("#btnClearWires").onclick = () => { conns = []; selPin = null; jumperPos = "L"; renderPractice(); setFb("Đã xóa toàn bộ dây để đấu lại từ đầu.", "idle"); };
+  // Chẩn đoán chi tiết: chỉ hiện ở Góc Giáo viên
+  function diagnose(r) {
+    const same = nets();
+    if (r.v === "short") return same("bat_p", "bat_n") ? "Cực (+) và cực (−) của pin đang nối thông nhau." : "Cực (+) và (−) bị nối thông qua tiếp điểm rơ le (COM–NC lúc nghỉ hoặc COM–NO lúc hút).";
+    if (r.damage) return "Mô đun bị cấp ngược cực, hoặc chân tín hiệu OUT/IN chạm đường nguồn. Có thể làm hỏng mô đun.";
+    const viaNO = same("no", "pmp_p") || same("no", "pmp_n"), txt = x => x === true ? "chạy" : x === false ? "dừng" : x;
+    if (r.v === "pass") return `Đúng nguyên lí: có tay bơm chạy, không tay bơm dừng. Bơm qua COM–${viaNO ? "NO" : "NC"}, jumper ${jumperPos}.` + (viaNO ? "" : " Cách này làm rơ le hút suốt khi không có tay nên tốn pin hơn; cần thử trên mô đun thật xem mức cao của chân OUT có đủ kích rơ le không.");
+    const miss = [
+      [same("bat_p", "vcc") && same("bat_n", "gnd"), "cảm biến chưa đủ nguồn (VCC, GND)"],
+      [same("bat_p", "dcp") && same("bat_n", "dcn"), "rơ le chưa đủ nguồn (DC+, DC−)"],
+      [same("out", "rin"), "chưa nối OUT cảm biến với IN rơ le"],
+      [!(same("pmp_p", "bat_p") && same("pmp_n", "bat_n")), "bơm nối thẳng vào pin, không qua rơ le"],
+      [!same("no", "nc"), "NO và NC bị nối tắt"],
+      [["no", "nc", "com"].some(p => same(p, "pmp_p") || same(p, "pmp_n")), "bơm chưa đi qua tiếp điểm rơ le"]
+    ].filter(c => !c[0]).map(c => c[1]);
+    return `Có tay: bơm ${txt(r.run[true])}. Không tay: bơm ${txt(r.run[false])}. ` + (miss.length ? "Kiểm tra: " + miss.join("; ") + "." : r.run[true] === false && r.run[false] === true ? "Mạch chạy ngược logic: xem lại jumper hoặc tiếp điểm NO/NC." : "Kiểm tra đường điện của bơm và cổng COM.");
+  }
+
+  const VERDICT = {
+    idle:  ["idle", "Chưa thử", "Nối dây xong thì bấm thử mạch"],
+    pass:  ["pass", "✅ ĐẠT", "Có tay thì bơm chạy, rút tay thì bơm dừng"],
+    fail:  ["fail", "❌ CHƯA ĐẠT", "Mạch chưa chạy đúng yêu cầu. Chưa được lắp pin"],
+    short: ["short", "🔥 CHẬP MẠCH", "Nguy hiểm! Tuyệt đối không lắp pin"]
+  };
+  function setVerdict(k) {
+    const [cls, t, sub] = VERDICT[k], el = $("#pracVerdict");
+    el.className = "verdict " + cls;
+    el.innerHTML = `<b>${t}</b><small>${sub}${k !== "idle" ? ` · Lần thử ${tries}` : ""}</small>`;
+    svg.classList.toggle("shorted", k === "short");
+  }
+  // Mỗi khi đổi dây hoặc jumper thì kết quả thử cũ hết hiệu lực
+  function changed() { renderPractice(); setVerdict("idle"); $("#pracDiag").textContent = "Bấm “Thử mạch” để xem nguyên nhân."; }
+
+  $("#btnCheckCircuit").onclick = () => {
+    if (!conns.length) { setFb("Chưa có dây nào để thử."); return; }
+    tries++;
+    const r = simulate();
+    setVerdict(r.v); setFb("Muốn sửa thì gỡ dây hoặc gạt jumper rồi thử lại.");
+    if (r.v === "pass") setFb("Vẽ lại sơ đồ này lên giấy A4 của nhóm.");
+    $("#pracDiag").textContent = diagnose(r);
+    if (r.v === "pass" && !Progress.wireOk) { Progress.wireOk = true; store.set("ruatay_wire_ok", 1); Stations.refresh(); }
+  };
+  $("#btnClearWires").onclick = () => { conns = []; selPin = null; jumperPos = "H"; tries = 0; changed(); setFb("Đã xóa hết dây."); };
   $("#btnHintWire").onclick = () => {
     const next = CANONICAL_HINTS.find(([a, b]) => !conns.some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
-    if (!next) {
-      if (jumperPos !== "L") { jumperPos = "L"; renderPractice(); setFb("💡 Gợi ý: Đã đổi Jumper trên relay về vị trí <b>L</b>. Hãy nhấn “⚡ Kiểm tra mạch”!", "good"); }
-      else setFb("💡 Đã đủ các dây của sơ đồ đối chiếu. Hãy nhấn “⚡ Kiểm tra mạch”.", "good");
-      return;
-    }
-    conns.push(next); selPin = null; renderPractice();
-    setFb(`💡 Đã gợi ý nối: <b>${pinMap[next[0]].n} ↔ ${pinMap[next[1]].n}</b>.`, "idle");
+    selPin = null;
+    if (next) { conns.push(next); changed(); setFb(`💡 Gợi ý: <b>${pinMap[next[0]].n} ↔ ${pinMap[next[1]].n}</b>.`); }
+    else { jumperPos = "L"; changed(); setFb("💡 Đã đủ dây của sơ đồ đối chiếu, jumper ở L."); }
   };
 
   $$("#wireModeBar button").forEach(btn => btn.onclick = () => {
@@ -985,14 +1070,14 @@ const Lightbox = (function(){
     setHidden($("#ncPinLbl"), !prac);
     setHidden($("#relayJumperTxt"), prac);
     setHidden($("#wirePracSide"), !prac);
-    $("#wireModeSub").textContent = prac
-      ? "Chế độ thực hành ảo: tự nối dây giữa các chân linh kiện theo sơ đồ nhóm đã vẽ trên A4 và bấm “⚡ Kiểm tra mạch” trước khi lắp thật."
-      : "Sơ đồ đối chiếu dành cho GV (Phụ lục 2): chạm hoặc rê chuột vào từng nhánh dây để tô sáng và xem vai trò kỹ thuật.";
+    $("#wireModeSub").textContent = prac ? "" : "Sơ đồ đối chiếu dành cho GV (Phụ lục 2): chạm vào từng nhánh dây để xem vai trò kĩ thuật.";
     $("#wireFootNote").textContent = prac
-      ? "Nhấn chọn 2 chân tròn để nối dây; nhấn vào dây để gỡ; nhấn nút Jumper trên Relay để chọn L/H."
+      ? "Nhấn 2 chấm tròn để nối dây. Nhấn vào dây để gỡ. Nhấn nút Jumper để gạt H/L."
       : "Chấm tròn đặc: điểm nối vào thanh nối. Đường giao nhau không có chấm: không nối.";
     if (prac) renderPractice();
   });
+  GV.onChange(on => { if (!on) $('#wireModeBar button[data-wm="practice"]').click(); });
+  changed(); setFb("Nhấn một chấm tròn để bắt đầu.");
 })();
 
 /* ====== QUY TRÌNH 12 BƯỚC (BẢNG 5) ====== */
@@ -1142,7 +1227,7 @@ let getDoneSteps = () => [], syncPrintReport = () => {};
     const rightCount = history.length - wrongList.length;
     r.innerHTML = `
       <div class="big">${score}/${order.length} <small>(${pct}%)</small></div>
-      <p>${pct >= 80 ? "🎉 Xuất sắc! Bạn đã nắm rất chắc lý thuyết, quy trình 12 bước và cách xử lý sai hỏng." : pct >= 50 ? "👍 Khá tốt! Hãy xem lại giải thích các câu chưa đúng bên dưới để nắm vững hoàn toàn." : "📚 Cần ôn thêm – hãy đọc kỹ giải thích bên dưới rồi luyện lại các câu sai nhé."}</p>
+      <p>${pct >= 80 ? "🎉 Xuất sắc! Bạn đã nắm rất chắc kiến thức của bài." : pct >= 50 ? "👍 Khá tốt! Hãy xem lại giải thích các câu chưa đúng bên dưới để nắm vững hoàn toàn." : "📚 Cần ôn thêm – hãy đọc kỹ giải thích bên dưới rồi luyện lại các câu sai nhé."}</p>
       <div class="res-btns">
         <button type="button" class="btn primary" id="qAgain">🔄 Làm lại toàn bộ (${QUIZ.length} câu)</button>
         ${wrongList.length ? `<button type="button" class="btn" id="qRetryWrong">🎯 Làm lại câu sai (${wrongList.length} câu)</button>` : ""}
@@ -1223,5 +1308,5 @@ let getDoneSteps = () => [], syncPrintReport = () => {};
   list.onmouseleave = () => { if (matchMedia("(hover:hover)").matches) clear(); };
 })();
 
-Progress.refresh();
+GV.start();
 console.info("%c STEM Công nghệ 8 – Máy rửa tay tự động %c Thiết kế & phát triển web: Võ Thành Long (Nhóm 4 – SPCN, HCM-UTE) ", "background:#1f3864;color:#fff;border-radius:4px 0 0 4px;padding:2px 6px;font-weight:700", "background:#e8eef8;color:#1f3864;border-radius:0 4px 4px 0;padding:2px 6px");

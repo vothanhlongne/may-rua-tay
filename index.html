@@ -6,7 +6,7 @@
 <meta name="author" content="Võ Thành Long – Nhóm 4, Ngành Sư phạm Công nghệ, HCM-UTE">
 <meta name="description" content="Học liệu số &amp; mô phỏng tương tác chủ đề STEM Công nghệ 8: Lắp ráp mô hình máy rửa tay tự động – Nhóm 4, Sư phạm Công nghệ, HCM-UTE.">
 <title>Bài học STEM: Thiết kế và chế tạo mô hình máy rửa tay tự động – Công nghệ 8</title>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,13 +17,13 @@
 <meta property="og:site_name" content="STEM Công nghệ 8 – HCM-UTE">
 <meta property="og:url" content="https://vothanhlongne.github.io/may-rua-tay/">
 <meta property="og:title" content="Mô hình máy rửa tay tự động – STEM Công nghệ 8">
-<meta property="og:description" content="Bài học STEM Công nghệ 8 theo mô hình 6E: ô chữ, khảo sát cảm biến hồng ngoại, mô phỏng, đấu dây ảo, phiếu học tập số và đánh giá chéo.">
+<meta property="og:description" content="3 trạm trải nghiệm: thử cảm biến, thử nguyên lí máy, tự đấu dây ảo, rồi thiết kế máy rửa tay của nhóm em.">
 <meta property="og:image" content="https://vothanhlongne.github.io/may-rua-tay/assets/demo_poster.jpg">
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="540">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="mode-hs">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -33,15 +33,16 @@
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
     <nav id="nav">
-      <a href="#hd1">1 Vấn đề</a>
-      <a href="#nguyen-ly">2 Kiến thức</a>
-      <a href="#mo-phong">Mô phỏng</a>
-      <a href="#hd3">3 Thiết kế</a>
-      <a href="#so-do">Đấu dây</a>
+      <a href="#hd1">Vấn đề</a>
+      <a href="#nguyen-ly">Trạm 1</a>
+      <a href="#mo-phong">Trạm 2</a>
+      <a href="#so-do">Trạm 3</a>
+      <a href="#hd3">Thiết kế</a>
       <a href="#phieu">Phiếu HT</a>
-      <a href="#danh-gia">4 Đánh giá</a>
+      <a href="#danh-gia">Đánh giá</a>
       <a href="#on-tap">Ôn tập</a>
       <a href="#khu-gv" class="gv-only" id="navGv">Khu GV</a>
+      <button type="button" class="gv-key" data-gv-toggle aria-label="Góc Giáo viên">🔒 GV</button>
     </nav>
   </div>
   <div class="progress"><div id="scrollBar"></div></div>
@@ -53,9 +54,9 @@
 <section id="tong-quan" class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Kế hoạch bài dạy STEM · Công nghệ 8 · Bài 16 (Kết nối tri thức)</p>
+      <p class="eyebrow">Bài học STEM · Công nghệ 8 · Bài 16 (Kết nối tri thức)</p>
       <h1>Thiết kế và chế tạo mô hình máy rửa tay tự động</h1>
-      <p class="lead">Bài học STEM theo mô hình 6E: học sinh xác định vấn đề rửa tay không chạm, khám phá mô đun cảm biến hồng ngoại – rơ le, <b>tự thiết kế, tự tính toán, tự thi công</b> mô hình rồi chia sẻ và đánh giá sản phẩm.</p>
+      <p class="lead">Làm sao để rửa tay mà <b>không chạm vào vòi</b>? Thử nghiệm ở 3 trạm, tự tìm ra quy luật, rồi thiết kế chiếc máy của nhóm em.</p>
       <div class="chips">
         <span>⏱ 04 tiết × 45 phút</span><span>👥 06 nhóm · 4 vai trò</span><span>🔌 Chỉ dùng pin 4,5V DC</span><span>📡 Giới hạn: mô đun cảm biến hồng ngoại</span><span>🧭 Mô hình 6E (E1–E6)</span>
       </div>
@@ -63,23 +64,17 @@
         <a class="btn primary" href="#hd1">Bắt đầu Hoạt động 1</a>
         <a class="btn" href="#phieu">Mở Phiếu học tập số</a>
       </div>
-      <div class="role-bar" role="group" aria-label="Chọn chế độ xem">
-        <span class="role-lbl">Chế độ xem:</span>
-        <button type="button" class="on" data-role="all">Đầy đủ (HS + GV)</button>
-        <button type="button" data-role="hs">🎒 Góc Học sinh</button>
-        <button type="button" data-role="gv">👩‍🏫 Góc Giáo viên</button>
-      </div>
     </div>
 
     <div class="card roadmap">
       <h3>Tiến trình bài học (4 hoạt động)</h3>
       <ol class="road">
         <li><a href="#hd1"><span class="n">1</span><span><b>Xác định vấn đề thực tiễn</b><small>E1 Gắn kết · 15 phút · Tiết 1 · tình huống, ô chữ, 2 vấn đề</small></span></a></li>
-        <li><a href="#nguyen-ly"><span class="n">2</span><span><b>Khám phá kiến thức nền</b><small>E2–E3 · 30 phút · Tiết 1 · cảm biến hồng ngoại, rơ le, khảo sát, BINGO</small></span></a></li>
+        <li><a href="#nguyen-ly"><span class="n">2</span><span><b>Khám phá qua 3 trạm trải nghiệm</b><small>E2–E3 · 30 phút · Tiết 1 · cảm biến, nguyên lí máy, xưởng đấu dây, BINGO</small></span></a></li>
         <li><a href="#hd3"><span class="n">3</span><span><b>Giải quyết vấn đề thực tiễn</b><small>E4 Kĩ sư · 90 phút · Tiết 2–3 · tự thiết kế, thi công, thử nghiệm 3 lần</small></span></a></li>
         <li><a href="#danh-gia"><span class="n">4</span><span><b>Vận dụng, chia sẻ và đánh giá</b><small>E5–E6 · 45 phút · Tiết 4 · trình bày, đánh giá chéo, mở rộng</small></span></a></li>
       </ol>
-      <p class="note">Xuyên suốt: <b>Phiếu học tập STEM số</b> (5 phần) · Ôn tập trắc nghiệm · <span class="gv-only">Khu dành cho giáo viên (sơ đồ đối chiếu, phương án tham khảo, hồ sơ KHBD).</span></p>
+      <p class="note">Xuyên suốt: <b>Phiếu học tập STEM số</b> (5 phần), tự lưu trên máy này.</p>
     </div>
   </div>
 
@@ -87,7 +82,7 @@
     <div class="prog-strip" aria-label="Tiến độ học tập">
       <a href="#hd1" class="ps-item"><span class="ps-ico">🔤</span><div><small>Ô chữ khởi động</small><b id="psCross">0 / 6 hàng</b></div></a>
       <a href="#phieu" class="ps-item"><span class="ps-ico">📝</span><div><small>Phiếu học tập</small><b id="psSheet">0 / 5 phần</b></div></a>
-      <a href="#so-do" class="ps-item"><span class="ps-ico">🔌</span><div><small>Đấu dây mạch ảo</small><b id="psWire">Chưa kiểm tra</b></div></a>
+      <a href="#nguyen-ly" class="ps-item"><span class="ps-ico">🧪</span><div><small>Trạm trải nghiệm</small><b id="psWire">0 / 3 trạm</b></div></a>
       <a href="#on-tap" class="ps-item"><span class="ps-ico">🎯</span><div><small>Trắc nghiệm ôn tập</small><b id="psQuiz">Chưa làm</b></div></a>
     </div>
   </div>
@@ -125,7 +120,7 @@
       </div>
     </div>
 
-    <div class="card mt reveal-card" id="vanDeCard">
+    <div class="card mt reveal-card gv-only" id="vanDeCard">
       <div class="reveal-head">
         <h3>🎯 Kết luận: 02 vấn đề xuyên suốt bài học</h3>
         <button type="button" class="btn small" id="vanDeBtn" aria-expanded="false">Hiện kết luận của GV (Bước 4)</button>
@@ -139,140 +134,32 @@
       </div>
     </div>
 
-    <details class="card mt">
-      <summary>🧩 Thông tin chủ đề STEM: kiến thức mới trọng tâm &amp; nội dung tích hợp S–T–E–M</summary>
+    <details class="card mt gv-only">
+      <summary>👩‍🏫 Thông tin chủ đề STEM: kiến thức mới trọng tâm &amp; nội dung tích hợp S–T–E–M</summary>
       <div class="table-wrap"><table id="stemTable"><tbody></tbody></table></div>
     </details>
-    <p class="next"><a class="btn primary" href="#nguyen-ly">Tiếp theo: Hoạt động 2 – Khám phá kiến thức nền →</a></p>
+    <p class="next"><a class="btn primary" href="#nguyen-ly">Vào Trạm 1 →</a></p>
   </div>
 </section>
 
-<!-- ============ 1. PHÂN TÍCH NGUYÊN LÝ ============ -->
+
+<!-- ============ HĐ2 · TRẠM 1 – THỬ NGHIỆM CẢM BIẾN (S) ============ -->
 <section id="nguyen-ly" class="section">
   <div class="wrap">
-    <h2><span class="num">2</span>Hoạt động 2. Khám phá kiến thức nền</h2>
-    <p class="sub"><span class="tag6e">E2 · Khám phá</span> <span class="tag6e">E3 · Giải thích</span> 30 phút · Tiết 1 · Sản phẩm: <b>Phần 2 Phiếu học tập</b> (kết quả khảo sát cảm biến, sơ đồ khối, nguyên lí rơ le) và lưới BINGO.</p>
-
-    <div class="analysis">
-      <div class="an-col">
-        <div class="card">
-          <h3>① Mô đun cảm biến vật cản hồng ngoại</h3>
-          <ul class="ticks">
-            <li><b>Cấu tạo:</b> mắt phát hồng ngoại (LED phát), mắt thu hồng ngoại (photodiode), mạch so sánh tín hiệu, đèn báo nguồn, đèn báo phát hiện vật cản, biến trở chỉnh độ nhạy (khoảng cách phát hiện) và 3 chân kết nối <b>VCC, GND, OUT</b>.</li>
-            <li><b>Nguyên lí:</b> mắt phát chiếu chùm tia hồng ngoại → gặp vật cản (bàn tay) thì tia phản xạ về mắt thu → mạch so sánh bật đèn báo và xuất tín hiệu tại chân <b>OUT ở mức thấp (LOW ≈ 0V)</b>; khi không có vật cản, OUT ở <b>mức cao (HIGH)</b>.</li>
-            <li><b>Biến trở:</b> xoay để thay đổi ngưỡng so sánh, tức là thay đổi khoảng cách phát hiện; bề mặt vật (màu sáng/tối) cũng ảnh hưởng đến khoảng cách này — hãy khảo sát ở công cụ bên dưới.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>② Cấu tạo &amp; thông số các khối chức năng</h3>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Khối</th><th>Linh kiện</th><th>Đặc điểm &amp; nguyên lý làm việc</th></tr></thead>
-            <tbody>
-              <tr><td><b>Phát hiện (vào)</b></td><td>Cảm biến vật cản hồng ngoại (3,3–5VDC)</td><td>Gồm LED phát hồng ngoại và photodiode thu (LED thu), chỉnh nhạy 1–7cm bằng biến trở. Module thông dụng dùng <b>IC LM393</b>: khi có tay chắn, chân <b>OUT xuống mức thấp (LOW ≈ 0V)</b> và đèn báo vật cản sáng.</td></tr>
-              <tr><td><b>Điều khiển</b></td><td>Module 1 relay 5V (cách ly opto)</td><td>Công tắc điện từ điều khiển bằng tín hiệu dòng nhỏ tại chân IN; cuộn hút 5VDC; tiếp điểm thường hở <b>COM–NO</b> đóng khi rơ le được kích, tiếp điểm thường đóng <b>COM–NC</b> mở ra khi rơ le được kích; chịu tải 250VAC/10A hoặc 30VDC/10A. Jumper chọn mức kích: <b>L</b> (kích mức thấp) đồng bộ với tín hiệu LOW của cảm biến khi có tay.</td></tr>
-              <tr><td><b>Chấp hành (ra)</b></td><td>Bơm chìm mini 5V &amp; ống 6mm</td><td>Làm việc ở 3–5VDC, dòng 100–200mA, lưu lượng 1,2–1,6 L/phút. Bắt buộc <b>đặt ngập hoàn toàn trong cốc nước sạch phía sau</b>, không chạy khô gây nóng cháy cuộn dây hoặc hỏng cánh bơm.</td></tr>
-              <tr><td><b>Nguồn nuôi</b></td><td>Hộp pin 3×AAA (4,5VDC)</td><td>Cảm biến và bơm đúng dải 3–5VDC; riêng <b>cuộn hút relay định mức 5VDC</b> nên cần dùng <b>3 pin AAA mới, cùng loại</b> để tránh sụt áp làm relay đóng ngắt chập chờn khi bơm khởi động.</td></tr>
-            </tbody></table></div>
-        </div>
-        <div class="card">
-          <h3>③ Bảng trạng thái hoạt động &amp; bố trí cấp – hứng nước</h3>
-          <div class="table-wrap"><table class="states">
-            <thead><tr><th>Trạng thái</th><th>Cảm biến (OUT)</th><th>Relay (jumper L)</th><th>Bơm chìm</th><th>Dòng nước</th></tr></thead>
-            <tbody>
-              <tr class="s-off"><td><b>Không có tay</b></td><td>Không phản xạ · OUT mức cao</td><td>NGẮT (COM–NO hở)</td><td>DỪNG</td><td>Không chảy</td></tr>
-              <tr class="s-on"><td><b>Có tay (3–6cm)</b></td><td>Tia phản xạ · OUT mức thấp (~0V)</td><td>ĐÓNG (COM–NO nối)</td><td>CHẠY</td><td>Hút từ cốc sau → chảy ra vòi vào khay trước</td></tr>
-            </tbody></table></div>
-          <p class="note"><b>Lưu ý bố trí &amp; phạm vi sử dụng:</b> Cốc/hộp nhựa đặt <b>phía sau</b> chứa nước sạch cho bơm hút đẩy lên vòi, còn hộp nhựa trong đặt ở khoang dưới <b>phía trước</b> dùng hứng nước chảy xuống (trong giờ thực hành thử nghiệm bằng nước sạch, có thể đổ nước từ khay hứng sang cốc cấp để thử nhiều lần). Lưu ý mô hình chỉ minh họa nguyên lý tự động hóa, chưa dùng dung dịch sát khuẩn chuyên dụng nên không dùng để rửa tay vệ sinh thực tế.</p>
-        </div>
-      </div>
-
-      <div class="an-col">
-        <div class="card demo" id="demo">
-          <h3>Minh hoạ nhanh nguyên lý (cốc cấp sau – khay hứng trước)</h3>
-          <svg viewBox="0 0 520 330" class="demo-svg" aria-label="Mô phỏng nguyên lý máy rửa tay">
-            <rect x="16" y="16" width="488" height="298" rx="14" fill="#f4efe6" stroke="#b79b6b" stroke-width="3"/>
-            <rect x="34" y="34" width="452" height="88" rx="8" fill="#e8dcc4" stroke="#b79b6b"/>
-            <text x="46" y="53" class="svgt">Ngăn khô phía trên (mạch điện cách ly nước)</text>
-            <!-- cảm biến -->
-            <g id="d-sensor">
-              <rect x="52" y="64" width="106" height="46" rx="6" fill="#d7ebff" stroke="#1f3864" stroke-width="2"/>
-              <text x="105" y="84" text-anchor="middle" class="svgt b">Cảm biến HN</text>
-              <text x="105" y="100" text-anchor="middle" class="svgt s">IC LM393 (OUT)</text>
-              <circle id="d-led" cx="146" cy="73" r="5" fill="#9aa"/>
-            </g>
-            <!-- relay -->
-            <g id="d-relay">
-              <rect x="196" y="64" width="112" height="46" rx="6" fill="#ffe0e0" stroke="#a02020" stroke-width="2"/>
-              <text x="252" y="84" text-anchor="middle" class="svgt b">Relay 5V (L)</text>
-              <text id="d-relay-state" x="252" y="100" text-anchor="middle" class="svgt s">NGẮT</text>
-            </g>
-            <!-- pin -->
-            <rect x="346" y="64" width="122" height="46" rx="6" fill="#fff3c4" stroke="#8a6d00" stroke-width="2"/>
-            <text x="407" y="84" text-anchor="middle" class="svgt b">Pin 3×AAA</text>
-            <text x="407" y="100" text-anchor="middle" class="svgt s">4,5VDC</text>
-            <!-- dây -->
-            <line x1="158" y1="87" x2="196" y2="87" stroke="#16a34a" stroke-width="3" id="d-w1"/>
-            <line x1="308" y1="87" x2="346" y2="87" stroke="#c0392b" stroke-width="3" id="d-w2"/>
-            <!-- vách ngăn đứng -->
-            <rect x="336" y="122" width="12" height="176" fill="#d3b683" stroke="#a98d5c"/>
-            <!-- ống dẫn nước từ cốc cấp sau ra vòi trước -->
-            <path d="M 418 240 L 418 144 L 256 144 L 256 196" fill="none" stroke="#85bce4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- khay hứng phía trước -->
-            <rect x="164" y="226" width="160" height="68" rx="8" fill="#e8f4ff" stroke="#6aa6d6" stroke-width="2"/>
-            <rect x="167" y="272" width="154" height="19" rx="5" fill="#bfe0f7"/>
-            <text x="244" y="286" text-anchor="middle" class="svgt s">Khay hứng (trước)</text>
-            <!-- cốc cấp nước sạch phía sau + bơm chìm -->
-            <rect x="358" y="182" width="122" height="112" rx="8" fill="#e8f4ff" stroke="#5b9bd5" stroke-width="2"/>
-            <rect x="361" y="202" width="116" height="89" rx="6" fill="#9fd0f5"/>
-            <text x="419" y="176" text-anchor="middle" class="svgt s">Cốc nước cấp (sau)</text>
-            <g id="d-pump">
-              <rect x="381" y="236" width="76" height="30" rx="6" fill="#1e293b"/>
-              <circle id="d-fan" cx="419" cy="251" r="8.5" fill="none" stroke="#7ec8ff" stroke-width="3" stroke-dasharray="6 5"/>
-              <rect x="381" y="270" width="76" height="17" rx="8.5" fill="#ffffff" stroke="#5b9bd5" stroke-width="1.2"/>
-              <text x="419" y="282" text-anchor="middle" class="svgt b" style="font-size:11px">Bơm chìm</text>
-            </g>
-            <!-- giọt nước rơi vào khay hứng -->
-            <g id="d-drops" opacity="0">
-              <circle class="drop" cx="256" cy="204" r="4"/>
-              <circle class="drop d2" cx="256" cy="204" r="4"/>
-              <circle class="drop d3" cx="256" cy="204" r="4"/>
-            </g>
-            <!-- tay -->
-            <g id="d-hand" class="hand">
-              <text x="0" y="0" font-size="46">🖐️</text>
-            </g>
-            <!-- chùm tia hồng ngoại -->
-            <path id="d-beam" d="M 105 110 L 68 212 M 105 110 L 142 212" stroke="#e53935" stroke-width="2" stroke-dasharray="5 4" opacity=".5"/>
-          </svg>
-          <div class="demo-ctrl">
-            <button class="btn primary" id="handBtn">🖐 Đưa tay vào</button>
-            <p id="demoText">Chưa có vật cản trước cảm biến → OUT mức cao → relay ngắt → bơm đứng yên.</p>
-          </div>
-          <ol class="flow">
-            <li>1. Cảm biến thấy tay</li><li>2. OUT xuống LOW (~0V)</li><li>3. Relay đóng COM–NO</li><li>4. Bơm hút từ cốc sau ra vòi</li>
-          </ol>
-        </div>
-
-        <div class="card">
-          <h3>④ Hình 1. Sơ đồ khối mạch điện điều khiển</h3>
-          <p class="note" style="margin-top:0">[Nguồn điện] → [Mô đun cảm biến hồng ngoại] → [Mô đun đóng – ngắt (Rơ le)] → [Đối tượng điều khiển (Bơm nước)]</p>
-          <figure class="zoomable" data-zoom="assets/so_do_khoi.png" data-cap="Hình 1. Sơ đồ khối máy rửa tay tự động">
-            <img class="fluid" src="assets/so_do_khoi.png" alt="Hình 1. Sơ đồ khối máy rửa tay tự động">
-            <span class="zoom-pill">🔍 Phóng to</span>
-          </figure>
-        </div>
-      </div>
+    <p class="hd-line"><span class="tag6e">Hoạt động 2</span> Khám phá qua 3 trạm · 30 phút · Tiết 1. Cứ thử, sai thì thử lại.</p>
+    <div class="st-head st-s">
+      <span class="st-letter" aria-hidden="true">S</span>
+      <div><p class="st-kick">Trạm 1 · Khoa học</p><h2>Thử nghiệm cảm biến</h2></div>
+      <span class="st-state" data-st-state="1">Chưa xong</span>
     </div>
-
-    <div class="two mt">
+    <p class="st-task"><b>Thử thách:</b> Tìm vật làm đèn báo sáng từ <b>xa nhất</b> và vật khó làm đèn sáng nhất.</p>
+    <div class="lab">
       <div class="card" id="surveyCard">
-        <h3>🔬 Khảo sát mô đun cảm biến hồng ngoại (E2)</h3>
-        <p class="note" style="margin-top:0">Chọn vật thử, xoay biến trở rồi kéo vật lại gần để tìm khoảng cách đèn báo bắt đầu sáng. Đây là <b>mô phỏng định tính</b> để hiểu quy luật — số đo ghi vào Phiếu 2.1 phải lấy từ <b>mô đun thật</b> của nhóm.</p>
-        <svg viewBox="0 0 520 170" class="survey-svg" role="img" aria-label="Mô phỏng khảo sát cảm biến hồng ngoại">
+        <svg viewBox="0 0 520 170" class="survey-svg" role="img" aria-label="Mô phỏng đưa vật lại gần cảm biến">
           <rect x="10" y="50" width="78" height="64" rx="8" fill="#d7ebff" stroke="#1f3864" stroke-width="2"/>
           <circle cx="80" cy="70" r="7" fill="#e5e7eb" stroke="#64748b"/><circle cx="80" cy="94" r="7" fill="#1e293b" stroke="#64748b"/>
           <text x="40" y="78" text-anchor="middle" class="svgt s">Phát</text><text x="40" y="100" text-anchor="middle" class="svgt s">Thu</text>
-          <circle id="svLed" cx="22" cy="40" r="7" fill="#94a3b8"/><text x="34" y="44" class="svgt s">Đèn báo vật cản</text>
+          <circle id="svLed" cx="22" cy="40" r="7" fill="#94a3b8"/><text x="34" y="44" class="svgt s">Đèn báo</text>
           <line x1="88" y1="70" id="svBeam" x2="300" y2="70" stroke="#e53935" stroke-width="2" stroke-dasharray="6 4" opacity=".7"/>
           <line x1="300" y1="94" id="svBack" x2="88" y2="94" stroke="#e53935" stroke-width="2" stroke-dasharray="6 4" opacity="0"/>
           <rect id="svObj" x="300" y="34" width="18" height="96" rx="4" fill="#f2c9a0" stroke="#8a5a2b"/>
@@ -280,15 +167,274 @@
           <g id="svTicks"></g>
           <text id="svDist" x="300" y="26" text-anchor="middle" class="svgt b">5,0 cm</text>
         </svg>
-        <div class="seg" id="svSurface"><button class="on" data-v="hand">Bàn tay</button><button data-v="white">Giấy trắng</button><button data-v="black">Giấy đen</button></div>
-        <div class="sl"><label>↔ Khoảng cách vật thử: <b id="svDv">3,0 cm</b></label><input type="range" id="svD" min="0.5" max="12" step="0.5" value="3" aria-label="Khoảng cách vật thử"></div>
-        <div class="sl"><label>🔧 Xoay biến trở độ nhạy: <b id="svPv">50%</b></label><input type="range" id="svP" min="0" max="100" step="5" value="50" aria-label="Biến trở độ nhạy"></div>
-        <div class="msg idle" id="svMsg"></div>
-        <details class="mini-det"><summary>Vì sao bề mặt ảnh hưởng đến khoảng cách phát hiện?</summary>
-          <p>Mắt thu chỉ “thấy” vật khi lượng tia hồng ngoại <b>phản xạ</b> về đủ mạnh để mạch so sánh vượt ngưỡng (ngưỡng chỉnh bằng biến trở). Bề mặt sáng màu như giấy trắng phản xạ nhiều nên được phát hiện ở xa hơn; bề mặt tối màu như giấy đen hấp thụ phần lớn tia nên phải đưa rất gần, có khi không phát hiện được. Vì vậy khi lắp đặt cần thử với chính bàn tay người dùng và tránh để vật sáng màu (mép bìa, thành hộp) nằm trước mắt cảm biến.</p>
-        </details>
+        <div class="seg big-seg" id="svSurface" role="group" aria-label="Chọn vật thử"><button type="button" class="on" data-v="hand">🖐 Bàn tay</button><button type="button" data-v="white">⬜ Giấy trắng</button><button type="button" data-v="black">⬛ Giấy đen</button></div>
+        <div class="sl"><label for="svD">↔ Kéo vật lại gần / ra xa <b id="svDv">10,0 cm</b></label><input type="range" id="svD" min="0.5" max="12" step="0.1" value="10"></div>
+        <div class="sl"><label for="svP">🔧 Xoay biến trở <b id="svPv">50%</b></label><input type="range" id="svP" min="0" max="100" step="5" value="50"></div>
+        <div class="msg idle" id="svMsg" aria-live="polite"></div>
+      </div>
+      <div class="card log-card">
+        <div class="log-head"><h3>Nhật kí đo</h3><button type="button" class="btn small primary" id="svLog">📌 Ghi lần này</button></div>
+        <div class="table-wrap"><table class="log-tbl"><thead><tr><th>Vật</th><th>Biến trở</th><th>Khoảng cách</th><th>Đèn</th></tr></thead><tbody id="svLogBody"></tbody></table></div>
+        <button type="button" class="btn small" id="svLogClear">↺ Xóa nhật kí</button>
+        <p class="note">Số liệu ở đây là mô phỏng. Bảng 2.1 trong phiếu phải ghi số đo từ mô đun thật.</p>
+      </div>
+    </div>
+    <div class="card quest" data-quest="1">
+      <div class="quest-q"><label class="fl">Vật nào làm đèn sáng từ xa nhất, vật nào khó nhất? Vì sao em nghĩ vậy?<textarea data-q="p2_t1a" rows="2" placeholder="Nhóm em trả lời…"></textarea></label><label class="fl">Không đổi vật, làm sao để đèn sáng từ xa hơn?<textarea data-q="p2_t1b" rows="2" placeholder="Nhóm em trả lời…"></textarea></label>
+        <p class="note">Câu trả lời tự chuyển vào <a href="#phieu" data-sheet-tab="2">Phiếu học tập, Phần 2</a>.</p></div>
+      <div class="quest-side">
+        <ul class="todo"><li data-todo="1.0">Ghi được lúc đèn <b>sáng</b> với cả 3 vật</li><li data-todo="1.1">Đo ở ít nhất 2 mức biến trở</li><li data-todo="1.2">Trả lời 2 câu hỏi</li></ul>
+        <button type="button" class="btn small" data-concl="1" aria-expanded="false" disabled>Xem kết luận đối chiếu</button>
+      </div>
+      <div class="concl" id="concl1" hidden><ul class="ticks">
+          <li><b>Phản xạ:</b> mắt phát chiếu tia hồng ngoại, gặp vật thì tia dội về mắt thu. Đủ mạnh thì đèn báo sáng.</li>
+          <li><b>Bề mặt:</b> giấy trắng dội lại nhiều tia nên bị phát hiện từ xa. Giấy đen hấp thụ phần lớn tia nên phải đưa rất gần.</li>
+          <li><b>Biến trở:</b> đổi ngưỡng so sánh, tức là đổi khoảng cách phát hiện.</li>
+        </ul></div>
+    </div>
+    <p class="next"><a class="btn primary" href="#mo-phong">Sang Trạm 2 →</a></p>
+  </div>
+</section>
+
+
+<!-- ============ HĐ2 · TRẠM 2 – THỬ NGHIỆM NGUYÊN LÍ MÁY (T) ============ -->
+<section id="mo-phong" class="section alt">
+  <div class="wrap">
+    <div class="st-head st-t">
+      <span class="st-letter" aria-hidden="true">T</span>
+      <div><p class="st-kick">Trạm 2 · Công nghệ</p><h2>Thử nghiệm nguyên lí máy</h2></div>
+      <span class="st-state" data-st-state="2">Chưa xong</span>
+    </div>
+    <p class="st-task"><b>Thử thách:</b> Làm sao để rút tay ra là nước <b>ngừng ngay</b> thay vì cứ chảy?</p>
+    <div class="sim-grid">
+      <div class="card sim-card">
+        <div class="sim-stage">
+          <canvas id="simCanvas" aria-label="Mô phỏng cánh tay và máy rửa tay tự động"></canvas>
+          <div class="sim-hint" id="simHint">👆 Di chuột vào khung này để điều khiển cánh tay</div>
+        </div>
+        <div class="quick">
+          <div class="qbtns">
+            <button type="button" class="btn big primary" id="simIn">🖐 Đưa tay vào</button>
+            <button type="button" class="btn big" id="simOut">✋ Rút tay ra</button>
+          </div>
+          <div class="jump-row"><span id="jumpLbl">Gạt jumper trên rơ le</span>
+            <div class="seg big-seg" id="simJumper" role="group" aria-labelledby="jumpLbl"><button type="button" class="on" data-v="H">H</button><button type="button" data-v="L">L</button></div></div>
+        </div>
+        <div class="sim-bar">
+          <button type="button" class="btn small" id="simSound" aria-pressed="false">🔇 Âm thanh: Tắt</button>
+          <button type="button" class="btn small" id="simReset">↺ Đặt lại</button>
+        </div>
       </div>
 
+      <div class="sim-side">
+        <div class="card">
+          <h3>Đồng hồ đo</h3>
+          <ul class="stlist">
+            <li><span>Cảm biến</span><b class="st off" id="stSensor">–</b></li>
+            <li><span>Điện áp chân OUT</span><b class="st off" id="stOut">–</b></li>
+            <li><span>Rơ le</span><b class="st off" id="stRelay">–</b></li>
+            <li><span>Bơm</span><b class="st off" id="stPump">–</b></li>
+            <li><span>Dòng nước</span><b class="st off" id="stWater">–</b></li>
+          </ul>
+          <div class="msg idle" id="simMsg"></div>
+        </div>
+        <div class="card log-card">
+          <h3>Bơm chạy hay dừng?</h3>
+          <div class="table-wrap"><table class="log-tbl obs-tbl"><thead><tr><th></th><th>Jumper H</th><th>Jumper L</th></tr></thead>
+            <tbody><tr><th>Có tay</th><td data-obs="H1">?</td><td data-obs="L1">?</td></tr><tr><th>Không có tay</th><td data-obs="H0">?</td><td data-obs="L0">?</td></tr></tbody></table></div>
+          <p class="note">Bảng tự điền khi em thử từng trường hợp.</p>
+        </div>
+        <div class="card stem-sim-box" id="simStemBox" hidden>
+          <div class="stem-sim-title">Thử nâng cấp (Hoạt động 4)</div>
+          <label class="stem-chk"><input type="checkbox" id="simDelay"> <span>Mạch tạo trễ 2,5 giây</span></label>
+          <label class="stem-chk"><input type="checkbox" id="simUsb"> <span>Nguồn USB 5V</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="gv-only gv-box mt">
+      <p class="gv-tag">👩‍🏫 Bảng điều khiển của GV: giả lập sự cố và trình diễn (không chiếu cho HS)</p>
+      <div class="gv-sim">
+        <div>
+          <div class="sl"><label for="simP">↔ Đưa tay vào / ra máy: <b id="simPv">0%</b></label><input type="range" id="simP" min="0" max="100" value="0"></div>
+          <div class="sl"><label for="simH">↕ Độ cao bàn tay: <b id="simHv">50%</b></label><input type="range" id="simH" min="0" max="100" value="50"></div>
+          <div class="ctl"><label for="simRange">Độ nhạy cảm biến (1–7cm): <b id="simRangeVal">6 cm</b></label><input type="range" id="simRange" min="1.5" max="7" step="0.5" value="6"></div>
+          <div class="btn-row">
+            <button type="button" class="btn small" id="simAuto">▶ Tự động trình diễn</button>
+            <button type="button" class="btn small" id="simPour">🔄 Đổ khay hứng → cốc cấp</button>
+            <button type="button" class="btn small touch-only" id="simTouch">☝ Kéo tay trực tiếp trên hình: Tắt</button>
+          </div>
+          <label class="xr mt-sm"><input type="checkbox" id="simXray"> Xem mạch bên trong</label>
+        </div>
+        <div>
+          <div class="ctl"><label>Lỗ khoét mắt cảm biến ở vách trước</label>
+            <div class="seg" id="simFlap"><button type="button" class="on" data-v="clear">Thoáng chuẩn</button><button type="button" data-v="blocked">Mép bìa che phản xạ (#2)</button></div></div>
+          <div class="ctl"><label>Nguồn nuôi hộp pin 3×AAA (4,5VDC)</label>
+            <div class="seg" id="simBatt"><button type="button" class="on" data-v="new">Pin mới</button><button type="button" data-v="weak">Pin yếu (“tạch tạch” – #9)</button><button type="button" data-v="dead">Hết pin (#1, #4)</button></div></div>
+          <div class="ctl"><label>Mực nước trong cốc cấp phía sau</label>
+            <div class="seg" id="simWater"><button type="button" class="on" data-v="ok">Ngập bơm</button><button type="button" data-v="low">Chưa ngập / lọt khí (#5)</button></div></div>
+        </div>
+      </div>
+      <details class="mini-det"><summary>🎬 Video một mô hình hoàn thiện</summary>
+        <div class="real-clip"><video id="realVid" src="assets/demo_thuc_te.mp4" poster="assets/demo_poster.jpg" controls loop muted playsinline preload="none"></video>
+        <p class="note">Trích đoạn video hướng dẫn của Thầy giáo công nghệ (@dinhcn5). Không chiếu cho HS trước HĐ3 để tránh HS sao chép kiểu dáng.</p></div>
+      </details>
+    </div>
+    <div class="card quest" data-quest="2">
+      <div class="quest-q"><label class="fl">Làm sao để rút tay ra là nước ngừng ngay thay vì cứ chảy?<textarea data-q="p2_t2a" rows="2" placeholder="Nhóm em trả lời…"></textarea></label><label class="fl">Lúc có tay và không có tay, số đo ở chân OUT khác nhau thế nào?<textarea data-q="p2_t2b" rows="2" placeholder="Nhóm em trả lời…"></textarea></label>
+        <p class="note">Câu trả lời tự chuyển vào <a href="#phieu" data-sheet-tab="2">Phiếu học tập, Phần 2</a>.</p></div>
+      <div class="quest-side">
+        <ul class="todo"><li data-todo="2.0">Thử đủ 4 trường hợp trong bảng</li><li data-todo="2.1">Trả lời 2 câu hỏi</li></ul>
+        <button type="button" class="btn small" data-concl="2" aria-expanded="false" disabled>Xem kết luận đối chiếu</button>
+      </div>
+      <div class="concl" id="concl2" hidden><ul class="ticks">
+          <li><b>Tín hiệu:</b> có tay thì chân OUT xuống mức thấp (gần 0 V); không có tay thì OUT ở mức cao.</li>
+          <li><b>Jumper:</b> chọn mức tín hiệu làm rơ le hút. H: hút khi tín hiệu cao. L: hút khi tín hiệu thấp.</li>
+          <li><b>Rơ le:</b> công tắc điều khiển bằng tín hiệu nhỏ. Ở máy này bơm mắc qua tiếp điểm thường mở, nên rơ le hút thì bơm chạy. Đặt jumper ở L thì có tay bơm mới chạy.</li>
+        </ul></div>
+    </div>
+    <p class="next"><a class="btn primary" href="#so-do">Sang Trạm 3 →</a></p>
+  </div>
+</section>
+
+<!-- ============ HĐ2 · TRẠM 3 – XƯỞNG ĐẤU DÂY ẢO (E) ============ -->
+<section id="so-do" class="section">
+  <div class="wrap">
+    <div class="st-head st-e">
+      <span class="st-letter" aria-hidden="true">E</span>
+      <div><p class="st-kick">Trạm 3 · Kĩ thuật</p><h2>Xưởng đấu dây ảo</h2></div>
+      <span class="st-state" data-st-state="3">Chưa xong</span>
+    </div>
+    <p class="st-task"><b>Thử thách:</b> Tự nối dây theo ý của nhóm sao cho có tay thì bơm chạy, rút tay thì bơm dừng.</p>
+    <p class="sub gv-only" id="wireModeSub"></p>
+    <div class="seg mode-seg gv-only" id="wireModeBar" role="group" aria-label="Chế độ sơ đồ mạch">
+      <button type="button" class="on" data-wm="practice">🔌 Xưởng đấu dây của HS</button>
+      <button type="button" data-wm="guide">📖 Sơ đồ đối chiếu (GV)</button>
+    </div>
+    <div class="wire-grid">
+      <div class="card">
+        <p class="note tip-m" style="margin:0 0 8px">👉 Vuốt ngang hình để thấy rơ le và bơm. Xoay ngang điện thoại sẽ dễ nối hơn.</p>
+        <div class="wire-scroll">
+        <svg viewBox="0 0 1000 560" id="wiring" class="wiring" role="img" aria-label="Sơ đồ nối dây tương tác">
+          <g id="guideBus" hidden>
+            <line x1="190" y1="70" x2="835" y2="70" stroke="#d32f2f" stroke-width="5"/>
+            <line x1="190" y1="120" x2="930" y2="120" stroke="#222" stroke-width="5"/>
+            <text x="400" y="54" class="wt red">Thanh nối (+) qua cút nối nhanh</text>
+            <text x="328" y="148" class="wt">Thanh nối (−) qua cút nối nhanh</text>
+          </g>
+          <!-- Thanh cút nối hiển thị ở chế độ Tự đấu dây -->
+          <g id="pracBus">
+            <text x="445" y="34" text-anchor="middle" class="wt">Cút nối 1</text>
+            <rect x="330" y="44" width="230" height="32" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <rect x="330" y="104" width="230" height="32" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="445" y="156" text-anchor="middle" class="wt">Cút nối 2</text>
+          </g>
+
+          <rect x="30" y="40" width="160" height="110" rx="10" fill="#fff3c4" stroke="#222" stroke-width="3"/>
+          <text x="110" y="88" text-anchor="middle" class="wb">Hộp pin</text>
+          <text x="110" y="110" text-anchor="middle" class="wb">3×AAA (4,5V)</text>
+          <text x="200" y="64" class="wp" fill="#d32f2f">+</text><text x="200" y="115" class="wp">−</text>
+
+          <rect x="200" y="330" width="260" height="120" rx="10" fill="#d7ebff" stroke="#222" stroke-width="3"/>
+          <text x="330" y="396" text-anchor="middle" class="wb">Cảm biến vật cản</text>
+          <text x="330" y="420" text-anchor="middle" class="wp s">hồng ngoại</text>
+
+          <rect x="530" y="330" width="290" height="145" rx="10" fill="#ffe0e0" stroke="#222" stroke-width="3"/>
+          <text x="665" y="396" text-anchor="middle" class="wb">Module relay 5V</text>
+          <text x="665" y="420" text-anchor="middle" class="wp s" id="relayJumperTxt" hidden>(jumper H/L – đặt ở L)</text>
+          <!-- Nút gạt Jumper H/L tương tác ở chế độ Tự đấu dây -->
+          <g id="pracJumperBtn" class="svg-jbtn" tabindex="0" role="button" aria-label="Đổi vị trí Jumper H hoặc L">
+            <rect x="580" y="432" width="170" height="30" rx="15" fill="#1f3864"/>
+            <text x="665" y="452" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" id="pracJumperLbl">Jumper: H (Nhấn để đổi)</text>
+          </g>
+
+          <rect x="840" y="480" width="150" height="64" rx="10" fill="#dff5df" stroke="#222" stroke-width="3"/>
+          <text x="915" y="520" text-anchor="middle" class="wb">Bơm chìm mini</text>
+
+          <text x="240" y="354" text-anchor="middle" class="pn">VCC</text>
+          <text x="310" y="354" text-anchor="middle" class="pn">GND</text>
+          <text x="400" y="354" text-anchor="middle" class="pn">OUT</text>
+          <text x="580" y="354" text-anchor="middle" class="pn">DC+</text>
+          <text x="650" y="354" text-anchor="middle" class="pn">DC−</text>
+          <text x="725" y="354" text-anchor="middle" class="pn">IN</text>
+          <text x="786" y="370" text-anchor="end" class="pn">COM</text>
+          <text x="786" y="414" text-anchor="end" class="pn">NO</text>
+          <text x="786" y="454" text-anchor="end" class="pn nc-lbl" id="ncPinLbl">NC</text>
+          <text x="856" y="502" class="pn" fill="#d32f2f">+</text><text x="916" y="502" class="pn">−</text>
+
+          <!-- Dây mẫu ở chế độ Xem giải thích -->
+          <g id="guideWires" hidden>
+            <g class="wire" id="w1" data-c="#d32f2f"><polyline points="240,70 240,330"/></g>
+            <g class="wire" id="w2" data-c="#222"><polyline points="310,120 310,330"/></g>
+            <g class="wire" id="w3" data-c="#16a34a"><polyline points="400,330 400,250 725,250 725,330"/></g>
+            <g class="wire" id="w4" data-c="#d32f2f"><polyline points="580,70 580,330"/></g>
+            <g class="wire" id="w5" data-c="#222"><polyline points="650,120 650,330"/></g>
+            <g class="wire" id="w6" data-c="#d32f2f"><polyline points="835,70 835,365 820,365"/></g>
+            <g class="wire" id="w7" data-c="#d32f2f"><polyline points="820,410 870,410 870,480"/></g>
+            <g class="wire" id="w8" data-c="#222"><polyline points="930,120 930,480"/></g>
+            <g class="dots">
+              <circle cx="240" cy="70" r="6"/><circle cx="580" cy="70" r="6"/><circle cx="835" cy="70" r="6"/>
+              <circle cx="310" cy="120" r="6"/><circle cx="650" cy="120" r="6"/><circle cx="930" cy="120" r="6"/>
+            </g>
+          </g>
+
+          <!-- Lớp dây do học sinh tự đấu & các chân pin tương tác -->
+          <g id="userWires"></g>
+          <g id="pracPins"></g>
+        </svg>
+        </div>
+        <div class="wire-foot">
+          <p class="note" id="wireFootNote">Nhấn 2 chấm tròn để nối dây. Nhấn vào dây để gỡ. Nhấn nút Jumper để gạt H/L.</p>
+          <figure class="zoomable inline-zoom gv-only" data-zoom="assets/so_do_noi_day.png" data-cap="Hình 2 (Phụ lục 2). Sơ đồ nối dây đối chiếu dành cho GV">
+            <img src="assets/so_do_noi_day.png" alt="Sơ đồ nối dây đối chiếu" hidden>
+            <span class="btn small">🔍 Bản vẽ sơ đồ đối chiếu (GV)</span>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Cột phải: Chế độ giải thích HOẶC Bảng điều khiển tự đấu dây -->
+      <div id="wireGuideSide" hidden>
+        <ul class="wire-list" id="wireList"></ul>
+        <div class="card info" id="wireInfo">Chọn một kết nối để xem giải thích kỹ thuật.</div>
+      </div>
+
+      <div id="wirePracSide">
+        <div class="card">
+          <div class="verdict idle" id="pracVerdict" role="status" aria-live="polite"><b>Chưa thử</b><small>Nối dây xong thì bấm thử mạch</small></div>
+          <div class="prac-btns">
+            <button type="button" class="btn primary" id="btnCheckCircuit">⚡ Thử mạch</button>
+            <button type="button" class="btn small" id="btnClearWires">↺ Xóa hết dây</button>
+            <button type="button" class="btn small gv-only" id="btnHintWire">💡 Gợi ý 1 dây (GV)</button>
+          </div>
+          <div class="msg idle mt-sm" id="pracFeedback"></div>
+          <div class="gv-only gv-box mt-sm"><p class="gv-tag">👩‍🏫 Chẩn đoán cho GV</p><div id="pracDiag" class="note">Bấm “Thử mạch” để xem nguyên nhân.</div></div>
+          <h4 class="tbl-sub">Dây đã nối: <span id="pracWireCnt">0</span></h4>
+          <ul class="user-wire-list" id="userWireList"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="card quest" data-quest="3">
+      <div class="quest-q"><label class="fl">Trong mạch của nhóm, dây nào mang “lệnh”, dây nào mang điện chạy bơm?<textarea data-q="p2_t3a" rows="2" placeholder="Nhóm em trả lời…"></textarea></label>
+        <p class="note">Câu trả lời tự chuyển vào <a href="#phieu" data-sheet-tab="2">Phiếu học tập, Phần 2</a>.</p></div>
+      <div class="quest-side">
+        <ul class="todo"><li data-todo="3.0">Thử mạch ra kết quả <b>Đạt</b></li><li data-todo="3.1">Trả lời câu hỏi</li></ul>
+        <button type="button" class="btn small" data-concl="3" aria-expanded="false" disabled>Xem kết luận đối chiếu</button>
+      </div>
+      <div class="concl" id="concl3" hidden><ul class="ticks">
+          <li><b>Mạch điều khiển:</b> cảm biến và rơ le được cấp nguồn; dây tín hiệu mang “lệnh” từ cảm biến sang rơ le.</li>
+          <li><b>Mạch động lực:</b> điện đi từ pin, qua tiếp điểm rơ le, tới bơm rồi về pin.</li>
+          <li>Có nhiều cách nối cùng đạt. Mạch thật vẫn phải để GV kiểm tra trước khi lắp pin.</li>
+        </ul></div>
+    </div>
+    <p class="next"><a class="btn primary" href="#cung-co">Chơi BINGO →</a></p>
+  </div>
+</section>
+
+<!-- ============ HĐ2 · CỦNG CỐ: BINGO (E3) ============ -->
+<section id="cung-co" class="section alt">
+  <div class="wrap narrow">
+    <div class="lock-note" data-lock-note="2">🔒 BINGO mở khi nhóm em xong Trạm 1 và Trạm 2.</div>
+    <div data-need="2" hidden>
       <div class="card" id="bingoCard">
         <h3>🎲 BINGO củng cố kiến thức nền (E3)</h3>
         <p class="note" style="margin-top:0">Nhấn <b>“Bốc định nghĩa”</b>, rồi chọn ô thuật ngữ đúng. Đủ 3 ô thẳng hàng (ngang, dọc, chéo) là <b>BINGO!</b> — nhóm giải thích ý nghĩa công nghệ của thuật ngữ đó với Vấn đề 2.</p>
@@ -298,79 +444,6 @@
           <button type="button" class="btn small primary" id="bingoDraw">🎯 Bốc định nghĩa</button>
           <button type="button" class="btn small" id="bingoNew">🔀 Lưới mới</button>
           <span id="bingoStat" class="note"></span>
-        </div>
-      </div>
-    </div>
-    <p class="next"><a class="btn primary" href="#mo-phong">Khám phá tiếp trên mô phỏng tương tác →</a> <a class="btn" href="#phieu" data-sheet-tab="2">Ghi vào Phần 2 Phiếu học tập</a></p>
-  </div>
-</section>
-
-<!-- ============ 2. MÔ PHỎNG TƯƠNG TÁC ============ -->
-<section id="mo-phong" class="section alt">
-  <div class="wrap">
-    <h2><span class="num">2</span>Phòng thí nghiệm ảo: cảm biến – rơ le – bơm</h2>
-    <p class="sub">Khám phá nguyên lí (HĐ2): di chuột hoặc dùng nút/thanh trượt để đưa <b>cánh tay</b> vào vùng phát hiện dưới cảm biến, xoay biến trở, đổi jumper H/L và bật “Xem mạch bên trong” để thấy tín hiệu đi qua từng khối. Mô phỏng minh họa <b>một</b> cách bố trí; nhóm tự thiết kế kiểu dáng của mình ở HĐ3.</p>
-
-    <div class="sim-grid">
-      <div class="card sim-card">
-        <div class="sim-stage">
-          <canvas id="simCanvas" aria-label="Mô phỏng cánh tay và máy rửa tay tự động"></canvas>
-          <div class="sim-hint" id="simHint">👆 Di chuột vào khung này để điều khiển cánh tay</div>
-        </div>
-        <div class="quick">
-          <div class="qbtns">
-            <button class="btn big primary" id="simIn">🖐 Đưa tay vào</button>
-            <button class="btn big" id="simOut">✋ Rút tay ra</button>
-          </div>
-          <div class="sl"><label>↔ Đưa tay vào / ra máy: <b id="simPv">0%</b></label><input type="range" id="simP" min="0" max="100" value="0" aria-label="Đưa tay vào hoặc ra"></div>
-          <div class="sl"><label>↕ Độ cao bàn tay: <b id="simHv">50%</b></label><input type="range" id="simH" min="0" max="100" value="50" aria-label="Độ cao bàn tay"></div>
-          <button class="btn small touch-only" id="simTouch">☝ Kéo tay trực tiếp trên hình: Tắt</button>
-          <p class="note tip-m">💡 Trên điện thoại: dùng nút và thanh trượt để điều khiển; có thể xoay ngang màn hình để khung mô phỏng to hơn.</p>
-        </div>
-        <div class="sim-bar">
-          <button class="btn small primary" id="simAuto">▶ Tự động trình diễn</button>
-          <button class="btn small" id="simPour" title="Đổ nước sạch từ khay hứng phía trước về lại cốc cấp phía sau để thử tiếp">🔄 Đổ khay hứng → cốc cấp</button>
-          <button class="btn small" id="simSound" aria-pressed="false">🔇 Âm thanh: Tắt</button>
-          <button class="btn small" id="simReset">↺ Đặt lại</button>
-          <label class="xr"><input type="checkbox" id="simXray"> Xem mạch bên trong</label>
-        </div>
-      </div>
-
-      <div class="sim-side">
-        <div class="card">
-          <h3>Trạng thái thời gian thực</h3>
-          <ul class="stlist">
-            <li><span>Cảm biến</span><b class="st off" id="stSensor">–</b></li>
-            <li><span>Relay 5V</span><b class="st off" id="stRelay">–</b></li>
-            <li><span>Bơm chìm</span><b class="st off" id="stPump">–</b></li>
-            <li><span>Dòng nước</span><b class="st off" id="stWater">–</b></li>
-          </ul>
-          <div class="msg idle" id="simMsg"></div>
-        </div>
-        <div class="card">
-          <h3>Thông số khám phá</h3>
-          <div class="ctl"><label>Độ nhạy cảm biến – biến trở (1–7cm): <b id="simRangeVal">6 cm</b></label>
-            <input type="range" id="simRange" min="1.5" max="7" step="0.5" value="6"></div>
-          <div class="ctl"><label>Cầu nối Jumper H/L trên module relay</label>
-            <div class="seg" id="simJumper"><button class="on" data-v="L">L (kích mức thấp)</button><button data-v="H">H (kích mức cao)</button></div></div>
-          <div class="gv-only gv-box"><p class="gv-tag">👩‍🏫 Giả lập sự cố – dành cho GV (KHBD: không trình chiếu bảng lỗi sai hỏng cho HS; GV chỉ đặt câu hỏi gợi mở)</p>
-          <div class="ctl"><label>Lỗ khoét mắt cảm biến ở vách trước</label>
-            <div class="seg" id="simFlap"><button class="on" data-v="clear">Thoáng chuẩn</button><button data-v="blocked">Mép bìa che phản xạ (#2)</button></div></div>
-          <div class="ctl"><label>Nguồn nuôi hộp pin 3×AAA (4,5VDC)</label>
-            <div class="seg" id="simBatt"><button class="on" data-v="new">Pin mới</button><button data-v="weak">Pin yếu (“tạch tạch” – #9)</button><button data-v="dead">Hết pin (#1, #4)</button></div></div>
-          <div class="ctl"><label>Mực nước trong cốc cấp phía sau</label>
-            <div class="seg" id="simWater"><button class="on" data-v="ok">Ngập bơm</button><button data-v="low">Chưa ngập / lọt khí (#5)</button></div></div>
-          </div>
-          <div class="stem-sim-box">
-            <div class="stem-sim-title">✨ Thử nghiệm nâng cấp (HĐ4 – Câu hỏi 2):</div>
-            <label class="stem-chk"><input type="checkbox" id="simDelay"> <span><b>Mạch tạo trễ 2,5 giây:</b> tự định lượng nước mỗi lần đưa tay</span></label>
-            <label class="stem-chk"><input type="checkbox" id="simUsb"> <span><b>Nguồn USB 5VDC ổn định:</b> triệt tiêu sụt áp cuộn hút relay</span></label>
-          </div>
-        </div>
-        <div class="card real-clip gv-only">
-          <h3>🎬 Tham khảo cho GV: một mô hình hoàn thiện</h3>
-          <video id="realVid" src="assets/demo_thuc_te.mp4" poster="assets/demo_poster.jpg" controls loop muted playsinline preload="metadata"></video>
-          <p class="note">Trích đoạn video hướng dẫn của Thầy giáo công nghệ (@dinhcn5). Không chiếu cho HS trước HĐ3 để tránh HS sao chép kiểu dáng.</p>
         </div>
       </div>
     </div>
@@ -488,9 +561,9 @@
 
     </div>
     <h3 class="sub-h">Hình ảnh các linh kiện, vật liệu, dụng cụ chính</h3>
-    <p class="sub">Nhấn vào thẻ để xem thông số, chức năng, hoặc nhấn biểu tượng 🔍 để phóng to ảnh.</p>
+    <p class="sub">Nhấn vào thẻ để xem thêm, nhấn 🔍 để phóng to ảnh.</p>
     <div class="filter" id="partFilter">
-      <button class="on" data-f="all">Tất cả (11 ảnh)</button>
+      <button class="on" data-f="all">Tất cả</button>
       <button data-f="dien">Linh kiện điện</button>
       <button data-f="vo">Vật liệu &amp; dụng cụ</button>
     </div>
@@ -520,11 +593,11 @@
         <h3>Thảo luận giải pháp, tự tính toán &amp; thiết kế trên A4</h3>
         <ol class="ticks">
           <li>Đề xuất <b>02–03 phương án</b> (kiểu dáng, vị trí đặt cảm biến, cách li điện – nước, dạng bình chứa), so sánh ưu – nhược để chọn 01 phương án tối ưu.</li>
-          <li><b>Tự thiết lập công thức</b> và tính kích thước bình chứa, khay hứng, dung tích nước, dự toán chi phí (GV không áp đặt công thức mẫu).</li>
+          <li><b>Tự thiết lập công thức</b> và tính kích thước bình chứa, khay hứng, dung tích nước, dự toán chi phí.</li>
           <li>Tự vẽ <b>bản phác thảo có kích thước</b> và <b>sơ đồ nối dây mạch điện</b> trên giấy A4.</li>
           <li>Tự lập <b>quy trình lắp ráp</b> và kế hoạch phân công, thời gian.</li>
         </ol>
-        <p class="note">→ Ghi vào <a href="#phieu" data-sheet-tab="3">Phần 3 Phiếu học tập</a>; thử sơ đồ của nhóm trên <a href="#so-do">bàn đấu dây ảo</a>. GV kí duyệt “Đạt yêu cầu kĩ thuật – Được thi công”.</p>
+        <p class="note">→ Ghi vào <a href="#phieu" data-sheet-tab="3">Phần 3 Phiếu học tập</a>; thử sơ đồ của nhóm ở <a href="#so-do">Trạm 3</a>. GV kí duyệt “Đạt yêu cầu kĩ thuật – Được thi công”.</p>
       </div>
       <div class="card stage">
         <span class="stage-n">4.3.2 · 15 phút · Tiết 2</span>
@@ -551,123 +624,7 @@
       <h3>⚠ Nguyên tắc an toàn bắt buộc</h3>
       <p id="safetyText"></p>
     </div>
-    <p class="next"><a class="btn primary" href="#so-do">Thử sơ đồ nối dây của nhóm trên bàn đấu dây ảo →</a></p>
-  </div>
-</section>
-
-<!-- ============ 4.1 SƠ ĐỒ MẠCH ĐIỆN (HÌNH 3) & TỰ ĐẤU DÂY ẢO ============ -->
-<section id="so-do" class="section alt">
-  <div class="wrap">
-    <div class="sec-head-row">
-      <div>
-        <h2><span class="num">🔌</span>Bàn đấu dây ảo – thử sơ đồ của nhóm (HĐ3)</h2>
-        <p class="sub" id="wireModeSub">Chế độ thực hành ảo: tự nối dây giữa các chân linh kiện theo sơ đồ nhóm đã vẽ trên A4 và bấm “⚡ Kiểm tra mạch” trước khi lắp thật.</p>
-      </div>
-      <div class="seg mode-seg" id="wireModeBar" role="tablist" aria-label="Chế độ sơ đồ mạch">
-        <button type="button" class="on gv-only" data-wm="guide">📖 Sơ đồ đối chiếu (GV)</button>
-        <button type="button" data-wm="practice">🔌 Tự đấu dây thực hành ảo</button>
-      </div>
-    </div>
-
-    <div class="wire-grid">
-      <div class="card">
-        <svg viewBox="0 0 1000 560" id="wiring" class="wiring" role="img" aria-label="Sơ đồ nối dây tương tác">
-          <g id="guideBus">
-            <line x1="190" y1="70" x2="835" y2="70" stroke="#d32f2f" stroke-width="5"/>
-            <line x1="190" y1="120" x2="930" y2="120" stroke="#222" stroke-width="5"/>
-            <text x="400" y="54" class="wt red">Thanh nối (+) qua cút nối nhanh</text>
-            <text x="328" y="148" class="wt">Thanh nối (−) qua cút nối nhanh</text>
-          </g>
-          <!-- Thanh cút nối hiển thị ở chế độ Tự đấu dây -->
-          <g id="pracBus" hidden>
-            <text x="445" y="34" text-anchor="middle" class="wt red">Cút nối nhanh kênh (+)</text>
-            <rect x="330" y="44" width="230" height="32" rx="8" fill="#fff5f5" stroke="#d32f2f" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <rect x="330" y="104" width="230" height="32" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <text x="445" y="156" text-anchor="middle" class="wt">Cút nối nhanh kênh (−)</text>
-          </g>
-
-          <rect x="30" y="40" width="160" height="110" rx="10" fill="#fff3c4" stroke="#222" stroke-width="3"/>
-          <text x="110" y="88" text-anchor="middle" class="wb">Hộp pin</text>
-          <text x="110" y="110" text-anchor="middle" class="wb">3×AAA (4,5V)</text>
-          <text x="200" y="64" class="wp" fill="#d32f2f">+</text><text x="200" y="115" class="wp">−</text>
-
-          <rect x="200" y="330" width="260" height="120" rx="10" fill="#d7ebff" stroke="#222" stroke-width="3"/>
-          <text x="330" y="396" text-anchor="middle" class="wb">Cảm biến vật cản</text>
-          <text x="330" y="420" text-anchor="middle" class="wp s">hồng ngoại (LM393)</text>
-
-          <rect x="530" y="330" width="290" height="145" rx="10" fill="#ffe0e0" stroke="#222" stroke-width="3"/>
-          <text x="665" y="396" text-anchor="middle" class="wb">Module relay 5V</text>
-          <text x="665" y="420" text-anchor="middle" class="wp s" id="relayJumperTxt">(jumper H/L – đặt ở L)</text>
-          <!-- Nút gạt Jumper H/L tương tác ở chế độ Tự đấu dây -->
-          <g id="pracJumperBtn" class="svg-jbtn" hidden tabindex="0" role="button" aria-label="Đổi vị trí Jumper H hoặc L">
-            <rect x="580" y="432" width="170" height="30" rx="15" fill="#1f3864"/>
-            <text x="665" y="452" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" id="pracJumperLbl">Jumper: L (Nhấn để đổi)</text>
-          </g>
-
-          <rect x="840" y="480" width="150" height="64" rx="10" fill="#dff5df" stroke="#222" stroke-width="3"/>
-          <text x="915" y="520" text-anchor="middle" class="wb">Bơm chìm mini</text>
-
-          <text x="240" y="354" text-anchor="middle" class="pn">VCC</text>
-          <text x="310" y="354" text-anchor="middle" class="pn">GND</text>
-          <text x="400" y="354" text-anchor="middle" class="pn">OUT</text>
-          <text x="580" y="354" text-anchor="middle" class="pn">DC+</text>
-          <text x="650" y="354" text-anchor="middle" class="pn">DC−</text>
-          <text x="725" y="354" text-anchor="middle" class="pn">IN</text>
-          <text x="786" y="370" text-anchor="end" class="pn">COM</text>
-          <text x="786" y="414" text-anchor="end" class="pn">NO</text>
-          <text x="786" y="454" text-anchor="end" class="pn nc-lbl" id="ncPinLbl" hidden>NC</text>
-          <text x="856" y="502" class="pn" fill="#d32f2f">+</text><text x="916" y="502" class="pn">−</text>
-
-          <!-- Dây mẫu ở chế độ Xem giải thích -->
-          <g id="guideWires">
-            <g class="wire" id="w1" data-c="#d32f2f"><polyline points="240,70 240,330"/></g>
-            <g class="wire" id="w2" data-c="#222"><polyline points="310,120 310,330"/></g>
-            <g class="wire" id="w3" data-c="#16a34a"><polyline points="400,330 400,250 725,250 725,330"/></g>
-            <g class="wire" id="w4" data-c="#d32f2f"><polyline points="580,70 580,330"/></g>
-            <g class="wire" id="w5" data-c="#222"><polyline points="650,120 650,330"/></g>
-            <g class="wire" id="w6" data-c="#d32f2f"><polyline points="835,70 835,365 820,365"/></g>
-            <g class="wire" id="w7" data-c="#d32f2f"><polyline points="820,410 870,410 870,480"/></g>
-            <g class="wire" id="w8" data-c="#222"><polyline points="930,120 930,480"/></g>
-            <g class="dots">
-              <circle cx="240" cy="70" r="6"/><circle cx="580" cy="70" r="6"/><circle cx="835" cy="70" r="6"/>
-              <circle cx="310" cy="120" r="6"/><circle cx="650" cy="120" r="6"/><circle cx="930" cy="120" r="6"/>
-            </g>
-          </g>
-
-          <!-- Lớp dây do học sinh tự đấu & các chân pin tương tác -->
-          <g id="userWires" hidden></g>
-          <g id="pracPins" hidden></g>
-        </svg>
-        <div class="wire-foot">
-          <p class="note" id="wireFootNote">Chấm tròn đặc: điểm nối vào thanh nối. Đường giao nhau không có chấm: không nối.</p>
-          <figure class="zoomable inline-zoom gv-only" data-zoom="assets/so_do_noi_day.png" data-cap="Hình 2 (Phụ lục 2). Sơ đồ nối dây đối chiếu dành cho GV">
-            <img src="assets/so_do_noi_day.png" alt="Sơ đồ nối dây đối chiếu" hidden>
-            <span class="btn small">🔍 Bản vẽ sơ đồ đối chiếu (GV)</span>
-          </figure>
-        </div>
-      </div>
-
-      <!-- Cột phải: Chế độ giải thích HOẶC Bảng điều khiển tự đấu dây -->
-      <div id="wireGuideSide">
-        <ul class="wire-list" id="wireList"></ul>
-        <div class="card info" id="wireInfo">Chọn một kết nối để xem giải thích kỹ thuật.</div>
-      </div>
-
-      <div id="wirePracSide" hidden>
-        <div class="card">
-          <h3>🔌 Thực hành đấu dây ảo &amp; Kiểm tra an toàn</h3>
-          <p class="note" style="margin:0 0 10px"><b>Cách thao tác:</b> Nhấn chọn <b>chân thứ nhất</b> rồi nhấn <b>chân thứ hai</b> trên sơ đồ để nối dây. Nhấn vào dây đã nối để gỡ bỏ. Kiểm tra mạch đạt chuẩn trước khi cấp điện giống bước GV kiểm tra tại lớp. Bàn kiểm tra theo <b>nguyên lí</b>, nên chấp nhận mọi cách đấu đúng và an toàn, không chỉ một sơ đồ mẫu.</p>
-          <div class="prac-btns">
-            <button type="button" class="btn primary small" id="btnCheckCircuit">⚡ Kiểm tra mạch</button>
-            <button type="button" class="btn small gv-only" id="btnHintWire">💡 Gợi ý 1 dây (GV)</button>
-            <button type="button" class="btn small" id="btnClearWires">↺ Xóa đấu lại</button>
-          </div>
-          <div class="msg idle mt-sm" id="pracFeedback">Đang chọn: <b id="pracSelPin">Chưa chọn chân nào</b> · Số dây đã nối: <b id="pracWireCnt">0</b></div>
-          <h4 class="tbl-sub">Danh sách dây bạn đã nối:</h4>
-          <ul class="user-wire-list" id="userWireList"><li class="empty">Chưa có dây nào. Hãy nhấn vào chân <b>Pin (+)</b> rồi nhấn <b>Cút nối (+)</b> để bắt đầu!</li></ul>
-        </div>
-      </div>
-    </div>
+    <p class="next"><a class="btn" href="#so-do">Thử lại sơ đồ ở Trạm 3</a> <a class="btn primary" href="#phieu" data-sheet-tab="3">Ghi vào Phần 3 Phiếu học tập →</a></p>
   </div>
 </section>
 
@@ -716,6 +673,12 @@
 
       <div class="sheet-part" data-part="2">
         <h4>PHẦN 2. KHÁM PHÁ KIẾN THỨC NỀN VỀ CẢM BIẾN HỒNG NGOẠI – MẠCH ĐIỀU KHIỂN <small>(Hoạt động 2, Tiết 1)</small></h4>
+        <p class="fl-t">Trả lời nhanh 3 trạm trải nghiệm</p>
+        <label class="fl">Trạm 1. Vật nào làm đèn sáng từ xa nhất, vật nào khó nhất? Vì sao?<textarea data-f="p2_t1a" rows="2"></textarea></label>
+        <label class="fl">Trạm 1. Không đổi vật, làm sao để đèn sáng từ xa hơn?<textarea data-f="p2_t1b" rows="2"></textarea></label>
+        <label class="fl">Trạm 2. Làm sao để rút tay ra là nước ngừng ngay thay vì cứ chảy?<textarea data-f="p2_t2a" rows="2"></textarea></label>
+        <label class="fl">Trạm 2. Lúc có tay và không có tay, số đo ở chân OUT khác nhau thế nào?<textarea data-f="p2_t2b" rows="2"></textarea></label>
+        <label class="fl">Trạm 3. Dây nào mang “lệnh”, dây nào mang điện chạy bơm?<textarea data-f="p2_t3a" rows="2"></textarea></label>
         <p class="fl-t">2.1. Khảo sát mô đun cảm biến vật cản hồng ngoại <small>(đo bằng mô đun thật)</small></p>
         <div class="table-wrap"><table class="sheet-tbl">
           <thead><tr><th>Vật thử</th><th>Khoảng cách đèn báo sáng (cm)</th><th>Nhận xét ảnh hưởng của bề mặt và biến trở</th></tr></thead>
@@ -827,8 +790,8 @@
       <div class="card">
         <h3>🌐 Thảo luận mở rộng công nghệ (E5)</h3>
         <p><b>Câu hỏi 1:</b> Nếu lắp máy ở khu vực ngoài trời có nắng gắt thì đặc tính vật lí nào ảnh hưởng đến độ chính xác? Đề xuất giải pháp khắc phục hoặc thay bằng loại cảm biến khác và giải thích.</p>
-        <p><b>Câu hỏi 2:</b> Nếu triển khai thực tế trong trường học, cần nâng cấp những bộ phận nào (nguồn ổn định, van điện từ, mạch tạo trễ, vỏ chống nước)?</p>
-        <details class="mini-det"><summary>So sánh nhanh 3 loại cảm biến (tham khảo khi thảo luận)</summary>
+        <p><b>Câu hỏi 2:</b> Nếu triển khai thực tế trong trường học, cần nâng cấp những bộ phận nào ?</p>
+        <details class="mini-det gv-only"><summary>👩‍🏫 Đáp án đối chiếu: so sánh 3 loại cảm biến</summary>
           <div class="table-wrap"><table>
             <thead><tr><th>Cảm biến</th><th>Nguyên lí phát hiện tay</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
             <tbody>
@@ -838,10 +801,10 @@
             </tbody></table></div>
           <p class="note">Gợi ý khắc phục với cảm biến hồng ngoại: che chắn (ống che, mái che) để mắt thu không nhận nắng trực tiếp, đặt máy ở khu vực có mái.</p>
         </details>
-        <p><b>Thử nhanh 2 hướng nâng cấp trên mô phỏng:</b></p>
-        <div class="btn-row">
-          <button type="button" class="btn small" data-sim-stem="delay">▶ Mạch tạo trễ 2,5s</button>
-          <button type="button" class="btn small" data-sim-stem="usb">▶ Nguồn USB 5V ổn định</button>
+        <div class="lock-note" data-lock-note="2">🔒 Xong Trạm 1 và Trạm 2 để thử nâng cấp trên máy ảo.</div>
+        <div class="btn-row" data-need="2" hidden>
+          <button type="button" class="btn small" data-sim-stem="delay">▶ Thử mạch tạo trễ 2,5s</button>
+          <button type="button" class="btn small" data-sim-stem="usb">▶ Thử nguồn USB 5V</button>
         </div>
         <p class="note"><b>Định hướng nghề nghiệp</b> (tiền đề cho Bài 17 – Ngành nghề trong lĩnh vực kĩ thuật điện): kĩ sư điện, kĩ thuật viên kĩ thuật điện, thợ lắp đặt và sửa chữa thiết bị điện, thợ lắp ráp và thợ nối cáp.</p>
       </div>
@@ -889,8 +852,9 @@
 <!-- ============ ÔN TẬP & CỦNG CỐ VẬN DỤNG ============ -->
 <section id="on-tap" class="section">
   <div class="wrap">
-    <h2>Ôn tập, củng cố &amp; vận dụng cải tiến STEM</h2>
-    <p class="sub">Củng cố kiến thức nền về cảm biến hồng ngoại, rơ le, sơ đồ khối và an toàn bằng 18 câu trắc nghiệm (có lọc xem lại câu sai), thẻ ghi nhớ và câu hỏi vận dụng – mở rộng.</p>
+    <h2>Ôn tập</h2>
+    <div class="lock-note" data-lock-note="3">🔒 Phần ôn tập có đáp án nên chỉ mở khi nhóm em xong cả 3 trạm.</div>
+    <div data-need="3" hidden>
     <div class="tabs big" id="studyTabs">
       <button class="on" data-t="quiz">Trắc nghiệm (18 câu)</button>
       <button data-t="cards">Thẻ ghi nhớ (12 thẻ)</button>
@@ -956,6 +920,7 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -964,9 +929,128 @@
   <div class="wrap">
     <p class="eyebrow">👩‍🏫 Khu dành cho giáo viên</p>
     <h2>Tài liệu đối chiếu &amp; hồ sơ kế hoạch bài dạy</h2>
-    <p class="sub">Các nội dung dưới đây chỉ hiện ở chế độ “Đầy đủ” và “Góc Giáo viên”. Chế độ “Góc Học sinh” ẩn toàn bộ để giữ đúng tinh thần KHBD: HS tự thiết kế, tự xử lí vấn đề.</p>
+    <p class="sub">Khu này chỉ hiện sau khi nhập mã. Trước khi trả máy cho HS, hãy bấm <b>Khóa lại</b>.</p>
+    <button type="button" class="btn small" data-gv-toggle>🔓 Khóa lại, về Góc Học sinh</button>
   </div>
 </div>
+
+<!-- ============ LÍ THUYẾT ĐỐI CHIẾU HĐ2 (GV) ============ -->
+<section id="ly-thuyet" class="section gv-only">
+  <div class="wrap">
+    <h2>Lí thuyết đối chiếu Hoạt động 2</h2>
+    <p class="sub">👩‍🏫 Kiến thức HS cần tự rút ra sau 3 trạm. Dùng để chốt kiến thức, không chiếu trước khi HS thử nghiệm.</p>
+    <div class="analysis">
+      <div class="an-col">
+        <div class="card">
+          <h3>① Mô đun cảm biến vật cản hồng ngoại</h3>
+          <ul class="ticks">
+            <li><b>Cấu tạo:</b> mắt phát hồng ngoại (LED phát), mắt thu hồng ngoại (photodiode), mạch so sánh tín hiệu, đèn báo nguồn, đèn báo phát hiện vật cản, biến trở chỉnh độ nhạy (khoảng cách phát hiện) và 3 chân kết nối <b>VCC, GND, OUT</b>.</li>
+            <li><b>Nguyên lí:</b> mắt phát chiếu chùm tia hồng ngoại → gặp vật cản (bàn tay) thì tia phản xạ về mắt thu → mạch so sánh bật đèn báo và xuất tín hiệu tại chân <b>OUT ở mức thấp (LOW ≈ 0V)</b>; khi không có vật cản, OUT ở <b>mức cao (HIGH)</b>.</li>
+            <li><b>Biến trở:</b> xoay để thay đổi ngưỡng so sánh, tức là thay đổi khoảng cách phát hiện; bề mặt vật (màu sáng/tối) cũng ảnh hưởng đến khoảng cách này — hãy khảo sát ở công cụ bên dưới.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② Cấu tạo &amp; thông số các khối chức năng</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Khối</th><th>Linh kiện</th><th>Đặc điểm &amp; nguyên lý làm việc</th></tr></thead>
+            <tbody>
+              <tr><td><b>Phát hiện (vào)</b></td><td>Cảm biến vật cản hồng ngoại (3,3–5VDC)</td><td>Gồm LED phát hồng ngoại và photodiode thu (LED thu), chỉnh nhạy 1–7cm bằng biến trở. Module thông dụng dùng <b>IC LM393</b>: khi có tay chắn, chân <b>OUT xuống mức thấp (LOW ≈ 0V)</b> và đèn báo vật cản sáng.</td></tr>
+              <tr><td><b>Điều khiển</b></td><td>Module 1 relay 5V (cách ly opto)</td><td>Công tắc điện từ điều khiển bằng tín hiệu dòng nhỏ tại chân IN; cuộn hút 5VDC; tiếp điểm thường hở <b>COM–NO</b> đóng khi rơ le được kích, tiếp điểm thường đóng <b>COM–NC</b> mở ra khi rơ le được kích; chịu tải 250VAC/10A hoặc 30VDC/10A. Jumper chọn mức kích: <b>L</b> (kích mức thấp) đồng bộ với tín hiệu LOW của cảm biến khi có tay.</td></tr>
+              <tr><td><b>Chấp hành (ra)</b></td><td>Bơm chìm mini 5V &amp; ống 6mm</td><td>Làm việc ở 3–5VDC, dòng 100–200mA, lưu lượng 1,2–1,6 L/phút. Bắt buộc <b>đặt ngập hoàn toàn trong cốc nước sạch phía sau</b>, không chạy khô gây nóng cháy cuộn dây hoặc hỏng cánh bơm.</td></tr>
+              <tr><td><b>Nguồn nuôi</b></td><td>Hộp pin 3×AAA (4,5VDC)</td><td>Cảm biến và bơm đúng dải 3–5VDC; riêng <b>cuộn hút relay định mức 5VDC</b> nên cần dùng <b>3 pin AAA mới, cùng loại</b> để tránh sụt áp làm relay đóng ngắt chập chờn khi bơm khởi động.</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>③ Bảng trạng thái hoạt động &amp; bố trí cấp – hứng nước</h3>
+          <div class="table-wrap"><table class="states">
+            <thead><tr><th>Trạng thái</th><th>Cảm biến (OUT)</th><th>Relay (jumper L)</th><th>Bơm chìm</th><th>Dòng nước</th></tr></thead>
+            <tbody>
+              <tr class="s-off"><td><b>Không có tay</b></td><td>Không phản xạ · OUT mức cao</td><td>NGẮT (COM–NO hở)</td><td>DỪNG</td><td>Không chảy</td></tr>
+              <tr class="s-on"><td><b>Có tay (3–6cm)</b></td><td>Tia phản xạ · OUT mức thấp (~0V)</td><td>ĐÓNG (COM–NO nối)</td><td>CHẠY</td><td>Hút từ cốc sau → chảy ra vòi vào khay trước</td></tr>
+            </tbody></table></div>
+          <p class="note"><b>Lưu ý bố trí &amp; phạm vi sử dụng:</b> Cốc/hộp nhựa đặt <b>phía sau</b> chứa nước sạch cho bơm hút đẩy lên vòi, còn hộp nhựa trong đặt ở khoang dưới <b>phía trước</b> dùng hứng nước chảy xuống (trong giờ thực hành thử nghiệm bằng nước sạch, có thể đổ nước từ khay hứng sang cốc cấp để thử nhiều lần). Lưu ý mô hình chỉ minh họa nguyên lý tự động hóa, chưa dùng dung dịch sát khuẩn chuyên dụng nên không dùng để rửa tay vệ sinh thực tế.</p>
+        </div>
+      </div>
+
+      <div class="an-col">
+        <div class="card demo" id="demo">
+          <h3>Minh hoạ nhanh nguyên lý (cốc cấp sau – khay hứng trước)</h3>
+          <svg viewBox="0 0 520 330" class="demo-svg" aria-label="Mô phỏng nguyên lý máy rửa tay">
+            <rect x="16" y="16" width="488" height="298" rx="14" fill="#f4efe6" stroke="#b79b6b" stroke-width="3"/>
+            <rect x="34" y="34" width="452" height="88" rx="8" fill="#e8dcc4" stroke="#b79b6b"/>
+            <text x="46" y="53" class="svgt">Ngăn khô phía trên (mạch điện cách ly nước)</text>
+            <!-- cảm biến -->
+            <g id="d-sensor">
+              <rect x="52" y="64" width="106" height="46" rx="6" fill="#d7ebff" stroke="#1f3864" stroke-width="2"/>
+              <text x="105" y="84" text-anchor="middle" class="svgt b">Cảm biến HN</text>
+              <text x="105" y="100" text-anchor="middle" class="svgt s">IC LM393 (OUT)</text>
+              <circle id="d-led" cx="146" cy="73" r="5" fill="#9aa"/>
+            </g>
+            <!-- relay -->
+            <g id="d-relay">
+              <rect x="196" y="64" width="112" height="46" rx="6" fill="#ffe0e0" stroke="#a02020" stroke-width="2"/>
+              <text x="252" y="84" text-anchor="middle" class="svgt b">Relay 5V (L)</text>
+              <text id="d-relay-state" x="252" y="100" text-anchor="middle" class="svgt s">NGẮT</text>
+            </g>
+            <!-- pin -->
+            <rect x="346" y="64" width="122" height="46" rx="6" fill="#fff3c4" stroke="#8a6d00" stroke-width="2"/>
+            <text x="407" y="84" text-anchor="middle" class="svgt b">Pin 3×AAA</text>
+            <text x="407" y="100" text-anchor="middle" class="svgt s">4,5VDC</text>
+            <!-- dây -->
+            <line x1="158" y1="87" x2="196" y2="87" stroke="#16a34a" stroke-width="3" id="d-w1"/>
+            <line x1="308" y1="87" x2="346" y2="87" stroke="#c0392b" stroke-width="3" id="d-w2"/>
+            <!-- vách ngăn đứng -->
+            <rect x="336" y="122" width="12" height="176" fill="#d3b683" stroke="#a98d5c"/>
+            <!-- ống dẫn nước từ cốc cấp sau ra vòi trước -->
+            <path d="M 418 240 L 418 144 L 256 144 L 256 196" fill="none" stroke="#85bce4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- khay hứng phía trước -->
+            <rect x="164" y="226" width="160" height="68" rx="8" fill="#e8f4ff" stroke="#6aa6d6" stroke-width="2"/>
+            <rect x="167" y="272" width="154" height="19" rx="5" fill="#bfe0f7"/>
+            <text x="244" y="286" text-anchor="middle" class="svgt s">Khay hứng (trước)</text>
+            <!-- cốc cấp nước sạch phía sau + bơm chìm -->
+            <rect x="358" y="182" width="122" height="112" rx="8" fill="#e8f4ff" stroke="#5b9bd5" stroke-width="2"/>
+            <rect x="361" y="202" width="116" height="89" rx="6" fill="#9fd0f5"/>
+            <text x="419" y="176" text-anchor="middle" class="svgt s">Cốc nước cấp (sau)</text>
+            <g id="d-pump">
+              <rect x="381" y="236" width="76" height="30" rx="6" fill="#1e293b"/>
+              <circle id="d-fan" cx="419" cy="251" r="8.5" fill="none" stroke="#7ec8ff" stroke-width="3" stroke-dasharray="6 5"/>
+              <rect x="381" y="270" width="76" height="17" rx="8.5" fill="#ffffff" stroke="#5b9bd5" stroke-width="1.2"/>
+              <text x="419" y="282" text-anchor="middle" class="svgt b" style="font-size:11px">Bơm chìm</text>
+            </g>
+            <!-- giọt nước rơi vào khay hứng -->
+            <g id="d-drops" opacity="0">
+              <circle class="drop" cx="256" cy="204" r="4"/>
+              <circle class="drop d2" cx="256" cy="204" r="4"/>
+              <circle class="drop d3" cx="256" cy="204" r="4"/>
+            </g>
+            <!-- tay -->
+            <g id="d-hand" class="hand">
+              <text x="0" y="0" font-size="46">🖐️</text>
+            </g>
+            <!-- chùm tia hồng ngoại -->
+            <path id="d-beam" d="M 105 110 L 68 212 M 105 110 L 142 212" stroke="#e53935" stroke-width="2" stroke-dasharray="5 4" opacity=".5"/>
+          </svg>
+          <div class="demo-ctrl">
+            <button class="btn primary" id="handBtn">🖐 Đưa tay vào</button>
+            <p id="demoText">Chưa có vật cản trước cảm biến → OUT mức cao → relay ngắt → bơm đứng yên.</p>
+          </div>
+          <ol class="flow">
+            <li>1. Cảm biến thấy tay</li><li>2. OUT xuống LOW (~0V)</li><li>3. Relay đóng COM–NO</li><li>4. Bơm hút từ cốc sau ra vòi</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>④ Hình 1. Sơ đồ khối mạch điện điều khiển</h3>
+          <p class="note" style="margin-top:0">[Nguồn điện] → [Mô đun cảm biến hồng ngoại] → [Mô đun đóng – ngắt (Rơ le)] → [Đối tượng điều khiển (Bơm nước)]</p>
+          <figure class="zoomable" data-zoom="assets/so_do_khoi.png" data-cap="Hình 1. Sơ đồ khối máy rửa tay tự động">
+            <img class="fluid" src="assets/so_do_khoi.png" alt="Hình 1. Sơ đồ khối máy rửa tay tự động">
+            <span class="zoom-pill">🔍 Phóng to</span>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ 4.2 QUY TRÌNH 12 BƯỚC (BẢNG 5) ============ -->
 <section id="quy-trinh" class="section gv-only">
@@ -1120,6 +1204,17 @@
 </main>
 
 
+<!-- Hộp nhập mã Góc Giáo viên -->
+<dialog id="gvDialog" class="gv-dialog" aria-labelledby="gvDlgT">
+  <form method="dialog" id="gvForm">
+    <h3 id="gvDlgT">🔒 Góc Giáo viên</h3>
+    <label class="fl" for="gvCode">Nhập mã giáo viên</label>
+    <input id="gvCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p class="gv-err" id="gvErr" role="alert"></p>
+    <div class="btn-row"><button type="submit" class="btn primary small">Mở khóa</button><button type="button" class="btn small" id="gvCancel">Đóng</button></div>
+  </form>
+</dialog>
+
 <!-- Hộp thoại phóng to ảnh (Lightbox) -->
 <div id="lightbox" class="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
   <div class="lb-bar">
@@ -1147,9 +1242,9 @@
   </div>
 </footer>
 
-<script src="data-khbd.js?v=9"></script>
-<script src="app.js?v=9"></script>
-<script src="sim.js?v=9"></script>
+<script src="data-khbd.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="sim.js?v=10"></script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

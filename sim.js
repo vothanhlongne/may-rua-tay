@@ -45,7 +45,7 @@
 
   const S = {
     hand: { x: REST.x, y: REST.y }, target: { x: REST.x, y: REST.y },
-    range: 6, jumper: "L", flap: "clear", battery: "new", water: "ok",
+    range: 6, jumper: "H", flap: "clear", battery: "new", water: "ok",
     stemDelay: false, stemUsb: false, delayLeft: 0, delayLatched: false, prevDetected: false,
     supplyLvl: 1.0, catchLvl: 0.14,
     xray: false, auto: false, autoT: 0, soundOn: false,
@@ -108,6 +108,7 @@
 
   /* ---------- ĐIỀU KHIỂN ---------- */
   const $ = (s) => document.querySelector(s);
+  const gvOn = () => GV.on();                             // HS: chỉ hiện số đo, không hiện chẩn đoán
   const clampTarget = (x, y) => {
     x = Math.max(60, Math.min(690, x)); y = Math.max(120, Math.min(444, y));
     if (x > 452 && y < 232) y = 232;
@@ -122,7 +123,7 @@
   const usable = (e) => e.pointerType === "mouse" || e.pointerType === "pen" || S.touchDirect;
   cv.addEventListener("pointermove", (e) => {
     if (S.auto || !usable(e)) return;
-    if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { S.target = toLogical(e); hideHint(); }
+    if (e.pointerType === "mouse" || e.buttons || e.pressure > 0) { S.touched = true; S.target = toLogical(e); hideHint(); }
   });
   cv.addEventListener("pointerdown", (e) => {
     if (S.auto || !usable(e)) return;
@@ -131,7 +132,7 @@
   });
   cv.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !S.auto) S.target = { x: REST.x, y: REST.y }; });
   const hint = $("#simHint");
-  if (hint && coarse) hint.textContent = "👇 Dùng nút và thanh trượt bên dưới để đưa tay vào / rút tay ra";
+  if (hint && coarse) hint.textContent = "👇 Dùng nút bên dưới để đưa tay vào / rút tay ra";
   function hideHint() { if (hint) hint.style.opacity = 0; }
   setTimeout(hideHint, 7000);
 
@@ -166,8 +167,8 @@
   function moveHandIn() { stopAuto(); sP.value = 96; sH.value = 52; S.target = fromSliders(); hideHint(); refreshNow(); }
   function moveHandOut() { stopAuto(); sP.value = 0; S.target = fromSliders(); refreshNow(); }
 
-  $("#simIn").onclick = moveHandIn;
-  $("#simOut").onclick = moveHandOut;
+  $("#simIn").onclick = () => { S.touched = true; moveHandIn(); };
+  $("#simOut").onclick = () => { S.touched = true; moveHandOut(); };
   $("#simTouch").onclick = (e) => {
     S.touchDirect = !S.touchDirect;
     cv.style.touchAction = S.touchDirect ? "none" : "pan-y";
@@ -186,7 +187,7 @@
       refreshNow();
     });
   };
-  seg("simJumper", "jumper");
+  seg("simJumper", "jumper", () => { S.touched = true; });
   seg("simFlap", "flap");
   seg("simBatt", "battery");
   seg("simWater", "water", (v) => { if (v === "ok" && S.supplyLvl < 0.28) S.supplyLvl = 1.0; });
@@ -235,11 +236,12 @@
     if (!S.auto) S.target = { x: REST.x, y: REST.y };
   };
 
-  function resetAll() {
+  function resetAll(jumper = "H") {
     S.target = { x: REST.x, y: REST.y }; S.hand = { x: REST.x, y: REST.y };
     S.auto = false; $("#simAuto").textContent = "▶ Tự động trình diễn";
-    [["simJumper", "L"], ["simFlap", "clear"], ["simBatt", "new"], ["simWater", "ok"]].forEach(([id, v]) => setSegUI(id, v));
-    S.jumper = "L"; S.flap = "clear"; S.battery = "new"; S.water = "ok";
+    [["simJumper", jumper], ["simFlap", "clear"], ["simBatt", "new"], ["simWater", "ok"]].forEach(([id, v]) => setSegUI(id, v));
+    S.jumper = jumper; S.flap = "clear"; S.battery = "new"; S.water = "ok"; S.touched = false;
+    $("#simStemBox").hidden = true;
     S.supplyLvl = 1.0; S.catchLvl = 0.14;
     S.stemDelay = false; S.stemUsb = false; S.delayLeft = 0; S.delayLatched = false;
     if ($("#simDelay")) $("#simDelay").checked = false;
@@ -248,12 +250,14 @@
     $("#simXray").checked = false; S.xray = false;
     refreshNow();
   }
-  $("#simReset").onclick = resetAll;
+  $("#simReset").onclick = () => resetAll();
+  GV.onChange((on) => { if (!on) resetAll(); });
 
   // API công khai để mục sai hỏng (GV) & nâng cấp kích hoạt nhanh kịch bản trên mô phỏng
   window.SimControl = {
     applyPreset(kind) {
-      resetAll();
+      resetAll("L");
+      if (kind.startsWith("stem_")) $("#simStemBox").hidden = false;
       if (kind === "fault1") { S.battery = "dead"; setSegUI("simBatt", "dead"); moveHandIn(); }
       else if (kind === "fault2") { S.flap = "blocked"; setSegUI("simFlap", "blocked"); moveHandOut(); }
       else if (kind === "fault3") { S.jumper = "H"; setSegUI("simJumper", "H"); moveHandOut(); }
@@ -264,7 +268,7 @@
       else if (kind === "stem_usb") {
         S.battery = "weak"; setSegUI("simBatt", "weak");
         S.stemUsb = true; if ($("#simUsb")) $("#simUsb").checked = true;
-        S.xray = true; $("#simXray").checked = true;
+        if (gvOn()) { S.xray = true; $("#simXray").checked = true; }
         moveHandIn();
       }
       refreshNow();
@@ -346,12 +350,17 @@
     if (S.flow && !S.prevFlow && coarse && navigator.vibrate) { try { navigator.vibrate(30); } catch (_) {} }
     S.prevFlow = S.flow;
     S.fan += (S.pump ? 22 : 0) * dt;
+    // Tự điền bảng quan sát Trạm 2 khi một trường hợp giữ yên 0,5 giây
+    const key = S.jumper + S.detected + S.pump;
+    S.hold = key === S.holdKey ? S.hold + dt : 0; S.holdKey = key;
+    const clean = S.battery === "new" && S.flap === "clear" && S.waterOk && !S.stemDelay && !S.stemUsb;
+    if (S.touched && clean && S.hold > 0.5 && (S.detected || S.dist == null)) Stations.observe(S.jumper, S.detected, S.pump);
 
     if (S.flow) {
       // Mực nước cốc cấp phía sau vơi dần, khay hứng phía trước đầy dần
       const rate = (S.stemUsb || S.battery === "new") ? 0.028 : 0.011;
-      S.supplyLvl = Math.max(0.15, S.supplyLvl - rate * dt);
-      S.catchLvl = Math.min(0.86, S.catchLvl + rate * 0.85 * dt);
+      S.supplyLvl = Math.max(gvOn() ? 0.15 : 0.5, S.supplyLvl - rate * dt);   // HS: nước tuần hoàn, không cạn giữa chừng
+      S.catchLvl = Math.min(gvOn() ? 0.86 : 0.6, S.catchLvl + rate * 0.85 * dt);
 
       S.acc += ((S.stemUsb || S.battery === "new") ? 120 : 42) * dt;
       while (S.acc >= 1) {
@@ -568,8 +577,8 @@
 
   function drawChips() {
     const items = [
-      ["Cảm biến", S.flap === "blocked" ? "BÁO GIẢ (#2)" : (S.detected ? "CÓ TAY (LOW)" : "—"), S.detected && S.flap !== "blocked"],
-      ["Relay", S.chatter ? "TẠCH TẠCH!" : (S.relay ? "ĐÓNG" : "NGẮT"), S.relay && !S.chatter],
+      ["Cảm biến", S.flap === "blocked" ? "BÁO GIẢ (#2)" : (S.detected ? (gvOn() ? "CÓ TAY (LOW)" : "ĐÈN SÁNG") : (gvOn() ? "—" : "ĐÈN TẮT")), S.detected && S.flap !== "blocked"],
+      ["Relay", S.chatter ? "TẠCH TẠCH!" : (gvOn() ? (S.relay ? "ĐÓNG" : "NGẮT") : (S.relay ? "HÚT" : "NHẢ")), S.relay && !S.chatter],
       ["Bơm", S.pump ? (!S.waterOk ? "KHÔ / LỌT KHÍ!" : (S.chatter ? "GIẬT CỤC" : "CHẠY")) : "DỪNG", S.pump && S.waterOk && !S.chatter]
     ];
     if (S.stemUsb) items.push(["Nguồn", "USB 5,0V", true]);
@@ -656,7 +665,7 @@
   }
 
   /* ---------- TRẠNG THÁI CHẨN ĐOÁN ---------- */
-  const el = { sensor: $("#stSensor"), relay: $("#stRelay"), pump: $("#stPump"), water: $("#stWater"), msg: $("#simMsg") };
+  const el = { sensor: $("#stSensor"), out: $("#stOut"), relay: $("#stRelay"), pump: $("#stPump"), water: $("#stWater"), msg: $("#simMsg") };
   const last = {};
   const setSt = (key, text, cls) => {
     const k = text + cls; if (last[key] === k) return;
@@ -664,6 +673,8 @@
   };
   function status() {
     const d = S.dist;
+    setSt("out", !S.powered ? "0 V (mất nguồn)" : S.detected ? "≈ 0 V" : (S.stemUsb ? "≈ 5 V" : "≈ 4,5 V"), S.detected ? "ok" : "off");
+    if (!gvOn()) return statusHS();
     if (!S.powered) {
       setSt("sensor", "MẤT NGUỒN · đèn báo tắt", "bad");
     } else if (S.flap === "blocked") {
@@ -713,6 +724,17 @@
       m = "Cảm biến đang phát hiện tay (OUT mức thấp) nhưng bơm chưa chạy – hãy kiểm tra jumper H/L, nguồn và mực nước trong cốc cấp.";
     }
     if (last.msg !== m) { last.msg = m; el.msg.textContent = m; el.msg.className = "msg " + cls; }
+  }
+
+  // Góc Học sinh: chỉ nêu hiện tượng quan sát được, để HS tự tìm nguyên nhân
+  function statusHS() {
+    setSt("sensor", S.detected ? "Đèn SÁNG" : "Đèn TẮT", S.detected ? "ok" : "off");
+    setSt("relay", S.chatter ? "Kêu tạch tạch" : S.relay ? "HÚT" : "NHẢ", S.chatter ? "bad" : S.relay ? "ok" : "off");
+    setSt("pump", S.chatter ? "Giật cục" : S.pump ? "CHẠY" : "DỪNG", S.chatter ? "bad" : S.pump ? "ok" : "off");
+    setSt("water", S.chatter ? "Chảy ngắt quãng" : S.flow ? "Đang chảy" : "Không chảy", S.chatter ? "bad" : S.flow ? "ok" : "off");
+    let m = `${S.detected ? "Có tay" : "Không có tay"}, jumper ${S.jumper}: bơm ${S.chatter ? "chạy giật cục" : S.pump ? "chạy" : "dừng"}.`;
+    if (S.stemDelay) m += S.delayLeft > 0 ? ` Mạch trễ còn ${S.delayLeft.toFixed(1).replace(".", ",")} giây.` : " Mạch trễ đang chờ lần đưa tay mới.";
+    if (last.msg !== m) { last.msg = m; el.msg.textContent = m; el.msg.className = "msg idle"; }
   }
 
   /* ---------- VÒNG LẶP ---------- */
