@@ -1,8 +1,7 @@
 /* Service worker: cho phép học liệu chạy offline sau lần mở đầu tiên (phòng học mạng yếu). */
-const CACHE = "ruatay-v10";
+const CACHE = "ruatay-v11";
 const CORE = [
     "./",
-    "./index.html",
     "./style.css?v=10",
     "./data-khbd.js?v=10",
     "./app.js?v=10",
@@ -52,8 +51,8 @@ self.addEventListener("fetch", (e) => {
   if (req.headers.has("range")) return; // video tua: để trình duyệt tự xử lý
   if (req.mode === "navigate") {
     // Trang HTML: ưu tiên mạng để luôn có bản mới, mất mạng thì dùng bản đã lưu
-    e.respondWith(fetch(req).then((r) => { const cp = r.clone(); caches.open(CACHE).then((c) => c.put("./index.html", cp)); return r; })
-      .catch(() => caches.match("./index.html")));
+    e.respondWith(fetch(req).then((r) => { const cp = r.clone(); caches.open(CACHE).then((c) => c.put("./", cp)); return r; })
+      .catch(() => caches.match("./")));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => {
